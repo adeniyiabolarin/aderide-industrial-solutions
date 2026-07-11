@@ -1,0 +1,43 @@
+Data Flow
+ProductDetailsClient
+        │
+        ├── quantity
+        ├── setQuantity
+        │
+        ▼
+QuantitySelector
+
+User clicks:
+
+src
+│
+├── app
+│   │   globals.css
+│   │   layout.tsx
+│   │   page.tsx
+│   │
+│   ├── about
+│   │   └── page.tsx
+│   │
+│   ├── contact
+│   │   └── page.tsx
+│   │
+│   └── products
+│       └── [id]
+│           └── page.tsx
+│
+├── components
+│   │
+│   ├── Navbar.tsx
+│   ├── ProductCard.tsx
+│   ├── QuantitySelector.tsx
+│   └── ProductDetailsClient.tsx
+│
+├── context
+│   └── CartContext.tsx
+│
+├── data
+│   └── products.ts
+│
+└── types
+    └── product.ts

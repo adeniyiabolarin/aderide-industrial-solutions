@@ -16,6 +16,7 @@ export default function CartPage() {
     cartItems,
     increaseQuantity,
     decreaseQuantity,
+    removeFromCart,
     clearCart,
   } = useCart();
 
@@ -23,6 +24,16 @@ export default function CartPage() {
     (sum, item) => sum + item.price * item.quantity,
     0
   );
+
+  function handleRemove(id: number, name: string) {
+    const confirmed = window.confirm(
+      `Remove "${name}" from your cart?`
+    );
+
+    if (confirmed) {
+      removeFromCart(id);
+    }
+  }
 
   if (cartItems.length === 0) {
     return (
@@ -57,12 +68,16 @@ export default function CartPage() {
       />
 
       <div className="grid gap-10 lg:grid-cols-3">
+
         <div className="space-y-6 lg:col-span-2">
+
           {cartItems.map((item) => (
+
             <Card
               key={item.id}
               className="flex flex-col justify-between gap-6 md:flex-row"
             >
+
               <div>
                 <h2 className="text-2xl font-bold text-gray-800">
                   {item.name}
@@ -84,6 +99,17 @@ export default function CartPage() {
                     item.price * item.quantity
                   )}
                 </p>
+
+                <Button
+                  variant="danger"
+                  className="mt-6"
+                  onClick={() =>
+                    handleRemove(item.id, item.name)
+                  }
+                >
+                  🗑 Remove
+                </Button>
+
               </div>
 
               <div className="flex items-center gap-3">
@@ -93,7 +119,9 @@ export default function CartPage() {
                   variant="secondary"
                   className="h-11 w-11 rounded-lg p-0 text-2xl"
                   disabled={item.quantity <= 1}
-                  onClick={() => decreaseQuantity(item.id)}
+                  onClick={() =>
+                    decreaseQuantity(item.id)
+                  }
                 >
                   −
                 </Button>
@@ -110,22 +138,29 @@ export default function CartPage() {
                   type="button"
                   variant="secondary"
                   className="h-11 w-11 rounded-lg p-0 text-2xl"
-                  onClick={() => increaseQuantity(item.id)}
+                  onClick={() =>
+                    increaseQuantity(item.id)
+                  }
                 >
                   +
                 </Button>
 
               </div>
+
             </Card>
+
           ))}
+
         </div>
 
-        <Card className="h-fit sticky top-28">
+        <Card className="sticky top-28 h-fit">
+
           <h2 className="mb-8 text-2xl font-bold text-gray-800">
             Order Summary
           </h2>
 
           <div className="mb-4 flex justify-between">
+
             <span className="text-gray-600">
               Items
             </span>
@@ -133,16 +168,19 @@ export default function CartPage() {
             <span className="font-semibold">
               {cartItems.length}
             </span>
+
           </div>
 
           <div className="mb-8 flex justify-between">
-            <span  className="text-xl text-gray-800 font-bold">
+
+            <span className="text-xl font-bold text-gray-800">
               Total
             </span>
 
             <span className="text-2xl font-extrabold text-green-700">
               {formatCurrency(total)}
             </span>
+
           </div>
 
           <Link href="/checkout">
@@ -161,8 +199,11 @@ export default function CartPage() {
           >
             Clear Cart
           </Button>
+
         </Card>
+
       </div>
+
     </main>
   );
 }

@@ -7,10 +7,10 @@ import { useAuth } from "@/context/AuthContext";
 import { useCheckout } from "@/context/checkoutContext";
 
 import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import SectionTitle from "@/components/ui/SectionTitle";
-import Button from "@/components/ui/Button";
 
 import { formatCurrency } from "@/lib/formatCurrency";
 import { formatDate } from "@/lib/formatDate";
@@ -33,8 +33,7 @@ export default function OrderConfirmationPage() {
   }, [user, router]);
 
   const total = orderItems.reduce(
-    (sum, item) =>
-      sum + item.price * item.quantity,
+    (sum, item) => sum + item.price * item.quantity,
     0
   );
 
@@ -58,9 +57,11 @@ export default function OrderConfirmationPage() {
         subtitle="Thank you for shopping with My Store."
       />
 
+      {/* Success Card */}
+
       <Card className="mb-10 text-center">
 
-        <div className="mb-5 text-7xl">
+        <div className="mb-4 text-7xl">
           ✅
         </div>
 
@@ -74,19 +75,23 @@ export default function OrderConfirmationPage() {
 
       </Card>
 
+      {/* Order Info + Customer */}
+
       <div className="grid gap-8 lg:grid-cols-2">
 
         <Card>
 
-          <h2 className="mb-6 text-2xl font-bold">
-            Order Information
+          <h2 className="mb-6 border-b pb-3 text-2xl font-bold text-gray-800">
+            📦 Order Information
           </h2>
 
           <div className="space-y-5">
 
-            <div className="flex justify-between">
+            <div className="flex items-center justify-between rounded-lg bg-gray-50 p-4">
 
-              <span>Order Number</span>
+              <span className="font-semibold text-gray-600">
+                Order Number
+              </span>
 
               <Badge variant="primary">
                 #{orderNumber}
@@ -94,11 +99,13 @@ export default function OrderConfirmationPage() {
 
             </div>
 
-            <div className="flex justify-between">
+            <div className="flex items-center justify-between rounded-lg bg-gray-50 p-4">
 
-              <span>Order Date</span>
+              <span className="font-semibold text-gray-600">
+                Order Date
+              </span>
 
-              <span>
+              <span className="font-semibold text-gray-900">
                 {formatDate(new Date())}
               </span>
 
@@ -110,31 +117,51 @@ export default function OrderConfirmationPage() {
 
         <Card>
 
-          <h2 className="mb-6 text-2xl font-bold">
-            Customer Details
+          <h2 className="mb-6 border-b pb-3 text-2xl font-bold text-gray-800">
+            👤 Customer Details
           </h2>
 
           <div className="space-y-4">
 
-            <p>
-              <strong>Name:</strong>{" "}
-              {checkoutData.name}
-            </p>
+            <div className="rounded-lg bg-gray-50 p-4">
+              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+                Name
+              </p>
 
-            <p>
-              <strong>Email:</strong>{" "}
-              {checkoutData.email}
-            </p>
+              <p className="mt-1 text-lg font-semibold text-gray-900">
+                {checkoutData.name}
+              </p>
+            </div>
 
-            <p>
-              <strong>Phone:</strong>{" "}
-              {checkoutData.phone}
-            </p>
+            <div className="rounded-lg bg-gray-50 p-4">
+              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+                Email
+              </p>
 
-            <p>
-              <strong>Address:</strong>{" "}
-              {checkoutData.address}
-            </p>
+              <p className="mt-1 text-lg text-gray-900 break-all">
+                {checkoutData.email}
+              </p>
+            </div>
+
+            <div className="rounded-lg bg-gray-50 p-4">
+              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+                Phone
+              </p>
+
+              <p className="mt-1 text-lg text-gray-900">
+                {checkoutData.phone}
+              </p>
+            </div>
+
+            <div className="rounded-lg bg-gray-50 p-4">
+              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+                Delivery Address
+              </p>
+
+              <p className="mt-1 text-lg text-gray-900">
+                {checkoutData.address}
+              </p>
+            </div>
 
           </div>
 
@@ -142,10 +169,12 @@ export default function OrderConfirmationPage() {
 
       </div>
 
+      {/* Order Summary */}
+
       <Card className="mt-10">
 
-        <h2 className="mb-8 text-3xl font-bold">
-          Order Summary
+        <h2 className="mb-8 border-b pb-4 text-3xl font-bold text-gray-800">
+          🛍 Order Summary
         </h2>
 
         <div className="space-y-5">
@@ -154,32 +183,44 @@ export default function OrderConfirmationPage() {
 
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-xl border p-5 md:flex-row md:items-center"
+              className="rounded-xl border border-gray-200 bg-gray-50 p-6 transition hover:shadow-md"
             >
 
-              <div>
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
-                <h3 className="text-xl font-bold">
-                  {item.name}
-                </h3>
+                <div>
 
-                <p className="mt-2 text-gray-500">
-                  Quantity: {item.quantity}
-                </p>
+                  <h3 className="text-xl font-bold text-gray-900">
+                    {item.name}
+                  </h3>
 
-              </div>
+                  <div className="mt-3 flex flex-wrap gap-3">
 
-              <div className="mt-4 text-left md:mt-0 md:text-right">
+                    <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700">
+                      Qty: {item.quantity}
+                    </span>
 
-                <p>
-                  {formatCurrency(item.price)}
-                </p>
+                    <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700">
+                      {formatCurrency(item.price)}
+                    </span>
 
-                <p className="mt-2 text-lg font-bold text-green-700">
-                  {formatCurrency(
-                    item.price * item.quantity
-                  )}
-                </p>
+                  </div>
+
+                </div>
+
+                <div className="text-left md:text-right">
+
+                  <p className="text-sm text-gray-500">
+                    Subtotal
+                  </p>
+
+                  <p className="text-3xl font-extrabold text-green-700">
+                    {formatCurrency(
+                      item.price * item.quantity
+                    )}
+                  </p>
+
+                </div>
 
               </div>
 
@@ -189,12 +230,12 @@ export default function OrderConfirmationPage() {
 
         </div>
 
-        <hr className="my-8" />
+        <div className="my-10 border-t"></div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between rounded-xl bg-green-50 p-6">
 
-          <span className="text-3xl font-bold">
-            Total
+          <span className="text-2xl font-bold text-gray-800">
+            Grand Total
           </span>
 
           <span className="text-4xl font-extrabold text-green-700">
@@ -203,9 +244,11 @@ export default function OrderConfirmationPage() {
 
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 flex justify-center">
 
           <Button
+            variant="success"
+            className="px-10"
             onClick={() => router.push("/")}
           >
             Continue Shopping

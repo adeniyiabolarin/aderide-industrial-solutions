@@ -41,13 +41,19 @@ CREATE TABLE `VerificationToken` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- AddForeignKey
-ALTER TABLE `Account` ADD CONSTRAINT `Account_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `user`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `Account` ADD CONSTRAINT `Account_userId_fkey`
+FOREIGN KEY (`userId`) REFERENCES `User`(`id`)
+ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Session` ADD CONSTRAINT `Session_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `user`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `Session` ADD CONSTRAINT `Session_userId_fkey`
+FOREIGN KEY (`userId`) REFERENCES `User`(`id`)
+ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AlterTable
-ALTER TABLE `user` ADD COLUMN `emailVerified` DATETIME(3) NULL;
+ALTER TABLE `User`
+ADD COLUMN `emailVerified` DATETIME(3) NULL;
 
 -- AlterTable
-ALTER TABLE `user` ADD COLUMN `image` VARCHAR(191) NULL;
+ALTER TABLE `User`
+ADD COLUMN `image` VARCHAR(191) NULL;

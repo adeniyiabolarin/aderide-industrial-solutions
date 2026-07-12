@@ -8,19 +8,24 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    const products = await prisma.product.findMany({
-      orderBy: {
-        id: "desc",
-      },
-    });
+    const database = await prisma.$queryRawUnsafe(
+      "SELECT DATABASE() AS databaseName"
+    );
 
-    return NextResponse.json(products);
+    const tables = await prisma.$queryRawUnsafe(
+      "SHOW TABLES"
+    );
+
+    return NextResponse.json({
+      database,
+      tables,
+    });
   } catch (error) {
     console.error(error);
 
     return NextResponse.json(
       {
-        message: "Failed to fetch products.",
+        error: String(error),
       },
       {
         status: 500,

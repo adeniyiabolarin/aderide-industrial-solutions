@@ -67,8 +67,8 @@ export async function POST(request: Request) {
       )}`;
 
     const callbackUrl =
-      process.env.PAYSTACK_CALLBACK_URL ??
-      "http://localhost:3000/payment-success";
+      process.env.PAYSTACK_CALLBACK_URL ||
+      `${process.env.NEXTAUTH_URL}/payment-success`;
 
     const paystackResponse = await fetch(
       "https://api.paystack.co/transaction/initialize",

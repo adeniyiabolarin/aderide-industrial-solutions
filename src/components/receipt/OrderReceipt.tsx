@@ -39,63 +39,87 @@ export default function OrderReceipt({
   return (
     <div id="receipt">
 
-      <Card>
+      <Card className="mx-auto max-w-5xl bg-white shadow-xl">
 
-        <div className="mb-10 text-center">
+        {/* ========================= */}
+        {/* Header */}
+        {/* ========================= */}
+
+        <div className="border-b pb-8 text-center">
 
           <h1 className="text-4xl font-extrabold text-green-700">
-            My Store
+            MY STORE
           </h1>
 
           <p className="mt-2 text-gray-500">
             Official Payment Receipt
           </p>
 
+          <div className="mt-5">
+            <Badge variant="success">
+              PAYMENT SUCCESSFUL
+            </Badge>
+          </div>
+
         </div>
 
-        {/* Order Information */}
+        {/* ========================= */}
+        {/* Order + Customer */}
+        {/* ========================= */}
 
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid gap-10 lg:grid-cols-2">
 
-          <Card>
+          <section>
 
-            <h2 className="mb-6 border-b pb-3 text-2xl font-bold">
+            <h2 className="mb-5 text-xl font-bold border-b pb-2">
               📦 Order Information
             </h2>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
 
-              <div className="flex items-center justify-between rounded-lg bg-gray-50 p-4">
+              <div className="flex justify-between">
 
-                <span className="font-semibold">
+                <span className="text-gray-500">
                   Order Number
                 </span>
 
-                <Badge variant="primary">
+                <span className="font-bold">
                   #{orderNumber}
-                </Badge>
+                </span>
 
               </div>
 
-              <div className="flex items-center justify-between rounded-lg bg-gray-50 p-4">
+              <div className="flex justify-between">
 
-                <span className="font-semibold">
-                  Date
+                <span className="text-gray-500">
+                  Order Date
                 </span>
 
-                <span>
+                <span className="font-semibold">
                   {formatDate(new Date())}
                 </span>
 
               </div>
 
+              <div className="flex justify-between">
+
+                <span className="text-gray-500">
+                  Payment Status
+                </span>
+
+                <Badge variant="success">
+                  Paid
+                </Badge>
+
+              </div>
+
             </div>
 
-          </Card>
+          </section>
 
-          <Card>
+          <section>
 
-            <h2 className="mb-6 border-b pb-3 text-2xl font-bold">
+            <h2 className="mb-5 text-xl font-bold border-b pb-2">
               👤 Customer Details
             </h2>
 
@@ -104,10 +128,10 @@ export default function OrderReceipt({
               <div>
 
                 <p className="text-sm text-gray-500">
-                  Name
+                  Full Name
                 </p>
 
-                <p className="font-semibold">
+                <p className="font-semibold text-gray-900">
                   {checkoutData.name}
                 </p>
 
@@ -119,7 +143,9 @@ export default function OrderReceipt({
                   Email
                 </p>
 
-                <p>{checkoutData.email}</p>
+                <p className="text-gray-900 break-all">
+                  {checkoutData.email}
+                </p>
 
               </div>
 
@@ -129,62 +155,68 @@ export default function OrderReceipt({
                   Phone
                 </p>
 
-                <p>{checkoutData.phone}</p>
+                <p className="text-gray-900">
+                  {checkoutData.phone}
+                </p>
 
               </div>
 
               <div>
 
                 <p className="text-sm text-gray-500">
-                  Address
+                  Delivery Address
                 </p>
 
-                <p>{checkoutData.address}</p>
+                <p className="text-gray-900">
+                  {checkoutData.address}
+                </p>
 
               </div>
 
             </div>
 
-          </Card>
+          </section>
 
         </div>
 
-        {/* Products */}
+        {/* ========================= */}
+        {/* Purchased Items */}
+        {/* ========================= */}
 
-        <div className="mt-10">
+        <div className="mt-12">
 
-          <h2 className="mb-6 border-b pb-3 text-2xl font-bold">
+          <h2 className="mb-6 text-2xl font-bold border-b pb-3">
             🛍 Purchased Items
           </h2>
 
-          <div className="space-y-5">
+          <div className="space-y-4">
 
             {orderItems.map((item) => (
 
               <div
                 key={item.id}
-                className="flex items-center justify-between rounded-lg border p-5"
+                className="flex items-center justify-between rounded-xl border border-gray-200 p-5"
               >
 
                 <div>
 
-                  <h3 className="font-bold">
+                  <h3 className="text-lg font-bold">
                     {item.name}
                   </h3>
 
-                  <p className="text-sm text-gray-500">
-                    Qty: {item.quantity}
+                  <p className="mt-1 text-sm text-gray-500">
+                    Quantity: {item.quantity}
                   </p>
 
                 </div>
 
                 <div className="text-right">
 
-                  <p className="font-semibold">
+                  <p className="text-gray-500">
                     {formatCurrency(item.price)}
                   </p>
 
-                  <p className="text-green-700 font-bold">
+                  <p className="mt-1 text-xl font-bold text-green-700">
                     {formatCurrency(
                       item.price * item.quantity
                     )}
@@ -200,27 +232,43 @@ export default function OrderReceipt({
 
         </div>
 
+        {/* ========================= */}
         {/* Total */}
+        {/* ========================= */}
 
-        <div className="mt-10 flex items-center justify-between rounded-xl bg-green-50 p-6">
+        <div className="mt-10 rounded-xl bg-green-50 p-6">
 
-          <span className="text-2xl font-bold">
-            Grand Total
-          </span>
+          <div className="flex items-center justify-between">
 
-          <span className="text-3xl font-extrabold text-green-700">
-            {formatCurrency(total)}
-          </span>
+            <span className="text-2xl font-bold">
+              Grand Total
+            </span>
+
+            <span className="text-4xl font-extrabold text-green-700">
+              {formatCurrency(total)}
+            </span>
+
+          </div>
 
         </div>
 
-        <div className="mt-10 border-t pt-6 text-center text-sm text-gray-500">
+        {/* ========================= */}
+        {/* Footer */}
+        {/* ========================= */}
 
-          Thank you for shopping with My Store.
+        <div className="mt-12 border-t pt-8 text-center">
 
-          <br />
+          <p className="font-semibold text-gray-700">
+            Thank you for shopping with My Store.
+          </p>
 
-          This receipt serves as proof of payment.
+          <p className="mt-2 text-sm text-gray-500">
+            This receipt serves as proof of payment.
+          </p>
+
+          <p className="mt-6 text-xs text-gray-400">
+            Generated on {formatDate(new Date())}
+          </p>
 
         </div>
 

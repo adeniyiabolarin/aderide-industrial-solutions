@@ -13,5 +13,10 @@ export async function requireAdmin() {
     redirect("/");
   }
 
-  return session.user;
+  return {
+    id: Number(session.user.id),
+    name: session.user.name,
+    email: session.user.email,
+    role: session.user.role,
+  };
 }

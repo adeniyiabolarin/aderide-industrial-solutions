@@ -9,20 +9,36 @@ export async function GET(request: Request) {
 
     if (!email) {
       return NextResponse.json(
-        { message: "Email is required." },
-        { status: 400 }
+        {
+          message: "Email is required.",
+        },
+        {
+          status: 400,
+        }
       );
     }
 
     const orders = await prisma.order.findMany({
       where: {
-        email: email,
+        email,
       },
+
       orderBy: {
         createdAt: "desc",
       },
+
+      include: {
+        orderitem: {
+          include: {
+            product: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+      },
     });
-    
 
     return NextResponse.json(orders);
   } catch (error) {

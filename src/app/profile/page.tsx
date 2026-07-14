@@ -11,14 +11,28 @@ import EmptyState from "@/components/ui/EmptyState";
 import Loading from "@/components/ui/Loading";
 import SectionTitle from "@/components/ui/SectionTitle";
 
+import ProfileReceiptActions from "@/components/profile/ProfileReceiptActions";
+
 import { formatCurrency } from "@/lib/formatCurrency";
 import { formatDate } from "@/lib/formatDate";
+
+interface OrderItem {
+  id: number;
+  quantity: number;
+  price: number;
+  product: {
+    name: string;
+  };
+}
 
 interface Order {
   id: number;
   totalPrice: number;
   status: string;
   createdAt: string;
+  customer: string;
+  email: string;
+  orderitem: OrderItem[];
 }
 
 export default function ProfilePage() {
@@ -36,12 +50,11 @@ export default function ProfilePage() {
       router.push("/login");
       return;
     }
-    const currentUser = user;
 
     async function loadOrders() {
       try {
         const response = await fetch(
-          `/api/orders/user?email=${currentUser.email}`
+          `/api/orders/user?email=${user!.email}`
         );
 
         if (!response.ok) {
@@ -146,40 +159,73 @@ export default function ProfilePage() {
 
             <Card
               key={order.id}
-              className="flex flex-col justify-between gap-6 md:flex-row md:items-center"
+              className="space-y-6"
             >
 
-              <div>
+              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
 
-                <h3 className="text-2xl font-bold text-gray-800">
-                  Order #{order.id}
-                </h3>
+                <div>
 
-                <p className="mt-2 text-gray-500">
-                  {formatDate(
-                    order.createdAt
-                  )}
-                </p>
+                  <h3 className="text-2xl font-bold text-gray-800">
+                    Order #{order.id}
+                  </h3>
 
-              </div>
+                  <p className="mt-2 text-gray-500">
+                    {formatDate(
+                      order.createdAt
+                    )}
+                  </p>
 
-              <div className="text-left md:text-right">
+                </div>
 
-                <p className="text-2xl font-extrabold text-green-700">
-                  {formatCurrency(
-                    order.totalPrice
-                  )}
-                </p>
+                <div className="text-left md:text-right">
 
-                <div className="mt-3">
+                  <p className="text-2xl font-extrabold text-green-700">
+                    {formatCurrency(
+                      order.totalPrice
+                    )}
+                  </p>
 
-                  <Badge variant="success">
-                    {order.status}
-                  </Badge>
+                  <div className="mt-3">
+
+                    <Badge
+                      variant={
+                        order.status === "Paid"
+                          ? "success"
+                          : "warning"
+                      }
+                    >
+                      {order.status}
+                    </Badge>
+
+                  </div>
 
                 </div>
 
               </div>
+
+              {order.status === "Paid" && (
+
+                <ProfileReceiptActions
+                  orderNumber={order.id}
+                  customerName={order.customer}
+                  email={order.email}
+                  phone="N/A"
+                  address="N/A"
+                  items={order.orderitem.map(
+                    (item) => ({
+                      id: item.id,
+                      name:
+                        item.product.name,
+                      quantity:
+                        item.quantity,
+                      price:
+                        item.price,
+                    })
+                  )}
+                />
+
+              )}
 
             </Card>
 

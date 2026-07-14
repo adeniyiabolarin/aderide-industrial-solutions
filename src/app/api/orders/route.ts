@@ -149,6 +149,9 @@ export async function POST(request: Request) {
       }
 
       return newOrder;
+    },
+    {
+      timeout: 20000, // 20 seconds
     });
 
     return NextResponse.json({

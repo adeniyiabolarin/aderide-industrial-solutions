@@ -11,6 +11,8 @@ import EmptyState from "@/components/ui/EmptyState";
 import Loading from "@/components/ui/Loading";
 import SectionTitle from "@/components/ui/SectionTitle";
 
+import { SITE } from "@/lib/site";
+
 import { Product } from "@/types/product";
 
 export default function Home() {
@@ -253,6 +255,83 @@ export default function Home() {
         </div>
 
       </section>
+
+      {/* Footer */}
+
+      <footer className="border-t bg-slate-900 text-gray-300">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-3 lg:px-8">
+
+          <div>
+            <h2 className="text-2xl font-bold text-white">
+              {SITE.name}
+            </h2>
+
+            <p className="mt-3 text-sm leading-7 text-gray-400">
+              {SITE.description}
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-white">
+              Quick Links
+            </h3>
+
+            <ul className="mt-4 space-y-2 text-sm">
+
+              <li>
+                <a
+                  href="/"
+                  className="transition hover:text-white"
+                >
+                  Home
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/about"
+                  className="transition hover:text-white"
+                >
+                  About
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/contact"
+                  className="transition hover:text-white"
+                >
+                  Contact
+                </a>
+              </li>
+
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold text-white">
+              Categories
+            </h3>
+
+            <ul className="mt-4 space-y-2 text-sm">
+
+              <li>Laptops</li>
+
+              <li>Phones</li>
+
+              <li>Accessories</li>
+
+            </ul>
+          </div>
+
+        </div>
+
+        <div className="border-t border-slate-800 py-6 text-center text-sm text-gray-400">
+
+          {SITE.copyright}
+
+        </div>
+      </footer>
 
     </main>
   );

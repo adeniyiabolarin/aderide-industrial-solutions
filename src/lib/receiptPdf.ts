@@ -1,5 +1,7 @@
 import jsPDF from "jspdf";
 
+import { SITE } from "@/lib/site";
+
 interface ReceiptItem {
   id: number;
   name: string;
@@ -31,42 +33,88 @@ export function downloadReceipt({
   let y = 20;
 
   pdf.setFontSize(22);
-  pdf.text("MY STORE", 105, y, {
-    align: "center",
-  });
+
+  pdf.text(
+    SITE.name.toUpperCase(),
+    105,
+    y,
+    {
+      align: "center",
+    }
+  );
 
   y += 12;
 
   pdf.setFontSize(16);
-  pdf.text("Payment Receipt", 105, y, {
-    align: "center",
-  });
+
+  pdf.text(
+    "Payment Receipt",
+    105,
+    y,
+    {
+      align: "center",
+    }
+  );
 
   y += 20;
 
   pdf.setFontSize(12);
 
-  pdf.text(`Order Number: #${orderNumber}`, 15, y);
+  pdf.text(
+    `Order Number: #${orderNumber}`,
+    15,
+    y
+  );
+
   y += 8;
 
-  pdf.text(`Order Date: ${orderDate}`, 15, y);
+  pdf.text(
+    `Order Date: ${orderDate}`,
+    15,
+    y
+  );
+
   y += 8;
 
-  pdf.text(`Customer: ${customerName}`, 15, y);
+  pdf.text(
+    `Customer: ${customerName}`,
+    15,
+    y
+  );
+
   y += 8;
 
-  pdf.text(`Email: ${customerEmail}`, 15, y);
+  pdf.text(
+    `Email: ${customerEmail}`,
+    15,
+    y
+  );
+
   y += 8;
 
-  pdf.text(`Phone: ${customerPhone}`, 15, y);
+  pdf.text(
+    `Phone: ${customerPhone}`,
+    15,
+    y
+  );
+
   y += 8;
 
-  pdf.text(`Address: ${customerAddress}`, 15, y);
+  pdf.text(
+    `Address: ${customerAddress}`,
+    15,
+    y
+  );
 
   y += 18;
 
   pdf.setFontSize(15);
-  pdf.text("Items Purchased", 15, y);
+
+  pdf.text(
+    "Items Purchased",
+    15,
+    y
+  );
 
   y += 10;
 
@@ -120,7 +168,7 @@ export function downloadReceipt({
   pdf.setFontSize(11);
 
   pdf.text(
-    "Thank you for shopping with My Store.",
+    `Thank you for shopping with ${SITE.name}.`,
     105,
     y,
     {

@@ -2,6 +2,7 @@ import jsPDF from "jspdf";
 
 import { formatCurrency } from "@/lib/formatCurrency";
 import { formatDate } from "@/lib/formatDate";
+import { SITE } from "@/lib/site";
 
 interface ReceiptItem {
   id: number;
@@ -47,9 +48,14 @@ export function generateReceiptPDF({
 
   pdf.setFontSize(22);
 
-  pdf.text("MY STORE", pageWidth / 2, 15, {
-    align: "center",
-  });
+  pdf.text(
+    SITE.name.toUpperCase(),
+    pageWidth / 2,
+    15,
+    {
+      align: "center",
+    }
+  );
 
   pdf.setFontSize(11);
 
@@ -225,7 +231,7 @@ export function generateReceiptPDF({
   pdf.setFont("helvetica", "italic");
 
   pdf.text(
-    "Thank you for shopping with My Store.",
+    `Thank you for shopping with ${SITE.name}.`,
     pageWidth / 2,
     y,
     {

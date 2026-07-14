@@ -5,6 +5,7 @@ import Card from "@/components/ui/Card";
 
 import { formatCurrency } from "@/lib/formatCurrency";
 import { formatDate } from "@/lib/formatDate";
+import { SITE } from "@/lib/site";
 
 interface OrderItem {
   id: number;
@@ -48,11 +49,11 @@ export default function OrderReceipt({
         <div className="border-b pb-8 text-center">
 
           <h1 className="text-4xl font-extrabold text-green-700">
-            MY STORE
+            {SITE.name}
           </h1>
 
           <p className="mt-2 text-gray-500">
-            Official Payment Receipt
+            Official Order Receipt
           </p>
 
           <div className="mt-5">
@@ -71,7 +72,7 @@ export default function OrderReceipt({
 
           <section>
 
-            <h2 className="mb-5 text-xl font-bold border-b pb-2">
+            <h2 className="mb-5 border-b pb-2 text-xl font-bold">
               📦 Order Information
             </h2>
 
@@ -119,7 +120,7 @@ export default function OrderReceipt({
 
           <section>
 
-            <h2 className="mb-5 text-xl font-bold border-b pb-2">
+            <h2 className="mb-5 border-b pb-2 text-xl font-bold">
               👤 Customer Details
             </h2>
 
@@ -143,7 +144,7 @@ export default function OrderReceipt({
                   Email
                 </p>
 
-                <p className="text-gray-900 break-all">
+                <p className="break-all text-gray-900">
                   {checkoutData.email}
                 </p>
 
@@ -185,7 +186,7 @@ export default function OrderReceipt({
 
         <div className="mt-12">
 
-          <h2 className="mb-6 text-2xl font-bold border-b pb-3">
+          <h2 className="mb-6 border-b pb-3 text-2xl font-bold">
             🛍 Purchased Items
           </h2>
 
@@ -259,11 +260,12 @@ export default function OrderReceipt({
         <div className="mt-12 border-t pt-8 text-center">
 
           <p className="font-semibold text-gray-700">
-            Thank you for shopping with My Store.
+            Thank you for shopping with {SITE.name}.
           </p>
 
           <p className="mt-2 text-sm text-gray-500">
-            This receipt serves as proof of payment.
+            We appreciate your trust in us. This receipt serves as your
+            official proof of payment and order confirmation.
           </p>
 
           <p className="mt-6 text-xs text-gray-400">

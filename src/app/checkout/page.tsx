@@ -7,12 +7,13 @@ import { useCheckout } from "@/context/checkoutContext";
 
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import EmptyState from "@/components/ui/EmptyState";
 import FormField from "@/components/ui/FormField";
 import Input from "@/components/ui/Input";
 import SectionTitle from "@/components/ui/SectionTitle";
-import EmptyState from "@/components/ui/EmptyState";
 
 import { formatCurrency } from "@/lib/formatCurrency";
+import { SITE } from "@/lib/site";
 
 export default function CheckoutPage() {
   const { cartItems } = useCart();
@@ -179,16 +180,22 @@ export default function CheckoutPage() {
 
       <SectionTitle
         title="Secure Checkout"
-        subtitle="Complete your order securely."
+        subtitle={`Complete your ${SITE.name} order with confidence.`}
       />
 
       <div className="grid gap-10 lg:grid-cols-3">
 
         <Card className="lg:col-span-2">
 
-          <h2 className="mb-8 text-2xl font-bold">
+          <h2 className="mb-2 text-2xl font-bold">
             Customer Information
           </h2>
+
+          <p className="mb-8 text-gray-600">
+            Please provide accurate delivery details so
+            your order can be processed and delivered
+            without delay.
+          </p>
 
           <div className="grid gap-5 md:grid-cols-2">
 
@@ -274,6 +281,11 @@ export default function CheckoutPage() {
             </FormField>
 
           </div>
+
+          <p className="mt-6 text-sm text-gray-500">
+            🔒 Payments are securely processed through
+            Paystack using encrypted transactions.
+          </p>
 
           <div className="mt-8">
 

@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
 
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+
+import { SITE } from "@/lib/site";
 
 export default function Navbar() {
   const router = useRouter();
@@ -50,9 +52,15 @@ export default function Navbar() {
 
         <Link
           href="/"
-          className="text-2xl font-extrabold tracking-tight text-blue-700 md:text-3xl"
+          className="flex flex-col leading-none"
         >
-          My Store
+          <span className="text-2xl font-extrabold tracking-tight text-blue-700 md:text-3xl">
+            {SITE.name}
+          </span>
+
+          <span className="hidden text-xs font-medium text-gray-500 md:block">
+            {SITE.tagline}
+          </span>
         </Link>
 
         {/* Desktop Navigation */}

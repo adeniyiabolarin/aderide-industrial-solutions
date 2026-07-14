@@ -9,6 +9,8 @@ import FormField from "@/components/ui/FormField";
 import Input from "@/components/ui/Input";
 import SectionTitle from "@/components/ui/SectionTitle";
 
+import { SITE } from "@/lib/site";
+
 export default function ContactPage() {
   const [name, setName] =
     useState("");
@@ -47,8 +49,8 @@ export default function ContactPage() {
     <main className="mx-auto max-w-7xl px-6 py-10">
 
       <SectionTitle
-        title="Contact Us"
-        subtitle="We would love to hear from you."
+        title="Contact StoreSphere"
+        subtitle={SITE.tagline}
       />
 
       <div className="grid gap-10 lg:grid-cols-3">
@@ -59,7 +61,7 @@ export default function ContactPage() {
 
           <Card>
 
-            <div className="text-5xl mb-4">
+            <div className="mb-4 text-5xl">
               📍
             </div>
 
@@ -67,8 +69,8 @@ export default function ContactPage() {
               Address
             </h2>
 
-            <p className="mt-3 text-gray-600 leading-7">
-              My Store Headquarters
+            <p className="mt-3 leading-7 text-gray-600">
+              {SITE.name} Headquarters
               <br />
               Lagos, Nigeria
             </p>
@@ -77,7 +79,7 @@ export default function ContactPage() {
 
           <Card>
 
-            <div className="text-5xl mb-4">
+            <div className="mb-4 text-5xl">
               📞
             </div>
 
@@ -93,7 +95,7 @@ export default function ContactPage() {
 
           <Card>
 
-            <div className="text-5xl mb-4">
+            <div className="mb-4 text-5xl">
               📧
             </div>
 
@@ -102,14 +104,14 @@ export default function ContactPage() {
             </h2>
 
             <p className="mt-3 text-gray-600">
-              support@mystore.com
+              {SITE.email}
             </p>
 
           </Card>
 
           <Card>
 
-            <div className="text-5xl mb-4">
+            <div className="mb-4 text-5xl">
               🕒
             </div>
 
@@ -131,9 +133,14 @@ export default function ContactPage() {
 
         <Card className="lg:col-span-2">
 
-          <h2 className="mb-8 text-3xl font-bold">
+          <h2 className="mb-2 text-3xl font-bold">
             Send Us a Message
           </h2>
+
+          <p className="mb-8 text-gray-600">
+            Have a question, feedback or need assistance?
+            Our team is here to help.
+          </p>
 
           <div className="space-y-6">
 
@@ -188,9 +195,7 @@ export default function ContactPage() {
 
             </FormField>
 
-            <Button
-              onClick={handleSubmit}
-            >
+            <Button onClick={handleSubmit}>
               Send Message
             </Button>
 

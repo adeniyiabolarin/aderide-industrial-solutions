@@ -1,26 +1,30 @@
 import Link from "next/link";
 
+import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import SectionTitle from "@/components/ui/SectionTitle";
-import Badge from "@/components/ui/Badge";
+
+import { SITE } from "@/lib/site";
 
 export default function AboutPage() {
   return (
     <main className="mx-auto max-w-7xl px-6 py-10">
 
       <SectionTitle
-        title="About My Store"
-        subtitle="Providing quality products with secure online shopping."
+        title={`About ${SITE.name}`}
+        subtitle={SITE.tagline}
       />
 
       <Card className="mb-10">
 
         <p className="text-lg leading-8 text-gray-600">
-          My Store is a modern e-commerce platform designed to provide
-          customers with a simple, fast and secure shopping experience.
-          We carefully select quality products and combine them with
-          reliable delivery and secure payment solutions.
+          <strong>{SITE.name}</strong> is a modern eCommerce platform
+          dedicated to delivering a secure, reliable and enjoyable online
+          shopping experience. We provide premium laptops, smartphones and
+          accessories while combining trusted payment solutions, fast
+          nationwide delivery and customer-focused service to ensure every
+          purchase is seamless from start to finish.
         </p>
 
       </Card>
@@ -34,9 +38,9 @@ export default function AboutPage() {
           </h2>
 
           <p className="leading-8 text-gray-600">
-            Our mission is to make online shopping simple, affordable
-            and accessible while maintaining excellent customer service
-            and trustworthy transactions.
+            To simplify online shopping by providing quality technology
+            products, secure payments, dependable delivery and exceptional
+            customer service that customers can trust every day.
           </p>
 
         </Card>
@@ -48,9 +52,9 @@ export default function AboutPage() {
           </h2>
 
           <p className="leading-8 text-gray-600">
-            We aim to become one of the most trusted online shopping
-            destinations by combining technology, quality products
-            and customer satisfaction.
+            To become one of the most trusted and innovative eCommerce
+            destinations by connecting customers with premium technology
+            products through a secure and seamless shopping experience.
           </p>
 
         </Card>
@@ -62,7 +66,7 @@ export default function AboutPage() {
         <Card>
 
           <h2 className="mb-8 text-3xl font-bold text-gray-800">
-            Why Shop With Us?
+            Why Choose {SITE.name}?
           </h2>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -78,7 +82,7 @@ export default function AboutPage() {
               </Badge>
 
               <p className="mt-4 text-gray-600">
-                Reliable nationwide delivery.
+                Reliable nationwide delivery to your doorstep.
               </p>
 
             </div>
@@ -94,7 +98,7 @@ export default function AboutPage() {
               </Badge>
 
               <p className="mt-4 text-gray-600">
-                Safe checkout powered by Paystack.
+                Safe and trusted checkout powered by Paystack.
               </p>
 
             </div>
@@ -106,11 +110,11 @@ export default function AboutPage() {
               </div>
 
               <Badge variant="warning">
-                Quality Products
+                Premium Quality
               </Badge>
 
               <p className="mt-4 text-gray-600">
-                Carefully selected products.
+                Carefully selected products from trusted brands.
               </p>
 
             </div>
@@ -126,7 +130,7 @@ export default function AboutPage() {
               </Badge>
 
               <p className="mt-4 text-gray-600">
-                Customer satisfaction is our priority.
+                Your satisfaction remains our highest priority.
               </p>
 
             </div>

@@ -10,6 +10,8 @@ import FormField from "@/components/ui/FormField";
 import Input from "@/components/ui/Input";
 import SectionTitle from "@/components/ui/SectionTitle";
 
+import { SITE } from "@/lib/site";
+
 export default function RegisterPage() {
   const router = useRouter();
 
@@ -86,7 +88,7 @@ export default function RegisterPage() {
 
           <SectionTitle
             title="Create Account"
-            subtitle="Join My Store and start shopping today."
+            subtitle={`Join ${SITE.name} and start shopping today.`}
           />
 
         </div>

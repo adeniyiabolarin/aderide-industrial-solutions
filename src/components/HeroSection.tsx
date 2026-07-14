@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import { SITE } from "@/lib/site";
+
 export default function HeroSection() {
   return (
     <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-blue-800 to-indigo-900 text-white shadow-2xl lg:rounded-3xl">
@@ -26,22 +28,23 @@ export default function HeroSection() {
 
           <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-7xl">
 
-            Discover
+            Welcome to
 
             <br />
 
-            Premium
+            {SITE.name}
 
             <br />
 
-            Technology
+            Premium Technology
 
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
 
-            Shop premium laptops, smartphones and accessories with secure online payment,
-            nationwide delivery and exceptional customer support.
+            {SITE.tagline}. Shop premium laptops, smartphones and accessories
+            with secure online payment, nationwide delivery and exceptional
+            customer support.
 
           </p>
 
@@ -71,8 +74,8 @@ export default function HeroSection() {
 
           <div className="w-full max-w-sm rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-xl sm:max-w-md sm:p-8">
 
-            <p className="uppercase tracking-[6px] text-blue-200 text-sm">
-              MY STORE
+            <p className="text-sm uppercase tracking-[6px] text-blue-200">
+              {SITE.name.toUpperCase()}
             </p>
 
             <h2 className="mt-3 text-4xl font-black text-yellow-300 sm:text-5xl">
@@ -161,9 +164,9 @@ export default function HeroSection() {
                     24/7 Support
                   </h3>
 
-                    <p className="text-sm text-blue-100">
+                  <p className="text-sm text-blue-100">
                     We&apos;re always available
-                    </p>
+                  </p>
 
                 </div>
 

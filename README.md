@@ -1,36 +1,346 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛒 SofyCart
 
-## Getting Started
+<div align="center">
 
-First, run the development server:
+### A Modern Full-Stack E-Commerce Platform
+
+Built with **Next.js 16**, **TypeScript**, **Prisma**, **MySQL**, **NextAuth**, **Paystack**, **Cloudinary**, and **Tailwind CSS**
+
+---
+
+### 🌐 Live Demo
+
+## https://sofycart.vercel.app
+
+</div>
+
+---
+
+# 📖 Overview
+
+SofyCart is a modern, production-ready full-stack e-commerce application developed to simulate the functionality of a real online shopping platform.
+
+The project demonstrates professional software engineering practices by integrating secure authentication, role-based authorization, online payment processing, cloud image management, responsive UI design, and an administrator dashboard capable of managing products, orders, and users.
+
+The application was designed and developed as a portfolio-quality project to showcase full-stack development skills using the latest Next.js App Router architecture.
+
+---
+
+# ✨ Key Features
+
+## 👤 Customer Features
+
+- User Registration
+- Secure Login
+- Product Catalog
+- Product Details
+- Shopping Cart
+- Wishlist
+- Secure Checkout
+- Paystack Payment
+- Download PDF Receipt
+- Print Receipt
+- Responsive Design
+- Order History
+
+---
+
+## 👨‍💼 Administrator Features
+
+- Secure Admin Authentication
+- Dashboard Analytics
+- Product Management
+- Add Products
+- Edit Products
+- Delete Products
+- Cloudinary Image Upload
+- Order Management
+- User Management
+- Promote User to Administrator
+- Remove Administrator Privileges
+- Protection Against Removing the Last Administrator
+
+---
+
+# 📸 Screenshots
+
+## Customer Experience
+
+- Home Page
+- Product Listing
+- Product Details
+- Shopping Cart
+- Wishlist
+- Checkout
+- Payment Receipt
+
+---
+
+## Administrator Experience
+
+- Dashboard
+- Product Management
+- Order Management
+- User Management
+
+> Screenshots are available inside the **screenshots/** folder.
+
+---
+
+# 🛠 Technology Stack
+
+## Frontend
+
+- Next.js 16
+- React
+- TypeScript
+- Tailwind CSS
+
+---
+
+## Backend
+
+- Next.js Route Handlers
+- Prisma ORM
+- MySQL
+
+---
+
+## Authentication
+
+- NextAuth.js
+- Credentials Provider
+- JWT Session Strategy
+
+---
+
+## Payment Gateway
+
+- Paystack
+
+---
+
+## Cloud Storage
+
+- Cloudinary
+
+---
+
+## Deployment
+
+- Vercel
+- Railway MySQL
+
+---
+
+# 🏗 System Architecture
+
+```
+User
+   │
+   ▼
+Next.js Frontend
+   │
+   ▼
+API Routes
+   │
+   ▼
+Prisma ORM
+   │
+   ▼
+MySQL Database
+
+External Services
+
+• Paystack
+• Cloudinary
+• Vercel
+• Railway
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+src
+│
+├── app
+├── auth
+├── components
+├── context
+├── data
+├── generated
+├── lib
+├── types
+│
+prisma
+│
+public
+│
+screenshots
+```
+
+---
+
+# 🚀 Getting Started
+
+Clone the repository
+
+```bash
+git clone https://github.com/adeniyiabolarin/my-store-advance.git
+```
+
+Navigate into the project
+
+```bash
+cd my-store-advance
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+# ⚙ Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+Create a `.env.local` file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+DATABASE_URL=
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+NEXTAUTH_SECRET=
 
-## Deploy on Vercel
+PAYSTACK_PUBLIC_KEY=
+PAYSTACK_SECRET_KEY=
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+# 💳 Payment Flow
+
+The checkout process follows this sequence:
+
+1. Customer fills checkout form
+2. Paystack payment initialized
+3. Order created
+4. Customer redirected to Paystack
+5. Payment verified
+6. Receipt generated
+7. Receipt downloadable as PDF
+8. Receipt printable
+
+---
+
+# 🔐 Authentication
+
+Authentication is implemented using **NextAuth.js**.
+
+Features include:
+
+- Credentials Authentication
+- JWT Sessions
+- Protected Routes
+- Role-Based Authorization
+- Admin Access Control
+
+---
+
+# 👨‍💻 Engineering Highlights
+
+This project demonstrates practical experience with:
+
+- Full-Stack Development
+- REST API Design
+- Database Modeling
+- Authentication
+- Authorization
+- Payment Integration
+- Cloud Media Storage
+- State Management
+- Responsive Design
+- Production Deployment
+- Modern React Patterns
+- App Router Architecture
+
+---
+
+# 🚧 Future Improvements
+
+Future versions may include:
+
+- Product Reviews
+- Product Ratings
+- Coupons & Discounts
+- Search Filters
+- Order Tracking
+- Email Notifications
+- Inventory Alerts
+- Sales Analytics
+- Multiple Payment Providers
+- Customer Support Chat
+
+---
+
+# 👨‍💻 Author
+
+## Adeniyi Abolarin
+
+Mechanical Engineer transitioning into Full-Stack Software Engineering.
+
+Passionate about building scalable, maintainable, and production-ready web applications using modern JavaScript technologies.
+
+GitHub:
+
+https://github.com/adeniyiabolarin
+
+---
+
+# 📄 License
+
+This project was developed for educational, portfolio, and demonstration purposes.
+
+---
+
+# 🙏 Acknowledgements
+
+Special thanks to the teams behind:
+
+- Next.js
+- React
+- Prisma
+- NextAuth.js
+- Tailwind CSS
+- Paystack
+- Cloudinary
+- Railway
+- Vercel
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project interesting, please consider giving it a star.
+
+Thank you for visiting the SofyCart repository.
+
+</div>

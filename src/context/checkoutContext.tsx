@@ -27,7 +27,7 @@ interface CheckoutContextType {
     ) => void;
 }
 
- 
+
 
 const CheckoutContext =
     createContext<
@@ -35,42 +35,42 @@ const CheckoutContext =
     >(undefined);
 
 
-export function CheckoutProvider({children,}: 
-        {children: ReactNode;}) {
-        const [
-            checkoutData,
-            setCheckoutData,
-        ] = useState<CheckoutData>({
-            name: "",
-            email: "",
-            phone: "",
-            address: "",
-        });
+export function CheckoutProvider({ children, }:
+    { children: ReactNode; }) {
+    const [
+        checkoutData,
+        setCheckoutData,
+    ] = useState<CheckoutData>({
+        name: "",
+        email: "",
+        phone: "",
+        address: "",
+    });
 
-        const [
-            orderItems,
-            setOrderItems,
-        ] = useState<CartItem[]>([]); 
-        
-        const [
-  orderNumber,
-  setOrderNumber,
-] = useState(0);
+    const [
+        orderItems,
+        setOrderItems,
+    ] = useState<CartItem[]>([]);
 
-        return (
-            <CheckoutContext.Provider
-                value={{
-                    checkoutData,
-                    setCheckoutData,
-                    orderItems,
-                    setOrderItems, 
-                    orderNumber,
-                    setOrderNumber,
-                }}
-            >
-                {children}
-            </CheckoutContext.Provider>
-        );
+    const [
+        orderNumber,
+        setOrderNumber,
+    ] = useState(0);
+
+    return (
+        <CheckoutContext.Provider
+            value={{
+                checkoutData,
+                setCheckoutData,
+                orderItems,
+                setOrderItems,
+                orderNumber,
+                setOrderNumber,
+            }}
+        >
+            {children}
+        </CheckoutContext.Provider>
+    );
 }
 export function useCheckout() {
     const context =

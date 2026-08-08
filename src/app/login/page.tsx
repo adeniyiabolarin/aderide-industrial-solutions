@@ -32,6 +32,7 @@ export default function LoginPage() {
   async function handleLogin() {
     setError("");
 
+
     const success = await login(
       email,
       password
@@ -117,7 +118,7 @@ export default function LoginPage() {
 
             <p className="text-gray-600">
 
-            Don&apos;t have an account?
+            Don't have an account?
 
             <Link
               href="/register"

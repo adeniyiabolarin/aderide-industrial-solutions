@@ -4,6 +4,8 @@ interface BadgeProps {
   children: ReactNode;
 
   variant?:
+   // ?= means optional property; if not provided, 
+   // default value will be used
     | "primary"
     | "success"
     | "warning"

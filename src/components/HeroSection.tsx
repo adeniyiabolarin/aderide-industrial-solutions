@@ -6,13 +6,14 @@ import { SITE } from "@/lib/site";
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-blue-800 to-indigo-900 text-white shadow-2xl lg:rounded-3xl">
+    <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-blue-800 to-indigo-900
+                         text-white shadow-2xl lg:rounded-3xl">
 
       {/* Background Blur */}
 
-      <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+      <div className="absolute -left-24 top-0 h-72 w-75 rounded-full bg-red-500/20 blur-3xl" />
 
-      <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
+      <div className="absolute -right-24 bottom-0 h-200 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
 
       <div className="relative z-10 grid gap-10 px-6 py-14 sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-24">
 

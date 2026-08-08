@@ -1,7 +1,28 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import path from "path";
+import cloudinary from "../src/lib/cloudinary";
 
 const prisma = new PrismaClient();
+
+async function uploadSeedImage(fileName: string) {
+  const filePath = path.join(
+    process.cwd(),
+    "prisma",
+    "seed-images",
+    fileName
+  );
+
+  const publicId = path.parse(fileName).name;
+
+  const result = await cloudinary.uploader.upload(filePath, {
+    folder: "my-store",
+    public_id: publicId,
+    overwrite: true,
+  });
+
+  return result.secure_url;
+}
 
 async function main() {
   console.log("🌱 Starting database seed...");
@@ -46,7 +67,7 @@ async function main() {
     {
       name: "MacBook Pro M4",
       price: 2300000,
-      image: "/products/macbook-pro.jpg",
+      imageFile: "macbook-pro.jpg",
       description: "Apple MacBook Pro M4 16-inch",
       category: "Laptops",
       stock: 10,
@@ -54,7 +75,7 @@ async function main() {
     {
       name: "MacBook Air M3",
       price: 1250000,
-      image: "/products/macbook-air.jpg",
+      imageFile: "macbook-air.jpg",
       description: "Apple MacBook Air M3 13-inch",
       category: "Laptops",
       stock: 15,
@@ -62,7 +83,7 @@ async function main() {
     {
       name: "Dell XPS 15",
       price: 1850000,
-      image: "/products/dell-xps.jpg",
+      imageFile: "dell-xps.jpg",
       description: "Dell XPS 15 Intel Core Ultra",
       category: "Laptops",
       stock: 8,
@@ -70,7 +91,7 @@ async function main() {
     {
       name: "HP Spectre x360",
       price: 1650000,
-      image: "/products/hp-spectre.jpg",
+      imageFile: "hp-spectre.jpg",
       description: "HP Spectre x360 OLED",
       category: "Laptops",
       stock: 7,
@@ -78,76 +99,128 @@ async function main() {
     {
       name: "Lenovo ThinkPad X1 Carbon",
       price: 1750000,
-      image: "/products/thinkpad-x1.jpg",
-      description:
-        "Lenovo ThinkPad X1 Carbon Gen 13",
+      imageFile: "thinkpad-x1.jpg",
+      description: "Lenovo ThinkPad X1 Carbon Gen 13",
       category: "Laptops",
       stock: 6,
     },
     {
       name: "iPhone 17 Pro",
       price: 2100000,
-      image: "/products/iphone17pro.jpg",
-      description:
-        "Apple iPhone 17 Pro 256GB",
+      imageFile: "iphone17pro.jpg",
+      description: "Apple iPhone 17 Pro 256GB",
       category: "Phones",
       stock: 20,
     },
     {
       name: "Samsung Galaxy S25 Ultra",
       price: 1850000,
-      image: "/products/galaxy-s25.jpg",
-      description:
-        "Samsung Galaxy S25 Ultra",
+      imageFile: "galaxy-s25.jpg",
+      description: "Samsung Galaxy S25 Ultra",
       category: "Phones",
       stock: 18,
     },
     {
       name: "Sony WH-1000XM6",
       price: 480000,
-      image: "/products/sony-headphones.jpg",
-      description:
-        "Noise Cancelling Headphones",
+      imageFile: "sony-headphones.jpg",
+      description: "Noise Cancelling Headphones",
       category: "Accessories",
       stock: 25,
     },
     {
       name: "Apple AirPods Pro",
       price: 420000,
-      image: "/products/airpods-pro.jpg",
-      description:
-        "Apple AirPods Pro (2nd Gen)",
+      imageFile: "airpods-pro.jpg",
+      description: "Apple AirPods Pro (2nd Gen)",
       category: "Accessories",
       stock: 30,
     },
     {
       name: "Logitech MX Master 3S",
       price: 150000,
-      image: "/products/mx-master.jpg",
-      description:
-        "Professional Wireless Mouse",
+      imageFile: "mx-master.jpg",
+      description: "Professional Wireless Mouse",
       category: "Accessories",
       stock: 40,
     },
   ];
 
   for (const product of products) {
-    const exists =
+    const existingProduct =
       await prisma.product.findFirst({
         where: {
           name: product.name,
         },
       });
 
-    if (!exists) {
+    // ==========================
+    // Product does not exist
+    // ==========================
+
+    if (!existingProduct) {
+      console.log(
+        `☁️ Uploading ${product.imageFile} to Cloudinary...`
+      );
+
+      const imageUrl = await uploadSeedImage(
+        product.imageFile
+      );
+
       await prisma.product.create({
-        data: product,
+        data: {
+          name: product.name,
+          price: product.price,
+          image: imageUrl,
+          description: product.description,
+          category: product.category,
+          stock: product.stock,
+        },
       });
 
       console.log(
-        `✅ ${product.name} added`
+        `✅ ${product.name} added.`
       );
+
+      continue;
     }
+
+    // ==========================
+    // Product already has image
+    // ==========================
+
+    if (existingProduct.image) {
+      console.log(
+        `ℹ️ ${product.name} already has an image. Skipping upload.`
+      );
+
+      continue;
+    }
+
+    // ==========================
+    // Product exists without image
+    // ==========================
+
+    console.log(
+      `☁️ ${product.name} has no image. Uploading...`
+    );
+
+    const imageUrl = await uploadSeedImage(
+      product.imageFile
+    );
+
+    await prisma.product.update({
+      where: {
+        id: existingProduct.id,
+      },
+      data: {
+        image: imageUrl,
+      },
+    });
+
+    console.log(
+      `🖼️ ${product.name} image added.`
+    );
   }
 
   console.log(

@@ -84,16 +84,22 @@ export default function Home() {
           .includes(
             searchTerm.toLowerCase()
           );
+//(ByNIyi) filter any product name and any other searchTerm that can 
+// be present
 
       const matchesCategory =
         selectedCategory === "All"
           ? true
           : product.category ===
             selectedCategory;
-
+// (ByNIyi) product.category ===selectedCategory; any other category among
+// the All, Laptops, Phones, Accessories can be selected and filtered
       return (
         matchesSearch &&
         matchesCategory
+//Return true only if both matchesSearch and 
+// matchesCategory are true; 
+// otherwise, return false.
       );
     });
 

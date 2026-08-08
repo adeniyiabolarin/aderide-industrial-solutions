@@ -378,3 +378,148 @@ We're now entering the development phase:
 ✅ Product table created
 
 Next, we'll clean the project by removing the unused MongoDB and PostgreSQL remnants so the codebase only contains what your application actually uses. After that, we'll start writing the backend with Prisma and MySQL, and every new feature we add will build on this clean foundation.
+
+
+<<<
+THIS SECTION BELOW IS VERY MOST IMPORTANT GUIDANCE IN THE AUTHCONTEXT, PLEASE, HOLD IT AS THE MST ESSENTIAL TOOL TO UNDERSTAND AUTHCONTEXT MORE:(Niyi: 01/08/2026)
+
+/*
+"use client";
+
+import {
+  createContext,
+  useContext,
+  ReactNode,
+} from "react";
+import { signIn, signOut, useSession } from "next-auth/react";
+
+import { User } from "@/types/user";
+/*(alias) interface User {
+ name: string;
+ email: string;
+ password: string;
+ role: string;
+}
+import User */
+
+interface AuthContextType {
+  user: User | null;
+  loading: boolean;
+
+  register: (
+    userData: User
+  ) => void;
+
+  login: (
+    email: string,
+    password: string
+  ) => Promise<boolean>;
+
+  logout: () => Promise<void>;
+}
+
+*/
+
+The `AuthProvider` function is SofyCart's custom authentication provider. It receives the `children` prop, which represents every page and component wrapped inside `<AuthProvider>` in `layout.tsx`. Its purpose is to obtain the current authentication information from NextAuth, convert that information into the format used by SofyCart, define the authentication-related functions used by the application, and expose them through `AuthContext` so that any component using `useAuth()` can access them.
+
+The first statement inside the provider calls `useSession()`, a React Hook provided by NextAuth. This Hook returns the current authentication session and its status from the `SessionProvider`. The returned object is destructured into two variables: `session` and `status`. The `session` variable contains the authenticated user's session information if a user is signed in; otherwise it is `null`. The `status` variable indicates the current authentication state, such as `"loading"`, `"authenticated"`, or `"unauthenticated"`.
+
+Next, the code declares a variable named `user` with the type `User | null`, meaning the variable can store either a valid `User` object or `null`. The expression `session?.user` uses the optional chaining operator (`?.`), which safely attempts to access the `user` property only if `session` exists. The ternary operator (`? :`) then checks the result: if `session?.user` exists, a new `User` object is created; otherwise the variable is assigned `null`. Inside the object, the nullish coalescing operator (`??`) is used for `name` and `email`. This means that if either value is `null` or `undefined`, an empty string (`""`) is used instead. The password is deliberately assigned an empty string because NextAuth never exposes a user's password after authentication.
+
+The statement `const loading = status === "loading";` creates a Boolean variable named `loading`. Its value is `true` only while NextAuth is still resolving the authentication state. Once the authentication state has been determined, whether the user is authenticated or not, `loading` becomes `false`.
+
+The `register` function currently acts as a placeholder. It accepts a parameter named `_userData` of type `User`, but intentionally performs no registration logic. The leading underscore (`_`) indicates that the parameter is intentionally unused, while the statement `void _userData` explicitly marks it as used so that the TypeScript linter does not report it as an unused variable. As indicated by the accompanying comment, user registration is handled outside `AuthContext`.
+
+The `login` function accepts an email address and password, then calls NextAuth's `signIn()` function using the `"credentials"` provider. The option `redirect: false` instructs NextAuth to return the authentication result to this function instead of automatically redirecting the browser after the login attempt.
+
+After signIn() completes, its result is stored in the response variable. The return statement evaluates three conditions in sequence using the logical AND operator (&&): the response object must exist, it must contain an error property, and the value of response.error must be undefined. If every condition is true, the entire expression evaluates successfully. The double exclamation operator (!!) does not determine whether the login succeeded; it simply converts the final evaluation into a guaranteed Boolean value. Therefore, the function ultimately returns either true for a successful login or false for an unsuccessful one.
+
+The `logout` function signs the current user out by calling NextAuth's `signOut()` function. The option `redirect: false` instructs NextAuth to complete the sign-out process without automatically redirecting the browser, allowing SofyCart to control what happens after the user logs out.
+
+import { CheckoutData } from "@/types/checkout";
+
+interface CheckoutContextType {
+
+    orderNumber: number;
+    setOrderNumber: (number: number) => void;
+    checkoutData: CheckoutData;
+
+    setCheckoutData: (
+        data: CheckoutData
+    ) => void;
+
+    orderItems: CartItem[];
+
+    setOrderItems: (
+        items: CartItem[]
+    ) => void;
+}
+
+AUTHCONTEXT SECTION
+import { signIn, signOut, useSession } from "next-auth/react";
+
+import { User } from "@/types/user";
+/*(alias) interface User {
+ name: string;
+ email: string;
+ password: string;
+ role: string;
+}
+*/
+
+interface AuthContextType {
+  user: User | null;
+  loading: boolean;
+
+  register: (
+    userData: User
+  ) => void;
+
+  login: (
+    email: string,
+    password: string
+  ) => Promise<boolean>;
+
+  logout: () => Promise<void>;
+}
+
+const AuthContext =
+  createContext<AuthContextType | undefined>(
+    undefined
+  );
+
+
+WISHLISTCONTEXT 
+interface WishlistContextType {
+  wishlistItems: WishlistItem[];
+
+  addToWishlist: (
+    product: WishlistItem
+  ) => void;
+
+  removeFromWishlist: (
+    id: number
+  ) => void;
+}
+
+const WishlistContext =
+  createContext<WishlistContextType | undefined>(
+    undefined
+  );
+
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+import { useAuth } from "@/context/AuthContext";
+import { useCheckout } from "@/context/checkoutContext";
+
+import EmptyState from "@/components/ui/EmptyState";
+
+import OrderReceipt from "@/components/receipt/OrderReceipt";
+import ReceiptActions from "@/components/receipt/Receip
+
+
+
+
+

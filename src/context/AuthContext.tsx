@@ -8,6 +8,13 @@ import {
 import { signIn, signOut, useSession } from "next-auth/react";
 
 import { User } from "@/types/user";
+/*(alias) interface User {
+ name: string;
+ email: string;
+ password: string;
+ role: string;
+}
+import User */
 
 interface AuthContextType {
   user: User | null;
@@ -30,6 +37,8 @@ const AuthContext =
     undefined
   );
 
+
+
 export function AuthProvider({
   children,
 }: {
@@ -48,6 +57,8 @@ export function AuthProvider({
     : null;
 
   const loading = status === "loading";
+//const status: "authenticated" | "loading" | "unauthenticated"
+
 
   const register = (_userData: User) => {
     // Registration remains outside of AuthContext for now.
@@ -102,3 +113,4 @@ export function useAuth() {
 
   return context;
 }
+

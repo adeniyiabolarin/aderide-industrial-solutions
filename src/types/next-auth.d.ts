@@ -5,13 +5,11 @@ declare module "next-auth" {
     user: DefaultSession["user"] & {
       id: string | number;
       role: string;
-      image: string | null;
     };
   }
 
   interface User extends DefaultUser {
     id: string | number;
     role: string;
-    image: string | null;
   }
 }

@@ -78,6 +78,14 @@ export function CartProvider({
     }
   }, [cartItems]);
 
+  /**
+   * cartItems: CartItem[];
+
+  addToCart: (product: CartItem) => void;
+
+  removeFromCart: (id: number) => void;
+   */
+
   function addToCart(
     product: CartItem
   ) {

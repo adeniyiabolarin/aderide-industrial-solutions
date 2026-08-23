@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {Toaster} from "sonner"
+
 
 import { SessionProvider } from "next-auth/react";
 
@@ -24,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-slate-50 text-slate-900 antialiased">
         <SessionProvider>
           <AuthProvider>
             <WishlistProvider>
@@ -33,6 +35,7 @@ export default function RootLayout({
                   <Navbar />
 
                   {children}
+                  <Toaster position="top-right" />
 
                   {/* This is where the content of each page.tsx
                       will be rendered. The children prop represents

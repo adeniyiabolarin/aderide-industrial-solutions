@@ -30,8 +30,6 @@ export default function OrderStatusBadge({
     normalizedStatus.slice(1);
 
   return (
-    <Badge variant={variant}>
-      {label}
-    </Badge>
+    <Badge variant={variant}>{label}</Badge>
   );
 }

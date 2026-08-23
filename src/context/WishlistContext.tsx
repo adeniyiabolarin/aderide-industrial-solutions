@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 
+import { useAuth } from "@/context/AuthContext";
 import { WishlistItem } from "@/types/wishlist";
 
 interface WishlistContextType {
@@ -20,6 +21,8 @@ interface WishlistContextType {
   removeFromWishlist: (
     id: number
   ) => void;
+
+  clearWishlist: () => void;
 }
 
 const WishlistContext =
@@ -45,28 +48,61 @@ export function WishlistProvider({
 }: {
   children: ReactNode;
 }) {
+  const { user, loading } = useAuth();
+
   const [wishlistItems, setWishlistItems] =
     useState<WishlistItem[]>([]);
 
+  const [storageKey, setStorageKey] =
+    useState<string | null>(null);
+
   useEffect(() => {
+    if (loading) {
+      return;
+    }
+
+    if (!user?.email) {
+      setStorageKey(null);
+      setWishlistItems([]);
+      return;
+    }
+
+    const normalizedEmail =
+      user.email.trim().toLowerCase();
+
+    const key =
+      `sofycart:wishlist:${normalizedEmail}`;
+
+    setStorageKey(key);
+
     try {
       const saved =
-        localStorage.getItem("wishlistItems");
+        localStorage.getItem(key);
 
       if (saved) {
+        const parsed = JSON.parse(saved);
+
         setWishlistItems(
-          JSON.parse(saved)
+          Array.isArray(parsed)
+            ? parsed
+            : []
         );
+      } else {
+        setWishlistItems([]);
       }
     } catch {
       setWishlistItems([]);
     }
-  }, []);
+  }, [user?.email, loading]);
 
   useEffect(() => {
+    if (!storageKey) {
+      return;
+    }
+
     try {
       localStorage.setItem(
-        "wishlistItems",
+        storageKey,
         JSON.stringify(wishlistItems)
       );
     } catch (error) {
@@ -75,7 +111,7 @@ export function WishlistProvider({
         error
       );
     }
-  }, [wishlistItems]);
+  }, [wishlistItems, storageKey]);
 
   function addToWishlist(
     product: WishlistItem
@@ -105,12 +141,32 @@ export function WishlistProvider({
     );
   }
 
+  function clearWishlist() {
+    setWishlistItems([]);
+
+    if (!storageKey) {
+      return;
+    }
+
+    try {
+      localStorage.removeItem(
+        storageKey
+      );
+    } catch (error) {
+      console.error(
+        "Failed to clear wishlist:",
+        error
+      );
+    }
+  }
+
   return (
     <WishlistContext.Provider
       value={{
         wishlistItems,
         addToWishlist,
         removeFromWishlist,
+        clearWishlist,
       }}
     >
       {children}

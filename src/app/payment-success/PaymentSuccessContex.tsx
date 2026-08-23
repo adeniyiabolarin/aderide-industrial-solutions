@@ -7,6 +7,7 @@ import {
 } from "next/navigation";
 
 import { useCheckout } from "@/context/checkoutContext";
+import { useCart } from "@/context/CartContext";
 
 interface CartItem {
   id: number;
@@ -26,6 +27,8 @@ export default function PaymentSuccessContent() {
     setOrderItems,
     setOrderNumber,
   } = useCheckout();
+
+  const { clearCart } = useCart();
 
   const hasVerified =
     useRef(false);
@@ -118,7 +121,13 @@ export default function PaymentSuccessContent() {
         }
 
         // =====================================
-        // REMOVE LOCAL STORAGE
+        // CLEAR SHOPPING CART
+        // =====================================
+
+        clearCart();
+
+        // =====================================
+        // REMOVE CHECKOUT LOCAL STORAGE
         // =====================================
 
         localStorage.removeItem(
@@ -158,6 +167,7 @@ export default function PaymentSuccessContent() {
     setCheckoutData,
     setOrderItems,
     setOrderNumber,
+    clearCart,
   ]);
 
   return (

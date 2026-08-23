@@ -1,19 +1,26 @@
+import { auth } from "@/auth";
+
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const { searchParams } = new URL(request.url);
+    /*
+     * Authorization: the customer's email always comes from
+     * the authenticated session. The email query parameter is
+     * never trusted for authorization.
+     */
+    const session = await auth();
 
-    const email = searchParams.get("email")?.trim();
+    const email = session?.user?.email?.trim();
 
     if (!email) {
       return NextResponse.json(
         {
-          message: "Email is required.",
+          message: "Unauthorized.",
         },
         {
-          status: 400,
+          status: 401,
         }
       );
     }

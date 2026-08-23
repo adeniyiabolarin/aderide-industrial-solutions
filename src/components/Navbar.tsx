@@ -20,12 +20,15 @@ export default function Navbar() {
 
   const { cartItems } = useCart();
 
-  const { wishlistItems } = useWishlist();
+  const { wishlistItems } =
+    useWishlist();
 
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] =
+    useState(false);
 
   const totalItems = cartItems.reduce(
-    (sum, item) => sum + item.quantity,
+    (sum, item) =>
+      sum + item.quantity,
     0
   );
 
@@ -34,9 +37,9 @@ export default function Navbar() {
   }
 
   async function handleLogout() {
-    await logout();
-
     closeMenu();
+
+    await logout();
 
     router.push("/");
 
@@ -44,12 +47,11 @@ export default function Navbar() {
   }
 
   const navLink =
-    "font-medium text-gray-800 transition-colors duration-200 hover:text-blue-600";
+    "text-sm font-medium text-slate-700 transition-colors duration-200 hover:text-blue-700";
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-
+    <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-sm shadow-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex flex-col leading-none"
@@ -58,45 +60,51 @@ export default function Navbar() {
             {SITE.name}
           </span>
 
-          <span className="hidden text-xs font-medium text-gray-500 md:block">
+          <span className="hidden text-[11px] font-medium text-slate-500 md:block">
             {SITE.tagline}
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-
         <div className="hidden items-center gap-6 lg:flex">
-
-          <Link href="/" className={navLink}>
+          <Link
+            href="/"
+            className={navLink}
+          >
             Home
           </Link>
 
-          <Link href="/about" className={navLink}>
+          <Link
+            href="/about"
+            className={navLink}
+          >
             About
           </Link>
 
-          <Link href="/contact" className={navLink}>
+          <Link
+            href="/contact"
+            className={navLink}
+          >
             Contact
           </Link>
 
           <Link
             href="/cart"
-            className={`${navLink} flex items-center gap-2`}
+            className={`${navLink} inline-flex items-center gap-2`}
           >
             Cart
-            <Badge>{totalItems}</Badge>
+            <Badge>
+              {totalItems}
+            </Badge>
           </Link>
 
           <Link
             href="/wishlist"
-            className={`${navLink} flex items-center gap-2`}
+            className={`${navLink} inline-flex items-center gap-2`}
           >
             Wishlist
-
             <Badge variant="danger">
               {wishlistItems.length}
             </Badge>
-
           </Link>
 
           {!user ? (
@@ -140,46 +148,21 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Mobile Menu Button */}
-
         <button
           type="button"
           aria-label="Toggle navigation menu"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="
-            rounded-lg
-            border
-            border-gray-300
-            bg-white
-            p-2
-            text-3xl
-            font-bold
-            text-blue-700
-            shadow-sm
-            transition-all
-            duration-200
-            hover:bg-blue-50
-            hover:text-blue-800
-            hover:shadow-md
-            focus:outline-none
-            focus:ring-2
-            focus:ring-blue-500
-            lg:hidden
-          "
+          onClick={() =>
+            setMenuOpen(!menuOpen)
+          }
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-2xl font-bold text-blue-700 shadow-sm transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:hidden"
         >
           {menuOpen ? "✕" : "☰"}
         </button>
-
       </div>
 
-      {/* Mobile Navigation */}
-
       {menuOpen && (
-
-        <div className="border-t border-gray-200 bg-white shadow-lg lg:hidden">
-
-          <div className="flex flex-col gap-4 px-6 py-6">
-
+        <div className="border-t border-slate-200 bg-white shadow-lg lg:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6">
             <Link
               href="/"
               onClick={closeMenu}
@@ -276,11 +259,8 @@ export default function Navbar() {
                 </Button>
               </>
             )}
-
           </div>
-
         </div>
-
       )}
     </nav>
   );

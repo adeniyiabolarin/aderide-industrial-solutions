@@ -6,181 +6,73 @@ import { SITE } from "@/lib/site";
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-blue-800 to-indigo-900
-                         text-white shadow-2xl lg:rounded-3xl">
+    <section className="relative overflow-hidden rounded-[28px] border border-blue-100 bg-gradient-to-br from-slate-950 via-blue-900 to-blue-700 text-white shadow-[0_20px_60px_-28px_rgba(30,64,175,0.8)]">
+      <div className="absolute -left-12 top-10 h-44 w-44 rounded-full bg-white/10 blur-3xl" />
+      <div className="absolute -bottom-12 right-0 h-52 w-52 rounded-full bg-cyan-300/20 blur-3xl" />
 
-      {/* Background Blur */}
-
-      <div className="absolute -left-24 top-0 h-72 w-75 rounded-full bg-red-500/20 blur-3xl" />
-
-      <div className="absolute -right-24 bottom-0 h-200 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
-
-      <div className="relative z-10 grid gap-10 px-6 py-14 sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-24">
-
-        {/* Left Side */}
-
+      <div className="relative z-10 grid gap-8 px-5 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-8 lg:py-10">
         <div className="flex flex-col justify-center">
-
-          <span className="mb-5 inline-flex w-fit rounded-full bg-yellow-400 px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-900 sm:px-5 sm:text-sm">
-
-            🔥 Summer Mega Sale
-
+          <span className="mb-4 inline-flex w-fit rounded-full bg-amber-300/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-900">
+            Trusted by modern shoppers
           </span>
 
-          <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-7xl">
-
-            Welcome to
-
-            <br />
-
-            {SITE.name}
-
-            <br />
-
-            Premium Technology
-
+          <h1 className="max-w-xl text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Premium tech for everyday living.
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
-
-            {SITE.tagline}. Shop premium laptops, smartphones and accessories
-            with secure online payment, nationwide delivery and exceptional
-            customer support.
-
+          <p className="mt-4 max-w-xl text-sm leading-7 text-blue-100 sm:text-base">
+            {SITE.tagline}. Discover reliable laptops, smartphones, and accessories chosen for performance, comfort, and everyday value.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4 sm:mt-10">
-
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="#products"
-              className="rounded-xl bg-white px-7 py-3 font-bold text-blue-700 shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-gray-100"
+              className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
             >
               Shop Now
             </Link>
 
             <Link
               href="/about"
-              className="rounded-xl border border-white/40 px-7 py-3 font-bold transition duration-300 hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
             >
               Learn More
             </Link>
-
           </div>
-
         </div>
 
-        {/* Right Side */}
-
         <div className="flex items-center justify-center">
-
-          <div className="w-full max-w-sm rounded-3xl border border-white/20 bg-white/10 p-6 backdrop-blur-xl sm:max-w-md sm:p-8">
-
-            <p className="text-sm uppercase tracking-[6px] text-blue-200">
+          <div className="w-full max-w-md rounded-[24px] border border-white/15 bg-white/8 p-4 backdrop-blur-sm sm:p-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-blue-100/80">
               {SITE.name.toUpperCase()}
             </p>
 
-            <h2 className="mt-3 text-4xl font-black text-yellow-300 sm:text-5xl">
-
-              50% OFF
-
-            </h2>
-
-            <p className="mt-2 text-blue-100">
-
-              Limited Time Offer
-
-            </p>
-
-            <div className="mt-8 space-y-4">
-
-              <div className="flex items-center gap-4 rounded-xl bg-white/10 p-3 sm:p-4">
-
-                <span className="text-2xl sm:text-3xl">
-                  🚚
-                </span>
-
-                <div>
-
-                  <h3 className="font-bold">
-                    Fast Delivery
-                  </h3>
-
-                  <p className="text-sm text-blue-100">
-                    Nationwide shipping
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="flex items-center gap-4 rounded-xl bg-white/10 p-3 sm:p-4">
-
-                <span className="text-2xl sm:text-3xl">
-                  🔒
-                </span>
-
-                <div>
-
-                  <h3 className="font-bold">
-                    Secure Payment
-                  </h3>
-
-                  <p className="text-sm text-blue-100">
-                    Safe online checkout
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="flex items-center gap-4 rounded-xl bg-white/10 p-3 sm:p-4">
-
-                <span className="text-2xl sm:text-3xl">
-                  ⭐
-                </span>
-
-                <div>
-
-                  <h3 className="font-bold">
-                    Premium Products
-                  </h3>
-
-                  <p className="text-sm text-blue-100">
-                    Carefully selected products
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="flex items-center gap-4 rounded-xl bg-white/10 p-3 sm:p-4">
-
-                <span className="text-2xl sm:text-3xl">
-                  💬
-                </span>
-
-                <div>
-
-                  <h3 className="font-bold">
-                    24/7 Support
-                  </h3>
-
-                  <p className="text-sm text-blue-100">
-                    We&apos;re always available
-                  </p>
-
-                </div>
-
-              </div>
-
+            <div className="mt-3 flex items-end gap-2">
+              <span className="text-4xl font-black tracking-tight text-amber-300 sm:text-5xl">50%</span>
+              <span className="pb-1 text-sm font-medium text-blue-100">OFF</span>
             </div>
 
+            <p className="mt-2 text-sm text-blue-100">Limited-time deals on curated essentials</p>
+
+            <div className="mt-5 space-y-3">
+              {[
+                ["🚚", "Fast delivery", "Nationwide shipping"],
+                ["🔒", "Secure payment", "Safe online checkout"],
+                ["⭐", "Premium picks", "Curated for modern living"],
+                ["💬", "Expert support", "Friendly help, always"],
+              ].map(([emoji, title, description]) => (
+                <div key={title} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-xl shadow-inner">{emoji}</span>
+                  <div>
+                    <h2 className="text-sm font-semibold text-white">{title}</h2>
+                    <p className="text-xs text-blue-100">{description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

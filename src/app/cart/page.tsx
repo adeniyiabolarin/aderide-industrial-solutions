@@ -37,12 +37,7 @@ export default function CartPage() {
 
   if (cartItems.length === 0) {
     return (
-      <main className="mx-auto max-w-7xl px-6 py-10">
-        <SectionTitle
-          title="Shopping Cart"
-          subtitle="Review your selected items before checkout."
-        />
-
+      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <EmptyState
           icon="🛒"
           title="Your cart is empty"
@@ -51,9 +46,7 @@ export default function CartPage() {
 
         <div className="mt-8 flex justify-center">
           <Link href="/">
-            <Button className="w-auto">
-              Continue Shopping
-            </Button>
+            <Button className="min-h-12 w-auto px-6">Continue Shopping</Button>
           </Link>
         </div>
       </main>
@@ -61,149 +54,105 @@ export default function CartPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10">
-      <SectionTitle
-        title="Shopping Cart"
-        subtitle="Review your selected items before checkout."
-      />
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-8">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">Shopping bag</p>
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Shopping Cart</h1>
+        <p className="mt-2 text-base text-slate-600">Review your selected items before checkout.</p>
+      </div>
 
-      <div className="grid gap-10 lg:grid-cols-3">
-
-        <div className="space-y-6 lg:col-span-2">
-
+      <div className="grid gap-8 lg:grid-cols-[1.55fr_0.85fr]">
+        <div className="space-y-5">
           {cartItems.map((item) => (
-
             <Card
               key={item.id}
-              className="flex flex-col justify-between gap-6 md:flex-row"
+              className="flex flex-col gap-5 border-slate-200 p-4 shadow-sm md:flex-row md:items-center md:justify-between md:p-5"
             >
+              <div className="flex items-start gap-4">
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-2xl text-slate-700">
+                  🛍️
+                </div>
 
-              <div>
-                <h2 className="text-2xl font-bold text-gray-800">
-                  {item.name}
-                </h2>
-
-                <p className="mt-2 text-lg font-semibold text-blue-600">
-                  {formatCurrency(item.price)}
-                </p>
-
-                <p className="mt-3 text-gray-600">
-                  Quantity:
-                  <span className="ml-2 font-semibold">
-                    {item.quantity}
-                  </span>
-                </p>
-
-                <p className="mt-5 text-2xl font-bold text-green-700">
-                  {formatCurrency(
-                    item.price * item.quantity
-                  )}
-                </p>
-
-                <Button
-                  variant="danger"
-                  className="mt-6"
-                  onClick={() =>
-                    handleRemove(item.id, item.name)
-                  }
-                >
-                  🗑 Remove
-                </Button>
-
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900">{item.name}</h2>
+                  <p className="mt-2 text-base font-semibold text-blue-700">{formatCurrency(item.price)}</p>
+                  <p className="mt-2 text-sm text-slate-600">Quantity: <span className="font-semibold text-slate-800">{item.quantity}</span></p>
+                  <p className="mt-4 text-xl font-black text-emerald-700">{formatCurrency(item.price * item.quantity)}</p>
+                </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between gap-3 md:flex-col md:items-end">
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="h-11 w-11 rounded-lg border-0 p-0 text-2xl shadow-none"
+                    disabled={item.quantity <= 1}
+                    onClick={() => decreaseQuantity(item.id)}
+                  >
+                    −
+                  </Button>
 
-                <Button
-                  type="button"
-                  variant="secondary"
-                  className="h-11 w-11 rounded-lg p-0 text-2xl"
-                  disabled={item.quantity <= 1}
-                  onClick={() =>
-                    decreaseQuantity(item.id)
-                  }
-                >
-                  −
-                </Button>
+                  <div className="flex h-11 min-w-[64px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50">
+                    <span className="text-base font-bold text-slate-900">{item.quantity}</span>
+                  </div>
 
-                <div className="flex h-11 min-w-[60px] items-center justify-center rounded-lg border border-gray-300 bg-white">
-
-                  <span className="text-lg font-bold text-gray-900">
-                    {item.quantity}
-                  </span>
-
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="h-11 w-11 rounded-lg border-0 p-0 text-2xl shadow-none"
+                    onClick={() => increaseQuantity(item.id)}
+                  >
+                    +
+                  </Button>
                 </div>
 
                 <Button
-                  type="button"
-                  variant="secondary"
-                  className="h-11 w-11 rounded-lg p-0 text-2xl"
-                  onClick={() =>
-                    increaseQuantity(item.id)
-                  }
+                  variant="danger"
+                  className="min-h-10 px-4"
+                  onClick={() => handleRemove(item.id, item.name)}
                 >
-                  +
+                  Remove
                 </Button>
-
               </div>
-
             </Card>
-
           ))}
-
         </div>
 
-        <Card className="sticky top-28 h-fit">
+        <Card className="h-fit border-slate-200 bg-slate-50 shadow-sm">
+          <h2 className="text-2xl font-bold text-slate-900">Order summary</h2>
 
-          <h2 className="mb-8 text-2xl font-bold text-gray-800">
-            Order Summary
-          </h2>
+          <div className="mt-6 space-y-4">
+            <div className="flex items-center justify-between text-sm text-slate-600">
+              <span>Items</span>
+              <span className="font-semibold text-slate-800">{cartItems.length}</span>
+            </div>
 
-          <div className="mb-4 flex justify-between">
-
-            <span className="text-gray-600">
-              Items
-            </span>
-
-            <span className="font-semibold">
-              {cartItems.length}
-            </span>
-
+            <div className="flex items-center justify-between border-t border-slate-200 pt-4">
+              <span className="text-lg font-semibold text-slate-800">Total</span>
+              <span className="text-2xl font-black text-emerald-700">{formatCurrency(total)}</span>
+            </div>
           </div>
 
-          <div className="mb-8 flex justify-between">
+          <div className="mt-6 space-y-3">
+            <Link href="/checkout">
+              <Button variant="primary" className="w-full min-h-12">
+                Proceed to Checkout
+              </Button>
+            </Link>
 
-            <span className="text-xl font-bold text-gray-800">
-              Total
-            </span>
-
-            <span className="text-2xl font-extrabold text-green-700">
-              {formatCurrency(total)}
-            </span>
-
-          </div>
-
-          <Link href="/checkout">
-            <Button
-              variant="success"
-              className="w-full"
-            >
-              Proceed to Checkout
+            <Button variant="secondary" className="w-full min-h-12" onClick={clearCart}>
+              Clear Cart
             </Button>
-          </Link>
 
-          <Button
-            variant="secondary"
-            className="mt-4 w-full"
-            onClick={clearCart}
-          >
-            Clear Cart
-          </Button>
-
+            <Link href="/">
+              <Button variant="outline" className="w-full min-h-12">
+                Continue Shopping
+              </Button>
+            </Link>
+          </div>
         </Card>
-
       </div>
-
     </main>
   );
 }

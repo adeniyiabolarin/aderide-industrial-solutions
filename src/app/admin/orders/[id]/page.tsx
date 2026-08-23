@@ -42,26 +42,18 @@ export default async function OrderDetailsPage({
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-10">
-
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <SectionTitle
         title={`Order #${order.id}`}
         subtitle="Customer order details and purchased products."
+        className="text-slate-900"
       />
 
-      <OrderCustomerInfo
-        order={order}
-      />
-
-      <OrderItems 
-        items={order.orderitem}
-      />
-
-      <OrderStatusCard   
-        id={order.id}
-        status={order.status}
-      />
-
+      <div className="space-y-6">
+        <OrderCustomerInfo order={order} />
+        <OrderItems items={order.orderitem} />
+        <OrderStatusCard id={order.id} status={order.status} />
+      </div>
     </main>
   );
 }

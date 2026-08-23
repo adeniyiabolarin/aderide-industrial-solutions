@@ -80,32 +80,43 @@ export default async function AdminDashboard() {
     inventory._sum.stock ?? 0;
 
   return (
-    <main className="min-h-screen bg-gray-100">
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-indigo-800 text-white">
+        <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/5" />
+        <div className="absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-indigo-400/10" />
 
-      <section className="bg-gradient-to-r from-blue-700 to-indigo-700 text-white">
-
-        <div className="mx-auto max-w-7xl px-8 py-12">
-
-          <p className="text-sm uppercase tracking-[4px] text-blue-200">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <div className="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-blue-100 backdrop-blur-sm">
             Administration
-          </p>
+          </div>
 
-          <h1 className="mt-2 text-5xl font-extrabold">
+          <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
             Admin Dashboard
           </h1>
 
-          <p className="mt-4 text-lg text-blue-100">
-            Welcome back. Here&apos;s what&apos;s happening in your store.
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100 sm:text-base lg:text-lg">
+            Monitor store performance, inventory, customers, orders and revenue
+            from your central administration workspace.
           </p>
-
         </div>
-
       </section>
 
-      <section className="mx-auto max-w-7xl px-8 py-10">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mb-6">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+            Store Overview
+          </p>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-7">
+          <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+            Business Performance
+          </h2>
 
+          <p className="mt-2 text-sm text-slate-600">
+            Live operational statistics from SofyCart.
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <DashboardStatCard
             emoji="📦"
             title="Products"
@@ -154,25 +165,37 @@ export default async function AdminDashboard() {
             value={pendingOrders}
             color="text-orange-600"
           />
-
         </div>
 
         <QuickActions />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <section className="mt-12">
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600">
+              Store Activity
+            </p>
 
-          <RecentOrders
-            orders={recentOrders}
-          />
+            <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+              Operations Overview
+            </h2>
 
-          <LowStockProducts
-            products={lowStockItems}
-          />
+            <p className="mt-2 text-sm text-slate-600">
+              Review recent customer orders and products requiring inventory
+              attention.
+            </p>
+          </div>
 
-        </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <RecentOrders
+              orders={recentOrders}
+            />
 
+            <LowStockProducts
+              products={lowStockItems}
+            />
+          </div>
+        </section>
       </section>
-
     </main>
   );
 }

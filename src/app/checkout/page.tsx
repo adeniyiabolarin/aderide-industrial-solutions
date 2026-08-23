@@ -159,7 +159,6 @@ export default function CheckoutPage() {
 
       window.location.href =
         paymentData.authorization_url;
-
     } catch (error) {
       console.error(error);
 
@@ -176,18 +175,16 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10">
-
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <SectionTitle
         title="Secure Checkout"
         subtitle={`Complete your ${SITE.name} order with confidence.`}
+        className="text-slate-900"
       />
 
       <div className="grid gap-10 lg:grid-cols-3">
-
         <Card className="lg:col-span-2">
-
-          <h2 className="mb-2 text-2xl font-bold">
+          <h2 className="mb-2 text-2xl font-bold text-gray-800">
             Customer Information
           </h2>
 
@@ -198,7 +195,6 @@ export default function CheckoutPage() {
           </p>
 
           <div className="grid gap-5 md:grid-cols-2">
-
             <FormField label="Full Name">
               <Input
                 value={customer}
@@ -247,11 +243,9 @@ export default function CheckoutPage() {
                 placeholder="Lagos"
               />
             </FormField>
-
           </div>
 
           <div className="mt-5">
-
             <FormField label="Delivery Address">
               <Input
                 value={address}
@@ -263,11 +257,9 @@ export default function CheckoutPage() {
                 placeholder="Street Address"
               />
             </FormField>
-
           </div>
 
           <div className="mt-5">
-
             <FormField label="State">
               <Input
                 value={state}
@@ -279,7 +271,6 @@ export default function CheckoutPage() {
                 placeholder="Lagos State"
               />
             </FormField>
-
           </div>
 
           <p className="mt-6 text-sm text-gray-500">
@@ -288,7 +279,6 @@ export default function CheckoutPage() {
           </p>
 
           <div className="mt-8">
-
             <Button
               variant="success"
               onClick={
@@ -300,28 +290,21 @@ export default function CheckoutPage() {
                 ? "Redirecting to Paystack..."
                 : "Proceed to Secure Payment"}
             </Button>
-
           </div>
-
         </Card>
 
         <Card>
-
-          <h2 className="mb-8 text-2xl font-bold">
+          <h2 className="mb-8 text-2xl font-bold text-gray-800">
             Order Summary
           </h2>
 
           {cartItems.length === 0 ? (
-
             <EmptyState
               title="Cart Empty"
               description="Add products before checking out."
             />
-
           ) : (
-
             <>
-
               {cartItems.map(
                 (item) => (
                   <div
@@ -329,8 +312,7 @@ export default function CheckoutPage() {
                     className="flex items-center justify-between border-b py-4"
                   >
                     <div>
-
-                      <p className="font-semibold">
+                      <p className="font-semibold text-gray-800">
                         {item.name}
                       </p>
 
@@ -339,22 +321,19 @@ export default function CheckoutPage() {
                           item.price
                         )} × {item.quantity}
                       </p>
-
                     </div>
 
-                    <p className="font-bold">
+                    <p className="font-bold text-gray-800">
                       {formatCurrency(
                         item.price *
                           item.quantity
                       )}
                     </p>
-
                   </div>
                 )
               )}
 
-              <div className="mt-8 flex justify-between text-2xl font-extrabold">
-
+              <div className="mt-8 flex justify-between text-2xl font-extrabold text-gray-800">
                 <span>Total</span>
 
                 <span className="text-green-700">
@@ -362,17 +341,11 @@ export default function CheckoutPage() {
                     totalPrice
                   )}
                 </span>
-
               </div>
-
             </>
-
           )}
-
         </Card>
-
       </div>
-
     </main>
   );
 }

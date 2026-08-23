@@ -2,9 +2,7 @@ import { ReactNode } from "react";
 
 interface Props {
   icon?: ReactNode;
-
   title: string;
-
   description: string;
 }
 
@@ -14,18 +12,12 @@ export default function EmptyState({
   description,
 }: Props) {
   return (
-    <div className="bg-white rounded-2xl border shadow-lg p-16 text-center">
-      <div className="text-6xl mb-6">
-        {icon}
-      </div>
+    <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm sm:p-14">
+      <div className="mb-5 text-5xl">{icon}</div>
 
-      <h2 className="text-3xl font-bold text-gray-800">
-        {title}
-      </h2>
+      <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">{title}</h2>
 
-      <p className="text-gray-500 mt-4">
-        {description}
-      </p>
+      <p className="mt-3 text-base text-slate-600">{description}</p>
     </div>
   );
 }

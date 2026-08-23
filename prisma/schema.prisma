@@ -7,47 +7,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model order {
-  id               Int         @id @default(autoincrement())
-  customer         String
-  email            String
-  totalPrice       Int
-  createdAt        DateTime    @default(now())
-  status           String      @default("Pending")
-  paymentReference String?
-  orderitem        orderitem[]
-
-  @@map("Order")
-}
-
-model orderitem {
-  id        Int     @id @default(autoincrement())
-  quantity  Int
-  price     Int
-  orderId   Int
-  productId Int
-  order     order   @relation(fields: [orderId], references: [id], onDelete: Cascade, map: "OrderItem_orderId_fkey")
-  product   product @relation(fields: [productId], references: [id], map: "OrderItem_productId_fkey")
-
-  @@index([orderId], map: "OrderItem_orderId_fkey")
-  @@index([productId], map: "OrderItem_productId_fkey")
-  @@map("OrderItem")
-}
-
-model product {
-  id          Int         @id @default(autoincrement())
-  name        String
-  price       Int
-  image       String
-  description String
-  category    String
-  stock       Int         @default(0)
-  orderitem   orderitem[]
-
-  @@map("Product")
-}
-
-model Account {
+model account {
   id                Int     @id @default(autoincrement())
   userId            Int
   type              String
@@ -61,24 +21,192 @@ model Account {
   id_token          String? @db.Text
   session_state     String?
 
-  @@unique([provider, providerAccountId])
-  @@index([userId])
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade, map: "Account_userId_fkey")
+
+  @@unique([provider, providerAccountId], map: "Account_provider_providerAccountId_key")
+  @@index([userId], map: "Account_userId_idx")
 }
 
-model Session {
+model order {
+  id               Int      @id @default(autoincrement())
+  customer         String
+  email            String
+  totalPrice       Int
+  createdAt        DateTime @default(now())
+  status           String   @default("Pending")
+  paymentReference String?  @unique(map: "Order_paymentReference_key")
+
+  orderitem orderitem[]
+}
+
+model orderitem {
+  id        Int @id @default(autoincrement())
+  quantity  Int
+  price     Int
+  orderId   Int
+  productId Int
+
+  order order @relation(fields: [orderId], references: [id], onDelete: Cascade, map: "OrderItem_orderId_fkey")
+
+  product product @relation(fields: [productId], references: [id], map: "OrderItem_productId_fkey")
+
+  @@index([orderId], map: "OrderItem_orderId_fkey")
+  @@index([productId], map: "OrderItem_productId_fkey")
+}
+
+model product {
+  id          Int    @id @default(autoincrement())
+  name        String
+  price       Int
+  image       String
+  description String
+  category    String
+  stock       Int    @default(0)
+
+  orderitem orderitem[]
+}
+
+model session {
   id           Int      @id @default(autoincrement())
-  sessionToken String   @unique
+  sessionToken String   @unique(map: "Session_sessionToken_key")
   userId       Int
   expires      DateTime
 
-  @@index([userId])
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade, map: "Session_userId_fkey")
+
+  @@index([userId], map: "Session_userId_idx")
 }
 
-model User {
-  id        Int      @id @default(autoincrement())
+model user {
+  id            Int       @id @default(autoincrement())
+  name          String
+  email         String    @unique(map: "User_email_key")
+  password      String
+  role          String    @default("USER")
+  createdAt     DateTime  @default(now())
+  emailVerified DateTime?
+  image         String?
+
+  account account[]
+  session session[]
+
+  /**
+   * Customer-management relationships.
+   * customerAssignments:
+   * Assignments where this user is the customer.
+   * adminAssignments:
+   * Assignments where this user is the responsible administrator.
+   * customerCommunications:
+   * Communication records belonging to this customer.
+   * adminCommunications:
+   * Communication records created by this administrator.
+   */
+
+  customerAssignments         CustomerAssignment[]    @relation("CustomerAssignments")
+  adminAssignments            CustomerAssignment[]    @relation("AdminAssignments")
+  customerCommunications      CustomerCommunication[] @relation("CustomerCommunications")
+  adminCommunications         CustomerCommunication[] @relation("AdminCommunications")
+  adminContactMessageReplies  ContactMessageReply[]   @relation("AdminContactMessageReplies")
+}
+
+model verificationtoken {
+  identifier String
+  token      String   @unique(map: "VerificationToken_token_key")
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model contactmessage {
+  id        Int                    @id @default(autoincrement())
   name      String
-  email     String   @unique
-  password  String
-  role      String   @default("USER")
-  createdAt DateTime @default(now())
+  email     String
+  whatsapp  String?
+  subject   String
+  message   String                 @db.Text
+  createdAt DateTime               @default(now())
+  replies   ContactMessageReply[]  @relation("ContactMessageReplies")
+}
+
+model ContactMessageReply {
+  id              Int      @id @default(autoincrement())
+  contactMessageId Int
+  adminId         Int
+  channel         String   @default("EMAIL")
+  subject         String?
+  message         String   @db.Text
+  recipientNumber String?
+  status          String   @default("PENDING")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  contactMessage  contactmessage @relation("ContactMessageReplies", fields: [contactMessageId], references: [id], onDelete: Cascade)
+  admin           user           @relation("AdminContactMessageReplies", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([contactMessageId])
+  @@index([adminId])
+  @@index([status])
+}
+
+/**
+ * ============================================================
+ * CUSTOMER MANAGEMENT
+ * ============================================================
+ * These models are intentionally separate from the existing
+ * authentication and order models.
+ * This preserves the existing SofyCart order/authentication
+ * workflow while introducing customer-management functionality.
+ */
+
+/**
+ * CustomerAssignment
+ * Records which administrator is responsible for following up
+ * with a particular registered customer.
+ */
+model CustomerAssignment {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  adminId    Int
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  customer user @relation("CustomerAssignments", fields: [customerId], references: [id], onDelete: Cascade)
+
+  admin user @relation("AdminAssignments", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([customerId])
+  @@index([adminId])
+  @@index([customerId, active])
+  @@index([adminId, active])
+}
+
+/**
+ * CustomerCommunication
+ * Stores every communication initiated through the new
+ * customer-follow-up system.
+ * The record is created before external delivery is attempted.
+ * This allows Email and WhatsApp delivery to be implemented
+ * independently without coupling the database to a provider.
+ */
+model CustomerCommunication {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  adminId    Int?
+  channel    String
+  subject    String?
+  message    String   @db.Text
+  status     String   @default("PENDING")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  customer user @relation("CustomerCommunications", fields: [customerId], references: [id], onDelete: Cascade)
+
+  admin user? @relation("AdminCommunications", fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([adminId])
+  @@index([customerId, createdAt])
+  @@index([status])
+  @@index([channel])
 }

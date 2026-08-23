@@ -22,77 +22,30 @@ export default function OrderItems({
   items,
 }: OrderItemsProps) {
   return (
-    <Card className="mb-8">
+    <Card className="border-slate-200 bg-white shadow-sm">
+      <h2 className="mb-6 text-2xl font-bold text-slate-900">Purchased Products</h2>
 
-      <h2 className="mb-6 text-2xl font-bold">
-        Purchased Products
-      </h2>
-
-      <div className="space-y-5">
-
+      <div className="space-y-4">
         {items.map((item) => (
-
-          <Card
-            key={item.id}
-            className="flex flex-col justify-between md:flex-row"
-          >
-
+          <div key={item.id} className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 md:flex-row md:items-center">
             <div>
+              <h3 className="text-xl font-bold text-slate-900">{item.product.name}</h3>
 
-              <h3 className="text-xl font-bold">
-                {item.product.name}
-              </h3>
-
-              <p className="mt-3">
-                Product ID:
-                <strong className="ml-2">
-                  #{item.product.id}
-                </strong>
-              </p>
-
-              <p>
-                Quantity:
-                <strong className="ml-2">
-                  {item.quantity}
-                </strong>
-              </p>
-
-              <p>
-                Unit Price:
-                <strong className="ml-2">
-                  {formatCurrency(item.price)}
-                </strong>
-              </p>
-
-              <p>
-                Remaining Stock:
-                <strong className="ml-2">
-                  {item.product.stock}
-                </strong>
-              </p>
-
+              <div className="mt-3 space-y-1 text-sm text-slate-600">
+                <p>Product ID: <span className="font-semibold text-slate-800">#{item.product.id}</span></p>
+                <p>Quantity: <span className="font-semibold text-slate-800">{item.quantity}</span></p>
+                <p>Unit Price: <span className="font-semibold text-slate-800">{formatCurrency(item.price)}</span></p>
+                <p>Remaining Stock: <span className="font-semibold text-slate-800">{item.product.stock}</span></p>
+              </div>
             </div>
 
-            <div className="mt-5 text-left md:mt-0 md:text-right">
-
-              <p className="text-sm text-gray-500">
-                Subtotal
-              </p>
-
-              <p className="text-xl font-bold text-green-700">
-                {formatCurrency(
-                  item.price * item.quantity
-                )}
-              </p>
-
+            <div className="text-left md:text-right">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Subtotal</p>
+              <p className="mt-2 text-xl font-black text-emerald-700">{formatCurrency(item.price * item.quantity)}</p>
             </div>
-
-          </Card>
-
+          </div>
         ))}
-
       </div>
-
     </Card>
   );
 }

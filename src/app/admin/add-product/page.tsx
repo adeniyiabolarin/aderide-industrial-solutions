@@ -124,13 +124,14 @@ export default function AddProductPage() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-10">
+    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
       <SectionTitle
         title="Add Product"
         subtitle="Create a new product for your online store."
+        className="text-slate-900"
       />
 
-      <Card>
+      <Card className="border-slate-200 bg-white shadow-sm">
         <form
           onSubmit={handleSubmit}
           className="space-y-6"
@@ -189,7 +190,7 @@ export default function AddProductPage() {
               }
               placeholder="Product description"
               required
-              className="min-h-40 w-full rounded-xl border border-gray-300 p-4 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="min-h-40 w-full rounded-xl border border-slate-300 bg-slate-50 p-4 text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />
           </FormField>
 
@@ -237,13 +238,11 @@ export default function AddProductPage() {
 
           <Button
             type="submit"
-            variant="success"
-            className="w-full"
+            variant="primary"
+            className="min-h-12 w-full"
             disabled={uploading || saving}
           >
-            {saving
-              ? "Saving..."
-              : "Add Product"}
+            {saving ? "Saving..." : "Add Product"}
           </Button>
         </form>
       </Card>

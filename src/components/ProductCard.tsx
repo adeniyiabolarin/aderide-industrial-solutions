@@ -17,67 +17,47 @@ interface ProductCardProps {
   product: Product;
 }
 
-export default function ProductCard({
-  product,
-}: ProductCardProps) {
-  const { addToWishlist } =
-    useWishlist();
-
+export default function ProductCard({ product }: ProductCardProps) {
+  const { addToWishlist } = useWishlist();
   const inStock = product.stock > 0;
-
-  const imageSrc =
-    product.image || "/placeholder-product.png";
+  const imageSrc = product.image || "/placeholder-product.png";
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1">
-      <Link
-        href={`/products/${product.id}`}
-        aria-label={`View ${product.name}`}
-        className="flex-1"
-      >
-        <div className="relative h-64 w-full bg-gray-100">
+    <Card className="group flex h-full flex-col overflow-hidden border-slate-200 bg-white transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md">
+      <Link href={`/products/${product.id}`} aria-label={`View ${product.name}`} className="block flex-1">
+        <div className="relative h-64 w-full overflow-hidden bg-slate-100">
           <Image
             src={imageSrc}
             alt={product.name}
             fill
-            sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
-            className="object-contain p-4 transition-transform duration-300 hover:scale-105"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            className="object-contain p-4 transition duration-300 group-hover:scale-[1.03]"
           />
         </div>
 
         <div className="space-y-4 p-5">
           <div className="flex items-start justify-between gap-3">
-            <h2 className="line-clamp-2 text-xl font-bold text-gray-900">
-              {product.name}
-            </h2>
-
-            <Badge>{product.category}</Badge>
+            <h2 className="line-clamp-2 text-lg font-bold text-slate-900">{product.name}</h2>
+            <Badge variant="primary">{product.category}</Badge>
           </div>
 
-          <p className="text-2xl font-extrabold text-blue-700">
-            {formatCurrency(product.price)}
-          </p>
+          <p className="text-2xl font-extrabold tracking-tight text-blue-700">{formatCurrency(product.price)}</p>
 
-          <p className="line-clamp-3 text-sm leading-6 text-gray-600">
-            {product.description}
-          </p>
+          <p className="line-clamp-3 text-sm leading-6 text-slate-600">{product.description}</p>
 
           <div>
             {inStock ? (
-              <span className="inline-flex rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700">
-                In Stock ({product.stock})
-              </span>
+              <Badge variant="success">In Stock ({product.stock})</Badge>
             ) : (
-              <span className="inline-flex rounded-full bg-red-100 px-3 py-1 text-sm font-semibold text-red-700">
-                Out of Stock
-              </span>
+              <Badge variant="danger">Out of Stock</Badge>
             )}
           </div>
         </div>
       </Link>
 
-      <div className="p-5 pt-0">
+      <div className="px-5 pb-5 pt-0">
         <Button
+          type="button"
           variant="outline"
           className="w-full"
           disabled={!inStock}
@@ -88,9 +68,7 @@ export default function ProductCard({
             })
           }
         >
-          {inStock
-            ? "♡ Add To Wishlist"
-            : "Out of Stock"}
+          {inStock ? "♡ Add to Wishlist" : "Out of Stock"}
         </Button>
       </div>
     </Card>

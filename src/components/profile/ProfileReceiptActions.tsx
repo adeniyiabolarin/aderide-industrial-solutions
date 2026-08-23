@@ -44,10 +44,10 @@ export default function ProfileReceiptActions({
   }
 
   return (
-    <div className="mt-6 flex flex-wrap gap-3">
-
+    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <Button
         variant="primary"
+        className="min-h-12 w-full sm:w-auto"
         onClick={handleDownloadReceipt}
       >
         📄 Download Receipt
@@ -55,11 +55,11 @@ export default function ProfileReceiptActions({
 
       <Button
         variant="secondary"
+        className="min-h-12 w-full sm:w-auto"
         onClick={handlePrintReceipt}
       >
         🖨 Print Receipt
       </Button>
-
     </div>
   );
 }

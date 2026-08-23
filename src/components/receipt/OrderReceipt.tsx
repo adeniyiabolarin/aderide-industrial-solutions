@@ -33,249 +33,201 @@ export default function OrderReceipt({
   orderNumber,
 }: OrderReceiptProps) {
   const total = orderItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
+    (sum, item) =>
+      sum + item.price * item.quantity,
     0
   );
 
   return (
-    <div id="receipt">
+    <Card className="mx-auto max-w-5xl bg-white shadow-xl">
+      {/* ========================= */}
+      {/* Header */}
+      {/* ========================= */}
 
-      <Card className="mx-auto max-w-5xl bg-white shadow-xl">
+      <div className="border-b pb-8 text-center">
+        <h1 className="text-4xl font-extrabold text-green-700">
+          {SITE.name}
+        </h1>
 
-        {/* ========================= */}
-        {/* Header */}
-        {/* ========================= */}
+        <p className="mt-2 text-gray-500">
+          Official Order Receipt
+        </p>
 
-        <div className="border-b pb-8 text-center">
-
-          <h1 className="text-4xl font-extrabold text-green-700">
-            {SITE.name}
-          </h1>
-
-          <p className="mt-2 text-gray-500">
-            Official Order Receipt
-          </p>
-
-          <div className="mt-5">
-            <Badge variant="success">
-              PAYMENT SUCCESSFUL
-            </Badge>
-          </div>
-
+        <div className="mt-5">
+          <Badge variant="success">
+            PAYMENT SUCCESSFUL
+          </Badge>
         </div>
+      </div>
 
-        {/* ========================= */}
-        {/* Order + Customer */}
-        {/* ========================= */}
+      {/* ========================= */}
+      {/* Order + Customer */}
+      {/* ========================= */}
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-2">
-
-          <section>
-
-            <h2 className="mb-5 border-b pb-2 text-xl font-bold">
-              📦 Order Information
-            </h2>
-
-            <div className="space-y-4">
-
-              <div className="flex justify-between">
-
-                <span className="text-gray-500">
-                  Order Number
-                </span>
-
-                <span className="font-bold">
-                  #{orderNumber}
-                </span>
-
-              </div>
-
-              <div className="flex justify-between">
-
-                <span className="text-gray-500">
-                  Order Date
-                </span>
-
-                <span className="font-semibold">
-                  {formatDate(new Date())}
-                </span>
-
-              </div>
-
-              <div className="flex justify-between">
-
-                <span className="text-gray-500">
-                  Payment Status
-                </span>
-
-                <Badge variant="success">
-                  Paid
-                </Badge>
-
-              </div>
-
-            </div>
-
-          </section>
-
-          <section>
-
-            <h2 className="mb-5 border-b pb-2 text-xl font-bold">
-              👤 Customer Details
-            </h2>
-
-            <div className="space-y-4">
-
-              <div>
-
-                <p className="text-sm text-gray-500">
-                  Full Name
-                </p>
-
-                <p className="font-semibold text-gray-900">
-                  {checkoutData.name}
-                </p>
-
-              </div>
-
-              <div>
-
-                <p className="text-sm text-gray-500">
-                  Email
-                </p>
-
-                <p className="break-all text-gray-900">
-                  {checkoutData.email}
-                </p>
-
-              </div>
-
-              <div>
-
-                <p className="text-sm text-gray-500">
-                  Phone
-                </p>
-
-                <p className="text-gray-900">
-                  {checkoutData.phone}
-                </p>
-
-              </div>
-
-              <div>
-
-                <p className="text-sm text-gray-500">
-                  Delivery Address
-                </p>
-
-                <p className="text-gray-900">
-                  {checkoutData.address}
-                </p>
-
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
-
-        {/* ========================= */}
-        {/* Purchased Items */}
-        {/* ========================= */}
-
-        <div className="mt-12">
-
-          <h2 className="mb-6 border-b pb-3 text-2xl font-bold">
-            🛍 Purchased Items
+      <div className="mt-10 grid gap-10 lg:grid-cols-2">
+        <section>
+          <h2 className="mb-5 border-b pb-2 text-xl font-bold text-gray-800">
+            📦 Order Information
           </h2>
 
           <div className="space-y-4">
+            <div className="flex justify-between">
+              <span className="text-gray-500">
+                Order Number
+              </span>
 
-            {orderItems.map((item) => (
+              <span className="font-bold text-gray-800">
+                #{orderNumber}
+              </span>
+            </div>
 
-              <div
-                key={item.id}
-                className="flex items-center justify-between rounded-xl border border-gray-200 p-5"
-              >
+            <div className="flex justify-between">
+              <span className="text-gray-500">
+                Order Date
+              </span>
 
-                <div>
+              <span className="font-semibold text-gray-800">
+                {formatDate(new Date())}
+              </span>
+            </div>
 
-                  <h3 className="text-lg font-bold">
-                    {item.name}
-                  </h3>
+            <div className="flex justify-between">
+              <span className="text-gray-500">
+                Payment Status
+              </span>
 
-                  <p className="mt-1 text-sm text-gray-500">
-                    Quantity: {item.quantity}
-                  </p>
+              <Badge variant="success">
+                Paid
+              </Badge>
+            </div>
+          </div>
+        </section>
 
-                </div>
+        <section>
+          <h2 className="mb-5 border-b pb-2 text-xl font-bold text-gray-800">
+            👤 Customer Details
+          </h2>
 
-                <div className="text-right">
+          <div className="space-y-4">
+            <div>
+              <p className="text-sm text-gray-500">
+                Full Name
+              </p>
 
-                  <p className="text-gray-500">
-                    {formatCurrency(item.price)}
-                  </p>
+              <p className="font-semibold text-gray-900">
+                {checkoutData.name}
+              </p>
+            </div>
 
-                  <p className="mt-1 text-xl font-bold text-green-700">
-                    {formatCurrency(
-                      item.price * item.quantity
-                    )}
-                  </p>
+            <div>
+              <p className="text-sm text-gray-500">
+                Email
+              </p>
 
-                </div>
+              <p className="break-all text-gray-900">
+                {checkoutData.email}
+              </p>
+            </div>
 
+            <div>
+              <p className="text-sm text-gray-500">
+                Phone
+              </p>
+
+              <p className="text-gray-900">
+                {checkoutData.phone}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-sm text-gray-500">
+                Delivery Address
+              </p>
+
+              <p className="text-gray-900">
+                {checkoutData.address}
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ========================= */}
+      {/* Purchased Items */}
+      {/* ========================= */}
+
+      <div className="mt-12">
+        <h2 className="mb-6 border-b pb-3 text-2xl font-bold text-gray-800">
+          🛍 Purchased Items
+        </h2>
+
+        <div className="space-y-4">
+          {orderItems.map((item) => (
+            <div
+              key={item.id}
+              className="flex items-center justify-between rounded-xl border border-gray-200 p-5"
+            >
+              <div>
+                <h3 className="text-lg font-bold text-gray-800">
+                  {item.name}
+                </h3>
+
+                <p className="mt-1 text-sm text-gray-500">
+                  Quantity: {item.quantity}
+                </p>
               </div>
 
-            ))}
+              <div className="text-right">
+                <p className="text-gray-500">
+                  {formatCurrency(item.price)}
+                </p>
 
-          </div>
-
+                <p className="mt-1 text-xl font-bold text-green-700">
+                  {formatCurrency(
+                    item.price *
+                      item.quantity
+                  )}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
+      </div>
 
-        {/* ========================= */}
-        {/* Total */}
-        {/* ========================= */}
+      {/* ========================= */}
+      {/* Total */}
+      {/* ========================= */}
 
-        <div className="mt-10 rounded-xl bg-green-50 p-6">
+      <div className="mt-10 rounded-xl bg-green-50 p-6">
+        <div className="flex items-center justify-between">
+          <span className="text-2xl font-bold text-gray-800">
+            Grand Total
+          </span>
 
-          <div className="flex items-center justify-between">
-
-            <span className="text-2xl font-bold">
-              Grand Total
-            </span>
-
-            <span className="text-4xl font-extrabold text-green-700">
-              {formatCurrency(total)}
-            </span>
-
-          </div>
-
+          <span className="text-4xl font-extrabold text-green-700">
+            {formatCurrency(total)}
+          </span>
         </div>
+      </div>
 
-        {/* ========================= */}
-        {/* Footer */}
-        {/* ========================= */}
+      {/* ========================= */}
+      {/* Footer */}
+      {/* ========================= */}
 
-        <div className="mt-12 border-t pt-8 text-center">
+      <div className="mt-12 border-t pt-8 text-center">
+        <p className="font-semibold text-gray-700">
+          Thank you for shopping with {SITE.name}.
+        </p>
 
-          <p className="font-semibold text-gray-700">
-            Thank you for shopping with {SITE.name}.
-          </p>
+        <p className="mt-2 text-sm text-gray-500">
+          We appreciate your trust in us. This receipt serves as your
+          official proof of payment and order confirmation.
+        </p>
 
-          <p className="mt-2 text-sm text-gray-500">
-            We appreciate your trust in us. This receipt serves as your
-            official proof of payment and order confirmation.
-          </p>
-
-          <p className="mt-6 text-xs text-gray-400">
-            Generated on {formatDate(new Date())}
-          </p>
-
-        </div>
-
-      </Card>
-
-    </div>
+        <p className="mt-6 text-xs text-gray-800">
+          Generated on {formatDate(new Date())}
+        </p>
+      </div>
+    </Card>
   );
 }

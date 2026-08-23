@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 
+import { useAuth } from "@/context/AuthContext";
 import { CartItem } from "@/types/cart";
 
 interface CartContextType {
@@ -35,8 +36,7 @@ const CartContext =
   );
 
 export function useCart() {
-  const context =
-    useContext(CartContext);
+  const context = useContext(CartContext);
 
   if (!context) {
     throw new Error(
@@ -52,39 +52,70 @@ export function CartProvider({
 }: {
   children: ReactNode;
 }) {
+  const { user, loading } = useAuth();
+
   const [cartItems, setCartItems] =
     useState<CartItem[]>([]);
 
+  const [storageKey, setStorageKey] =
+    useState<string | null>(null);
+
   useEffect(() => {
+    if (loading) {
+      return;
+    }
+
+    if (!user?.email) {
+      setStorageKey(null);
+      setCartItems([]);
+      return;
+    }
+
+    const normalizedEmail =
+      user.email.trim().toLowerCase();
+
+    const key =
+      `sofycart:cart:${normalizedEmail}`;
+
+    setStorageKey(key);
+
     try {
-      const saved = localStorage.getItem("cartItems");
+      const saved =
+        localStorage.getItem(key);
 
       if (saved) {
-        setCartItems(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+
+        setCartItems(
+          Array.isArray(parsed)
+            ? parsed
+            : []
+        );
+      } else {
+        setCartItems([]);
       }
     } catch {
       setCartItems([]);
     }
-  }, []);
+  }, [user?.email, loading]);
 
   useEffect(() => {
+    if (!storageKey) {
+      return;
+    }
+
     try {
       localStorage.setItem(
-        "cartItems",
+        storageKey,
         JSON.stringify(cartItems)
       );
     } catch (error) {
-      console.error("Failed to save cart:", error);
+      console.error(
+        "Failed to save cart:",
+        error
+      );
     }
-  }, [cartItems]);
-
-  /**
-   * cartItems: CartItem[];
-
-  addToCart: (product: CartItem) => void;
-
-  removeFromCart: (id: number) => void;
-   */
+  }, [cartItems, storageKey]);
 
   function addToCart(
     product: CartItem
@@ -100,11 +131,11 @@ export function CartProvider({
         return previous.map((item) =>
           item.id === product.id
             ? {
-              ...item,
-              quantity:
-                item.quantity +
-                product.quantity,
-            }
+                ...item,
+                quantity:
+                  item.quantity +
+                  product.quantity,
+              }
             : item
         );
       }
@@ -136,9 +167,9 @@ export function CartProvider({
       previous.map((item) =>
         item.id === id
           ? {
-            ...item,
-            quantity,
-          }
+              ...item,
+              quantity,
+            }
           : item
       )
     );
@@ -151,10 +182,10 @@ export function CartProvider({
       previous.map((item) =>
         item.id === id
           ? {
-            ...item,
-            quantity:
-              item.quantity + 1,
-          }
+              ...item,
+              quantity:
+                item.quantity + 1,
+            }
           : item
       )
     );
@@ -168,10 +199,10 @@ export function CartProvider({
         .map((item) =>
           item.id === id
             ? {
-              ...item,
-              quantity:
-                item.quantity - 1,
-            }
+                ...item,
+                quantity:
+                  item.quantity - 1,
+              }
             : item
         )
         .filter(
@@ -183,6 +214,21 @@ export function CartProvider({
 
   function clearCart() {
     setCartItems([]);
+
+    if (!storageKey) {
+      return;
+    }
+
+    try {
+      localStorage.removeItem(
+        storageKey
+      );
+    } catch (error) {
+      console.error(
+        "Failed to clear cart:",
+        error
+      );
+    }
   }
 
   return (

@@ -14,64 +14,33 @@ export default function LowStockProducts({
   products,
 }: LowStockProductsProps) {
   return (
-    <div className="rounded-2xl bg-white p-8 shadow-lg">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <h2 className="text-2xl font-bold text-slate-900">Low Stock Products</h2>
 
-      <div className="mb-6 flex items-center justify-between">
-
-        <h2 className="text-2xl font-bold">
-          Low Stock Products
-        </h2>
-
-        <Link
-          href="/admin/products"
-          className="text-sm font-semibold text-blue-600 hover:underline"
-        >
+        <Link href="/admin/products" className="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline">
           Manage Products
         </Link>
-
       </div>
 
       {products.length === 0 ? (
-
-        <p className="text-gray-500">
-          Inventory is healthy.
-        </p>
-
+        <p className="text-slate-500">Inventory is healthy.</p>
       ) : (
-
-        <div className="space-y-4">
-
+        <div className="space-y-3">
           {products.map((product) => (
-
-            <div
-              key={product.id}
-              className="flex items-center justify-between border-b pb-3 last:border-b-0"
-            >
-
+            <div key={product.id} className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
               <div>
-
-                <p className="font-semibold">
-                  {product.name}
-                </p>
-
-                <p className="text-sm text-gray-500">
-                  Product ID #{product.id}
-                </p>
-
+                <p className="font-semibold text-slate-900">{product.name}</p>
+                <p className="mt-1 text-sm text-slate-500">Product ID #{product.id}</p>
               </div>
 
-              <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700">
+              <span className="inline-flex rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">
                 {product.stock} left
               </span>
-
             </div>
-
           ))}
-
         </div>
-
       )}
-
     </div>
   );
 }

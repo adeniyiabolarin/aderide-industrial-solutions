@@ -79,11 +79,11 @@ export default async function AdminOrdersPage({
     });
 
   return (
-    <main className="mx-auto max-w-7xl px-6 py-10">
-
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <SectionTitle
         title="Orders Dashboard"
         subtitle="View and manage customer orders."
+        className="text-slate-900"
       />
 
       <OrdersFilter

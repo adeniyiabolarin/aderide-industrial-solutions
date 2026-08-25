@@ -1,13 +1,56 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { prisma } from "@/lib/prisma";
+import { auth } from "@/auth";
+import { finalizePaystackPayment } from "@/lib/finalizePaystackPayment";
+
+/**
+ * BROWSER PAYMENT VERIFICATION ENDPOINT
+ * =====================================
+ * Thin authenticated wrapper around the SHARED payment
+ * finalizer. The finalization implementation lives ONLY in
+ * src/lib/finalizePaystackPayment.ts and is shared with the
+ * Paystack webhook so inventory can never be finalized
+ * through two divergent implementations.
+ */
 
 export async function GET(request: NextRequest) {
   try {
-    const reference =
-      request.nextUrl.searchParams.get("reference");
+    // =====================================
+    // STEP 1 - AUTHENTICATE THE USER
+    // =====================================
+    // Browser verification requires an authenticated
+    // session. A later Paystack webhook uses its own
+    // HMAC authentication instead.
 
-    if (!reference) {
+    const session = await auth();
+
+    const sessionEmail = session?.user?.email;
+
+    if (!sessionEmail) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please login first.",
+        },
+        {
+          status: 401,
+        }
+      );
+    }
+
+    // =====================================
+    // STEP 2 - VALIDATE THE REFERENCE
+    // =====================================
+
+    const rawReference =
+      request.nextUrl.searchParams.get(
+        "reference"
+      );
+
+    if (
+      typeof rawReference !== "string" ||
+      rawReference.trim().length === 0
+    ) {
       return NextResponse.json(
         {
           success: false,
@@ -19,96 +62,39 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const response = await fetch(
-      `https://api.paystack.co/transaction/verify/${reference}`,
-      {
-        headers: {
-          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
-        },
-      }
-    );
+    // =====================================
+    // STEP 3 - SHARED FINALIZATION
+    // =====================================
+    // The shared finalizer enforces order ownership
+    // against the authenticated email (403 for a
+    // different owner), independently verifies the
+    // transaction with Paystack, and performs the
+    // idempotent atomic Pending → Paid finalization.
 
-    const result = await response.json();
-
-    if (!response.ok) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Payment verification failed.",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
-
-    if (result.data.status !== "success") {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Payment was not successful.",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
-
-    const order = await prisma.order.findFirst({
-      where: {
-        paymentReference: reference,
-      },
-    });
-
-    if (!order) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Order not found.",
-        },
-        {
-          status: 404,
-        }
-      );
-    }
-
-    if (order.status === "Paid") {
-      return NextResponse.json({
-        success: true,
-        message: "Payment already verified.",
-        order,
+    const result =
+      await finalizePaystackPayment({
+        reference: rawReference,
+        requireOwnerEmail: sessionEmail,
       });
-    }
 
-    const amountPaid =
-      result.data.amount / 100;
-
-    if (amountPaid !== order.totalPrice) {
+    if (!result.ok) {
       return NextResponse.json(
         {
           success: false,
-          message: "Payment amount mismatch.",
+          message: result.message,
         },
         {
-          status: 400,
+          status: result.httpStatus,
         }
       );
     }
-
-    const updatedOrder =
-      await prisma.order.update({
-        where: {
-          id: order.id,
-        },
-        data: {
-          status: "Paid",
-        },
-      });
 
     return NextResponse.json({
       success: true,
-      message: "Payment verified successfully.",
-      order: updatedOrder,
+      message: result.alreadyFinalized
+        ? "Payment already verified."
+        : "Payment verified successfully.",
+      order: result.order,
     });
   } catch (error) {
     console.error(error);
@@ -116,7 +102,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Unable to verify payment.",
+        message:
+          "Unable to verify payment.",
       },
       {
         status: 500,

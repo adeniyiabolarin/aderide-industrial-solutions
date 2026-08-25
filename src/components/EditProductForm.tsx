@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import Card from "@/components/ui/Card";
 import Image from "next/image";
@@ -63,7 +64,7 @@ export default function EditProductForm({
 
       setImage(data.imageUrl);
     } catch {
-      alert("Image upload failed.");
+      toast.error("Image upload failed.");
     } finally {
       setUploading(false);
     }
@@ -93,11 +94,11 @@ export default function EditProductForm({
     );
 
     if (!response.ok) {
-      alert("Failed to update product.");
+      toast.error("Failed to update product.");
       return;
     }
 
-    alert("Product updated successfully.");
+    toast.success("Product updated successfully.");
 
     router.push("/admin/products");
     router.refresh();
@@ -118,11 +119,11 @@ export default function EditProductForm({
     );
 
     if (!response.ok) {
-      alert("Failed to delete product.");
+      toast.error("Failed to delete product.");
       return;
     }
 
-    alert("Product deleted successfully.");
+    toast.success("Product deleted successfully.");
 
     router.push("/admin/products");
     router.refresh();

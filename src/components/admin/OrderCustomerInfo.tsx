@@ -9,6 +9,10 @@ interface OrderCustomerInfoProps {
   order: {
     customer: string;
     email: string;
+    phone: string | null;
+    deliveryAddress: string | null;
+    city: string | null;
+    state: string | null;
     totalPrice: number;
     createdAt: Date;
     paymentReference: string | null;
@@ -29,6 +33,10 @@ export default function OrderCustomerInfo({
       <div className="grid gap-6 md:grid-cols-2">
         <InfoItem label="Customer" value={<span className="font-semibold text-slate-800">{order.customer}</span>} />
         <InfoItem label="Email" value={<span className="break-all text-slate-700">{order.email}</span>} />
+        <InfoItem label="Phone" value={<span className="break-all text-slate-700">{order.phone || "Not available"}</span>} />
+        <InfoItem label="Delivery Address" value={<span className="break-all text-slate-700">{order.deliveryAddress || "Not available"}</span>} />
+        <InfoItem label="City" value={<span className="text-slate-700">{order.city || "Not available"}</span>} />
+        <InfoItem label="State" value={<span className="text-slate-700">{order.state || "Not available"}</span>} />
         <InfoItem label="Total Amount" value={<span className="text-2xl font-black text-emerald-700">{formatCurrency(order.totalPrice)}</span>} />
         <InfoItem label="Order Date" value={<span className="text-slate-700">{formatDate(order.createdAt)}</span>} />
         <InfoItem label="Payment Reference" value={<span className="break-all text-slate-700">{order.paymentReference ?? "---"}</span>} />

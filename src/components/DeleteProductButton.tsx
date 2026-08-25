@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import Button from "@/components/ui/Button";
 
@@ -32,13 +33,13 @@ export default function DeleteProductButton({
         throw new Error();
       }
 
-      alert("Product deleted successfully.");
+      toast.success("Product deleted successfully.");
 
       router.refresh();
     } catch (error) {
       console.error(error);
 
-      alert("Failed to delete product.");
+      toast.error("Failed to delete product.");
     }
   }
 

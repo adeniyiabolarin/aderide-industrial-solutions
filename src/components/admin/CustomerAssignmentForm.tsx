@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import Button from "@/components/ui/Button";
 
@@ -37,7 +38,7 @@ export default function CustomerAssignmentForm({
       !Number.isInteger(selectedAdminId) ||
       selectedAdminId <= 0
     ) {
-      window.alert(
+      toast.warning(
         "Please select an administrator."
       );
 
@@ -47,7 +48,7 @@ export default function CustomerAssignmentForm({
     if (
       selectedAdminId === currentAdminId
     ) {
-      window.alert(
+      toast.warning(
         "This customer is already assigned to this administrator."
       );
 
@@ -104,9 +105,9 @@ export default function CustomerAssignmentForm({
       );
 
       if (error instanceof Error) {
-        window.alert(error.message);
+        toast.error(error.message);
       } else {
-        window.alert(
+        toast.error(
           "Unable to assign customer. Please try again."
         );
       }

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { toast } from "sonner";
+
 import { useCart } from "@/context/CartContext";
 import { useCheckout } from "@/context/checkoutContext";
 
@@ -59,7 +61,7 @@ export default function CheckoutPage() {
       !city ||
       !state
     ) {
-      alert("Please fill in all fields.");
+      toast.warning("Please fill in all fields.");
       return;
     }
 
@@ -100,9 +102,18 @@ export default function CheckoutPage() {
                 "application/json",
             },
             body: JSON.stringify({
-              email,
-              amount: totalPrice,
               customer,
+              phone,
+              address,
+              city,
+              state,
+              items: cartItems.map(
+                (item) => ({
+                  id: item.id,
+                  quantity:
+                    item.quantity,
+                })
+              ),
             }),
           }
         );
@@ -133,10 +144,19 @@ export default function CheckoutPage() {
           },
           body: JSON.stringify({
             customer,
-            email,
+            phone,
+            address,
+            city,
+            state,
             paymentReference:
               paymentData.reference,
-            items: cartItems,
+            items: cartItems.map(
+              (item) => ({
+                id: item.id,
+                quantity:
+                  item.quantity,
+              })
+            ),
           }),
         });
 
@@ -163,9 +183,9 @@ export default function CheckoutPage() {
       console.error(error);
 
       if (error instanceof Error) {
-        alert(error.message);
+        toast.error(error.message);
       } else {
-        alert(
+        toast.error(
           "Something went wrong."
         );
       }

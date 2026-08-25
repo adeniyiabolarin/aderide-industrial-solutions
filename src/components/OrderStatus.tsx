@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import Button from "@/components/ui/Button";
 
@@ -61,13 +62,13 @@ export default function OrderStatus({
         );
       }
 
-      alert("Order updated successfully.");
+      toast.success("Order updated successfully.");
 
       startTransition(() => {
         router.refresh();
       });
     } catch (error) {
-      alert(
+      toast.error(
         error instanceof Error
           ? error.message
           : "Unable to update order."

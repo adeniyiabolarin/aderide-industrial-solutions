@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -61,7 +62,7 @@ export default function RegisterPage() {
         return;
       }
 
-      alert(
+      toast.success(
         "Registration successful."
       );
 

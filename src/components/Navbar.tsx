@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -25,6 +29,37 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] =
     useState(false);
+
+  const navbarRef =
+    useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(
+      event: MouseEvent
+    ) {
+      if (
+        menuOpen &&
+        navbarRef.current &&
+        !navbarRef.current.contains(
+          event.target as Node
+        )
+      ) {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener(
+      "mousedown",
+      handleClickOutside
+    );
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+    };
+  }, [menuOpen]);
 
   const totalItems = cartItems.reduce(
     (sum, item) =>
@@ -50,7 +85,10 @@ export default function Navbar() {
     "text-sm font-medium text-slate-700 transition-colors duration-200 hover:text-blue-700";
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-sm shadow-sm">
+    <nav
+      ref={navbarRef}
+      className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-sm shadow-sm"
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"

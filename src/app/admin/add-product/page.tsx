@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import ImageResources from "@/components/ImageResources";
 
 import Card from "@/components/ui/Card";
@@ -33,7 +34,7 @@ export default function AddProductPage() {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select a valid image.");
+      toast.warning("Please select a valid image.");
       return;
     }
 
@@ -63,9 +64,9 @@ export default function AddProductPage() {
       setImage(data.imageUrl);
     } catch (error) {
       if (error instanceof Error) {
-        alert(error.message);
+        toast.error(error.message);
       } else {
-        alert("Image upload failed.");
+        toast.error("Image upload failed.");
       }
     } finally {
       setUploading(false);
@@ -78,7 +79,7 @@ export default function AddProductPage() {
     e.preventDefault();
 
     if (uploading) {
-      alert(
+      toast.warning(
         "Please wait until the image upload finishes."
       );
       return;
@@ -114,9 +115,9 @@ export default function AddProductPage() {
       router.refresh();
     } catch (error) {
       if (error instanceof Error) {
-        alert(error.message);
+        toast.error(error.message);
       } else {
-        alert("Something went wrong.");
+        toast.error("Something went wrong.");
       }
     } finally {
       setSaving(false);

@@ -5,6 +5,7 @@ import {
   useRouter,
   useSearchParams,
 } from "next/navigation";
+import { toast } from "sonner";
 
 import { useCheckout } from "@/context/checkoutContext";
 import { useCart } from "@/context/CartContext";
@@ -43,7 +44,7 @@ export default function PaymentSuccessContent() {
         searchParams.get("reference");
 
       if (!reference) {
-        alert(
+        toast.warning(
           "Invalid payment reference."
         );
 
@@ -148,7 +149,7 @@ export default function PaymentSuccessContent() {
       } catch (error) {
         console.error(error);
 
-        alert(
+        toast.error(
           error instanceof Error
             ? error.message
             : "Unable to verify payment."

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import Button from "@/components/ui/Button";
 
@@ -66,9 +67,9 @@ export default function UserRoleButton({
       console.error(error);
 
       if (error instanceof Error) {
-        alert(error.message);
+        toast.error(error.message);
       } else {
-        alert("Something went wrong.");
+        toast.error("Something went wrong.");
       }
     } finally {
       setLoading(false);

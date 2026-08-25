@@ -31,6 +31,10 @@ model order {
   id               Int      @id @default(autoincrement())
   customer         String
   email            String
+  phone            String?
+  deliveryAddress  String?  @db.Text
+  city             String?
+  state            String?
   totalPrice       Int
   createdAt        DateTime @default(now())
   status           String   @default("Pending")
@@ -59,7 +63,7 @@ model product {
   name        String
   price       Int
   image       String
-  description String
+  description String @db.Text
   category    String
   stock       Int    @default(0)
 
@@ -102,11 +106,11 @@ model user {
    * Communication records created by this administrator.
    */
 
-  customerAssignments         CustomerAssignment[]    @relation("CustomerAssignments")
-  adminAssignments            CustomerAssignment[]    @relation("AdminAssignments")
-  customerCommunications      CustomerCommunication[] @relation("CustomerCommunications")
-  adminCommunications         CustomerCommunication[] @relation("AdminCommunications")
-  adminContactMessageReplies  ContactMessageReply[]   @relation("AdminContactMessageReplies")
+  customerAssignments        CustomerAssignment[]    @relation("CustomerAssignments")
+  adminAssignments           CustomerAssignment[]    @relation("AdminAssignments")
+  customerCommunications     CustomerCommunication[] @relation("CustomerCommunications")
+  adminCommunications        CustomerCommunication[] @relation("AdminCommunications")
+  adminContactMessageReplies ContactMessageReply[]   @relation("AdminContactMessageReplies")
 }
 
 model verificationtoken {
@@ -118,30 +122,30 @@ model verificationtoken {
 }
 
 model contactmessage {
-  id        Int                    @id @default(autoincrement())
+  id        Int                   @id @default(autoincrement())
   name      String
   email     String
   whatsapp  String?
   subject   String
-  message   String                 @db.Text
-  createdAt DateTime               @default(now())
-  replies   ContactMessageReply[]  @relation("ContactMessageReplies")
+  message   String                @db.Text
+  createdAt DateTime              @default(now())
+  replies   ContactMessageReply[] @relation("ContactMessageReplies")
 }
 
 model ContactMessageReply {
-  id              Int      @id @default(autoincrement())
+  id               Int      @id @default(autoincrement())
   contactMessageId Int
-  adminId         Int
-  channel         String   @default("EMAIL")
-  subject         String?
-  message         String   @db.Text
-  recipientNumber String?
-  status          String   @default("PENDING")
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  adminId          Int
+  channel          String   @default("EMAIL")
+  subject          String?
+  message          String   @db.Text
+  recipientNumber  String?
+  status           String   @default("PENDING")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
-  contactMessage  contactmessage @relation("ContactMessageReplies", fields: [contactMessageId], references: [id], onDelete: Cascade)
-  admin           user           @relation("AdminContactMessageReplies", fields: [adminId], references: [id], onDelete: Restrict)
+  contactMessage contactmessage @relation("ContactMessageReplies", fields: [contactMessageId], references: [id], onDelete: Cascade)
+  admin          user           @relation("AdminContactMessageReplies", fields: [adminId], references: [id], onDelete: Restrict)
 
   @@index([contactMessageId])
   @@index([adminId])

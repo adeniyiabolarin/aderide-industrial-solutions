@@ -938,7 +938,7 @@ Stores persistent application data.
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/adeniyiabolarin/sofycart.git
+git clone https://github.com/adeniyiabolarin/my-store-advance.git
 ```
 
 ## 2. Enter the Project
@@ -1294,3 +1294,4 @@ SofyCart is currently maintained as an educational, portfolio, and practical e-c
 **A practical full-stack e-commerce application connecting customers, products, payments, inventory, orders, administration, and communication through one integrated system.**
 
 </div>
+

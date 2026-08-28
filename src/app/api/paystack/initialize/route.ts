@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { randomUUID } from "crypto";
 
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -409,51 +410,150 @@ export async function POST(request: Request) {
     }
 
     // =====================================
-    // STEP 6 - INITIALIZE PAYSTACK (TEST)
+    // STEP 6 - CREATE THE TRUSTED PENDING ORDER
     // =====================================
 
-    const paymentReference =
-      `ORDER-${Date.now()}-${Math.floor(
-        Math.random() * 100000
-      )}`;
+    const paymentReference = `ORDER-${randomUUID()}`;
 
-    const paystackResponse = await fetch(
-      "https://api.paystack.co/transaction/initialize",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          amount: amountInKobo, // Paystack expects the amount in kobo
-          currency: "NGN",
-          reference: paymentReference,
-          callback_url: callbackUrl,
-          metadata: {
-            customer,
+    const order = await prisma.$transaction(
+      async (tx) => {
+        const newOrder = await tx.order.create({
+          data: {
+            customer: customer.trim(),
+            email,
+            phone: phone.trim(),
+            deliveryAddress:
+              deliveryAddress.trim(),
+            city: city.trim(),
+            state: state.trim(),
+            totalPrice,
+            paymentReference,
+            status: "Pending",
           },
-        }),
+        });
+
+        for (const item of validatedItems) {
+          const product = productMap.get(item.id);
+
+          if (!product) {
+            throw new Error("ORDER_DATA_INVALID");
+          }
+
+          await tx.orderitem.create({
+            data: {
+              orderId: newOrder.id,
+              productId: product.id,
+              quantity: item.quantity,
+              price: product.price,
+            },
+          });
+        }
+
+        return newOrder;
+      },
+      {
+        timeout: 20000,
       }
     );
 
-    const paystackData =
-      await paystackResponse.json();
+    // =====================================
+    // STEP 7 - INITIALIZE PAYSTACK
+    // =====================================
 
-    if (
-      !paystackResponse.ok ||
-      !paystackData.status
-    ) {
+    type PaystackInitializeData = {
+      status?: unknown;
+      data?: {
+        authorization_url?: unknown;
+        access_code?: unknown;
+      };
+    };
+
+    let paystackResponse: Response;
+    let paystackData: PaystackInitializeData | null = null;
+
+    try {
+      paystackResponse = await fetch(
+        "https://api.paystack.co/transaction/initialize",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: order.email,
+            amount: order.totalPrice * 100,
+            currency: "NGN",
+            reference:
+              order.paymentReference,
+            callback_url: callbackUrl,
+            metadata: {
+              customer: order.customer,
+              orderId: order.id,
+            },
+          }),
+        }
+      );
+
+      const parsedPaystackData: unknown =
+        await paystackResponse.json();
+
+      if (
+        parsedPaystackData &&
+        typeof parsedPaystackData === "object"
+      ) {
+        paystackData =
+          parsedPaystackData as PaystackInitializeData;
+      }
+    } catch {
+      await prisma.order.updateMany({
+        where: {
+          id: order.id,
+          status: "Pending",
+        },
+        data: {
+          status: "PaymentInitializationFailed",
+        },
+      });
+
       return NextResponse.json(
         {
           success: false,
-          message:
-            paystackData.message ??
-            "Unable to initialize payment.",
+          message: "Unable to initialize payment.",
         },
         {
-          status: paystackResponse.status,
+          status: 502,
+        }
+      );
+    }
+
+    if (
+      !paystackResponse.ok ||
+      paystackData?.status !== true ||
+      typeof paystackData.data?.authorization_url !==
+        "string" ||
+      typeof paystackData.data.access_code !==
+        "string"
+    ) {
+      await prisma.order.updateMany({
+        where: {
+          id: order.id,
+          status: "Pending",
+        },
+        data: {
+          status: "PaymentInitializationFailed",
+        },
+      });
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Unable to initialize payment.",
+        },
+        {
+          status: paystackResponse.ok
+            ? 502
+            : paystackResponse.status,
         }
       );
     }
@@ -465,7 +565,8 @@ export async function POST(request: Request) {
       access_code:
         paystackData.data.access_code,
       reference:
-        paymentReference,
+        order.paymentReference,
+      orderId: order.id,
     });
 
   } catch (error) {

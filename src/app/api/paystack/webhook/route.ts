@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { PaymentVerificationSource } from "@prisma/client";
 
 import crypto from "crypto";
 
@@ -211,9 +212,23 @@ export async function POST(request: NextRequest) {
     const result =
       await finalizePaystackPayment({
         reference,
+        source: PaymentVerificationSource.WEBHOOK,
       });
 
     if (!result.ok) {
+      if (result.acknowledgeWebhook) {
+        return NextResponse.json(
+          {
+            success: true,
+            message:
+              "Payment recorded for manual review.",
+          },
+          {
+            status: 200,
+          }
+        );
+      }
+
       return NextResponse.json(
         {
           success: false,

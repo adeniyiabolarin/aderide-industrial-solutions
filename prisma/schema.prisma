@@ -7,6 +7,17 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum PaymentReceiptStatus {
+  VERIFIED
+  FINALIZED
+  NEEDS_REVIEW
+}
+
+enum PaymentVerificationSource {
+  WEBHOOK
+  CALLBACK
+}
+
 model account {
   id                Int     @id @default(autoincrement())
   userId            Int
@@ -40,7 +51,28 @@ model order {
   status           String   @default("Pending")
   paymentReference String?  @unique(map: "Order_paymentReference_key")
 
-  orderitem orderitem[]
+  orderitem      orderitem[]
+  paymentreceipt paymentreceipt?
+}
+
+model paymentreceipt {
+  id                    Int                       @id @default(autoincrement())
+  orderId               Int                       @unique(map: "PaymentReceipt_orderId_key")
+  paymentReference      String                    @unique(map: "PaymentReceipt_paymentReference_key") @db.VarChar(191)
+  paystackTransactionId String                    @unique(map: "PaymentReceipt_paystackTransactionId_key") @db.VarChar(20)
+  amountKobo            BigInt                    @db.UnsignedBigInt
+  currency              String                    @db.Char(3)
+  status                PaymentReceiptStatus      @default(VERIFIED)
+  firstVerifiedVia      PaymentVerificationSource
+  providerPaidAt        DateTime?
+  verifiedAt            DateTime                  @default(now())
+  finalizedAt           DateTime?
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
+
+  order order @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([status, verifiedAt], map: "PaymentReceipt_status_verifiedAt_idx")
 }
 
 model orderitem {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { PaymentVerificationSource } from "@prisma/client";
 
 import { auth } from "@/auth";
 import { finalizePaystackPayment } from "@/lib/finalizePaystackPayment";
@@ -74,6 +75,7 @@ export async function GET(request: NextRequest) {
     const result =
       await finalizePaystackPayment({
         reference: rawReference,
+        source: PaymentVerificationSource.CALLBACK,
         requireOwnerEmail: sessionEmail,
       });
 

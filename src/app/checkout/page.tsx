@@ -131,50 +131,24 @@ export default function CheckoutPage() {
         );
       }
 
-      // =====================================
-      // STEP 2 - CREATE ORDER
-      // =====================================
-
-      const orderResponse =
-        await fetch("/api/orders", {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            customer,
-            phone,
-            address,
-            city,
-            state,
-            paymentReference:
-              paymentData.reference,
-            items: cartItems.map(
-              (item) => ({
-                id: item.id,
-                quantity:
-                  item.quantity,
-              })
-            ),
-          }),
-        });
-
-      const orderData =
-        await orderResponse.json();
-
       if (
-        !orderResponse.ok ||
-        !orderData.success
+        typeof paymentData.orderId !==
+          "number" ||
+        !Number.isSafeInteger(
+          paymentData.orderId
+        ) ||
+        paymentData.orderId <= 0 ||
+        typeof paymentData.authorization_url !==
+          "string" ||
+        paymentData.authorization_url.length === 0
       ) {
         throw new Error(
-          orderData.message ??
-            "Unable to create order."
+          "Unable to confirm the payment order."
         );
       }
 
       // =====================================
-      // STEP 3 - GO TO PAYSTACK
+      // STEP 2 - GO TO PAYSTACK
       // =====================================
 
       window.location.href =

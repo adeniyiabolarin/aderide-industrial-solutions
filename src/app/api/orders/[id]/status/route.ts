@@ -10,15 +10,24 @@ interface Props {
 }
 
 const validStatuses = [
-  "Pending",
-  "Paid",
   "Processing",
+  "Shipped",
   "Delivered",
   "Cancelled",
 ] as const;
 
 type OrderStatus =
   (typeof validStatuses)[number];
+
+const allowedTransitions: Record<
+  string,
+  readonly OrderStatus[]
+> = {
+  Pending: ["Cancelled"],
+  Paid: ["Processing"],
+  Processing: ["Shipped"],
+  Shipped: ["Delivered"],
+};
 
 export async function PATCH(
   request: Request,
@@ -80,13 +89,51 @@ export async function PATCH(
       );
     }
 
-    const updatedOrder =
-      await prisma.order.update({
+    if (
+      !allowedTransitions[
+        existingOrder.status
+      ]?.includes(status)
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "This order status transition is not allowed.",
+        },
+        {
+          status: 409,
+        }
+      );
+    }
+
+    const updateResult =
+      await prisma.order.updateMany({
         where: {
           id: orderId,
+          status: existingOrder.status,
         },
         data: {
           status,
+        },
+      });
+
+    if (updateResult.count !== 1) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "The order status changed before this update could be applied.",
+        },
+        {
+          status: 409,
+        }
+      );
+    }
+
+    const updatedOrder =
+      await prisma.order.findUnique({
+        where: {
+          id: orderId,
         },
       });
 

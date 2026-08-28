@@ -24,20 +24,20 @@ interface CheckoutData {
 interface OrderReceiptProps {
   checkoutData: CheckoutData;
   orderItems: OrderItem[];
-  orderNumber: number | null;
+  orderNumber: number;
+  orderStatus: string;
+  orderDate: string;
+  totalPrice: number;
 }
 
 export default function OrderReceipt({
   checkoutData,
   orderItems,
   orderNumber,
+  orderStatus,
+  orderDate,
+  totalPrice,
 }: OrderReceiptProps) {
-  const total = orderItems.reduce(
-    (sum, item) =>
-      sum + item.price * item.quantity,
-    0
-  );
-
   return (
     <Card className="mx-auto max-w-5xl bg-white shadow-xl">
       {/* ========================= */}
@@ -87,7 +87,7 @@ export default function OrderReceipt({
               </span>
 
               <span className="font-semibold text-gray-800">
-                {formatDate(new Date())}
+                {formatDate(new Date(orderDate))}
               </span>
             </div>
 
@@ -97,7 +97,7 @@ export default function OrderReceipt({
               </span>
 
               <Badge variant="success">
-                Paid
+                {orderStatus}
               </Badge>
             </div>
           </div>
@@ -205,7 +205,7 @@ export default function OrderReceipt({
           </span>
 
           <span className="text-4xl font-extrabold text-green-700">
-            {formatCurrency(total)}
+            {formatCurrency(totalPrice)}
           </span>
         </div>
       </div>

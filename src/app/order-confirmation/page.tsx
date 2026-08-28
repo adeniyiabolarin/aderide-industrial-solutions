@@ -1,56 +1,169 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-
-import { useAuth } from "@/context/AuthContext";
-import { useCheckout } from "@/context/checkoutContext";
+import {
+  Suspense,
+  useEffect,
+  useState,
+} from "react";
+import {
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 
 import EmptyState from "@/components/ui/EmptyState";
-
+import Loading from "@/components/ui/Loading";
 import OrderReceipt from "@/components/receipt/OrderReceipt";
 import ReceiptActions from "@/components/receipt/ReceiptActions";
 
-export default function OrderConfirmationPage() {
+interface ReceiptOrder {
+  id: number;
+  status: string;
+  createdAt: string;
+  customer: string;
+  email: string;
+  phone: string | null;
+  deliveryAddress: string | null;
+  city: string | null;
+  state: string | null;
+  totalPrice: number;
+  orderitem: {
+    id: number;
+    quantity: number;
+    price: number;
+    product: {
+      name: string;
+    };
+  }[];
+}
+
+function OrderConfirmationContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const [order, setOrder] =
+    useState<ReceiptOrder | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
 
-  const { user } = useAuth();
-
-  const {
-    checkoutData,
-    orderItems,
-    orderNumber,
-  } = useCheckout();
+  const rawOrderId = searchParams.get("orderId");
+  const orderId = Number(rawOrderId);
+  const invalidOrderId =
+    !Number.isSafeInteger(orderId) || orderId <= 0;
 
   useEffect(() => {
-    if (!user) {
-      router.replace("/login");
+    if (invalidOrderId) {
+      return;
     }
-  }, [user, router]);
 
-  if (orderItems.length === 0) {
+    const controller = new AbortController();
+
+    async function loadOrder() {
+      try {
+        const response = await fetch(
+          `/api/orders/user?orderId=${orderId}`,
+          {
+            cache: "no-store",
+            signal: controller.signal,
+          }
+        );
+
+        if (response.status === 401) {
+          router.replace("/login");
+          return;
+        }
+
+        if (!response.ok) {
+          setNotFound(true);
+          return;
+        }
+
+        const persistedOrder =
+          (await response.json()) as ReceiptOrder;
+
+        setOrder(persistedOrder);
+      } catch (error) {
+        if (
+          error instanceof DOMException &&
+          error.name === "AbortError"
+        ) {
+          return;
+        }
+
+        setNotFound(true);
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadOrder();
+
+    return () => controller.abort();
+  }, [invalidOrderId, orderId, router]);
+
+  if (invalidOrderId) {
     return (
       <main className="mx-auto max-w-5xl px-6 py-10">
         <EmptyState
           icon="🛒"
-          title="No Order Found"
-          description="There is no completed order to display."
+          title="Order Not Found"
+          description="This paid order receipt is unavailable."
         />
       </main>
     );
   }
 
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (notFound || !order) {
+    return (
+      <main className="mx-auto max-w-5xl px-6 py-10">
+        <EmptyState
+          icon="🛒"
+          title="Order Not Found"
+          description="This paid order receipt is unavailable."
+        />
+      </main>
+    );
+  }
+
+  const checkoutData = {
+    name: order.customer,
+    email: order.email,
+    phone: order.phone ?? "Not provided",
+    address: [
+      order.deliveryAddress,
+      order.city,
+      order.state,
+    ]
+      .filter(Boolean)
+      .join(", ") || "Not provided",
+  };
+
+  const orderItems = order.orderitem.map(
+    (item) => ({
+      id: item.id,
+      name: item.product.name,
+      price: item.price,
+      quantity: item.quantity,
+    })
+  );
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
-
       <OrderReceipt
         checkoutData={checkoutData}
         orderItems={orderItems}
-        orderNumber={orderNumber}
+        orderNumber={order.id}
+        orderStatus={order.status}
+        orderDate={order.createdAt}
+        totalPrice={order.totalPrice}
       />
 
       <ReceiptActions
-        orderNumber={orderNumber}
+        orderNumber={order.id}
         customerName={checkoutData.name}
         email={checkoutData.email}
         phone={checkoutData.phone}
@@ -58,7 +171,14 @@ export default function OrderConfirmationPage() {
         items={orderItems}
         onContinueShopping={() => router.push("/")}
       />
-
     </main>
+  );
+}
+
+export default function OrderConfirmationPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <OrderConfirmationContent />
+    </Suspense>
   );
 }

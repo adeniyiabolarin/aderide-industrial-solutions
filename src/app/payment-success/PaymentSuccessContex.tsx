@@ -7,27 +7,13 @@ import {
 } from "next/navigation";
 import { toast } from "sonner";
 
-import { useCheckout } from "@/context/checkoutContext";
 import { useCart } from "@/context/CartContext";
-
-interface CartItem {
-  id: number;
-  name: string;
-  price: number;
-  quantity: number;
-}
 
 export default function PaymentSuccessContent() {
   const searchParams =
     useSearchParams();
 
   const router = useRouter();
-
-  const {
-    setCheckoutData,
-    setOrderItems,
-    setOrderNumber,
-  } = useCheckout();
 
   const { clearCart } = useCart();
 
@@ -76,48 +62,16 @@ export default function PaymentSuccessContent() {
           );
         }
 
-        // =====================================
-        // RESTORE CHECKOUT DATA
-        // =====================================
-
-        const savedCheckout =
-          localStorage.getItem(
-            "checkoutData"
-          );
-
-        const savedItems =
-          localStorage.getItem(
-            "orderItems"
-          );
+        const verifiedOrderId =
+          verifyData.order?.id;
 
         if (
-          savedCheckout &&
-          savedItems
+          typeof verifiedOrderId !== "number" ||
+          !Number.isSafeInteger(verifiedOrderId) ||
+          verifiedOrderId <= 0
         ) {
-          const checkoutData =
-            JSON.parse(savedCheckout);
-
-          const orderItems: CartItem[] =
-            JSON.parse(savedItems);
-
-          setCheckoutData(
-            checkoutData
-          );
-
-          setOrderItems(
-            orderItems
-          );
-        }
-
-        // =====================================
-        // SAVE ORDER NUMBER
-        // =====================================
-
-        if (
-          verifyData.order?.id
-        ) {
-          setOrderNumber(
-            verifyData.order.id
+          throw new Error(
+            "Unable to identify the verified order."
           );
         }
 
@@ -144,7 +98,7 @@ export default function PaymentSuccessContent() {
         // =====================================
 
         router.replace(
-          "/order-confirmation"
+          `/order-confirmation?orderId=${verifiedOrderId}`
         );
       } catch (error) {
         console.error(error);
@@ -165,9 +119,6 @@ export default function PaymentSuccessContent() {
   }, [
     searchParams,
     router,
-    setCheckoutData,
-    setOrderItems,
-    setOrderNumber,
     clearCart,
   ]);
 

@@ -18,7 +18,7 @@ export default function AboutPage() {
 
       <Card className="mb-8 border-slate-200 shadow-sm">
         <p className="text-base leading-8 text-slate-600 sm:text-lg">
-          <strong className="font-semibold text-slate-900">{SITE.name}</strong> is a modern e-commerce platform dedicated to delivering a secure, reliable, and enjoyable online shopping experience. We provide premium laptops, smartphones, and accessories while combining trusted payment solutions, fast nationwide delivery, and customer-focused service to ensure every purchase feels seamless from start to finish.
+          <strong className="font-semibold text-slate-900">{SITE.name}</strong> supplies industrial products for businesses across Lagos and Nigeria. Our range includes PPE and safety equipment, power tools, bearings, fasteners, and lubricants, with dependable B2B procurement support and delivery.
         </p>
       </Card>
 
@@ -26,14 +26,14 @@ export default function AboutPage() {
         <Card className="border-slate-200">
           <h2 className="mb-4 text-2xl font-bold tracking-tight text-slate-900">Our mission</h2>
           <p className="text-base leading-8 text-slate-600">
-            To simplify online shopping by providing quality technology products, secure payments, dependable delivery, and exceptional customer service that customers can trust every day.
+            To make industrial procurement straightforward by providing quality supplies, responsive quote support, dependable delivery, and service businesses can rely on.
           </p>
         </Card>
 
         <Card className="border-slate-200">
           <h2 className="mb-4 text-2xl font-bold tracking-tight text-slate-900">Our vision</h2>
           <p className="text-base leading-8 text-slate-600">
-            To become one of the most trusted and innovative e-commerce destinations by connecting customers with premium technology products through a secure and seamless shopping experience.
+            To become a trusted industrial supply partner for businesses throughout Nigeria through reliable sourcing and responsive B2B service.
           </p>
         </Card>
       </div>
@@ -45,7 +45,7 @@ export default function AboutPage() {
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {[
               ["🚚", "Fast delivery", "Reliable nationwide delivery to your doorstep.", "primary"],
-              ["🔒", "Secure payment", "Safe and trusted checkout powered by Paystack.", "success"],
+              ["💬", "Quote requests", "Submit an order request and our sales team will follow up with pricing.", "primary"],
               ["⭐", "Premium quality", "Carefully selected products from trusted brands.", "warning"],
               ["❤️", "Customer first", "Your satisfaction remains our highest priority.", "danger"],
             ].map(([emoji, title, copy, variant]) => (

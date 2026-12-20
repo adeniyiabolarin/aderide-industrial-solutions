@@ -27,25 +27,10 @@ export default function Button({
    <button
      {...props}
      className={`
-       inline-flex
-       items-center
-       justify-center
-       rounded-xl
-       px-5
-       py-2.5
-       text-sm
-       font-semibold
-       transition-all
-       duration-200
-       focus-visible:outline-none
-       focus-visible:ring-2
-       focus-visible:ring-blue-500
-       focus-visible:ring-offset-2
-       disabled:cursor-not-allowed
-       disabled:opacity-50
-       ${variants[variant]}
-       ${className}
-     `}
+       inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold
+       transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
+       focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 
+       ${variants[variant]} ${className} `}
    >
      {children}
    </button>

@@ -21,9 +21,9 @@ export default function Footer() {
         <div>
           <h3 className="text-base font-semibold uppercase tracking-[0.12em] text-slate-200">Categories</h3>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
-            <li>Laptops</li>
-            <li>Phones</li>
-            <li>Accessories</li>
+            <li>PPE &amp; Safety</li>
+            <li>Power Tools</li>
+            <li>Bearings &amp; Fasteners</li>
           </ul>
         </div>
       </div>

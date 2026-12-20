@@ -72,7 +72,7 @@ export default async function AdminCustomersPage() {
   await requireAdmin();
 
   /*
-   * The current SofyCart schema identifies registered customers
+   * The current Aderide schema identifies registered customers
    * through the `user` model with role = "USER".
    *
    * The current `order` model does not contain a direct relation

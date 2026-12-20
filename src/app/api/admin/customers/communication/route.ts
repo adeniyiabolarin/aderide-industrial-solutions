@@ -236,7 +236,7 @@ export async function POST(request: Request) {
           to: customer.email,
           subject:
             pendingCommunication.subject ||
-            "SofyCart Customer Update",
+            "Aderide Industrial Solutions Customer Update",
           message,
         });
 

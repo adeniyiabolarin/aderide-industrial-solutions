@@ -15,7 +15,6 @@ interface OrderCustomerInfoProps {
     state: string | null;
     totalPrice: number;
     createdAt: Date;
-    paymentReference: string | null;
     status: string;
     orderitem: {
       id: number;
@@ -39,7 +38,6 @@ export default function OrderCustomerInfo({
         <InfoItem label="State" value={<span className="text-slate-700">{order.state || "Not available"}</span>} />
         <InfoItem label="Total Amount" value={<span className="text-2xl font-black text-emerald-700">{formatCurrency(order.totalPrice)}</span>} />
         <InfoItem label="Order Date" value={<span className="text-slate-700">{formatDate(order.createdAt)}</span>} />
-        <InfoItem label="Payment Reference" value={<span className="break-all text-slate-700">{order.paymentReference ?? "---"}</span>} />
         <InfoItem label="Products Purchased" value={<span className="font-semibold text-slate-800">{order.orderitem.length}</span>} />
         <InfoItem label="Current Status" value={<OrderStatusBadge status={order.status} />} />
       </div>

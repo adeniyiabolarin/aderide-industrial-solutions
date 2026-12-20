@@ -11,7 +11,8 @@ export async function sendCustomerEmail({
 }: EmailPayload) {
   const apiKey = process.env.BREVO_API_KEY;
   const from = process.env.EMAIL_FROM;
-  const fromName = process.env.EMAIL_FROM_NAME ?? "SofyCart Support";
+  const fromName =
+    process.env.EMAIL_FROM_NAME ?? "Aderide Industrial Solutions";
 
   if (!apiKey || !from) {
     throw new Error(

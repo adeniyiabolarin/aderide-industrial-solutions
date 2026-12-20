@@ -112,7 +112,7 @@ export default async function AdminDashboard() {
           </h2>
 
           <p className="mt-2 text-sm text-slate-600">
-            Live operational statistics from SofyCart.
+            Live operational statistics from Aderide Industrial Solutions.
           </p>
         </div>
 

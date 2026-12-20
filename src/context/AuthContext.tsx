@@ -1,28 +1,18 @@
+
 "use client";
 
-import {
-  createContext,
-  useContext,
-  ReactNode,
-} from "react";
-import { signIn, signOut, useSession } from "next-auth/react";
+import { createContext, useContext, ReactNode,} from "react";
+
+import { signIn, signOut, useSession,} from "next-auth/react";
 
 import { User } from "@/types/user";
-/*(alias) interface User {
- name: string;
- email: string;
- password: string;
- role: string;
-}
-import User */
 
+// 1. Define the structure of the AuthContext
 interface AuthContextType {
   user: User | null;
   loading: boolean;
 
-  register: (
-    userData: User
-  ) => void;
+  register: (userData: User) => void;
 
   login: (
     email: string,
@@ -32,60 +22,63 @@ interface AuthContextType {
   logout: () => Promise<void>;
 }
 
-const AuthContext =
-  createContext<AuthContextType | undefined>(
-    undefined
-  );
+// 2. Create the AuthContext
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-
-
+// 3. Create the AuthProvider
 export function AuthProvider({
   children,
 }: {
   children: ReactNode;
 }) {
-  const { data: session, status } =
-    useSession();
+  // Get the current session and authentication status
+  const { data: session, status } = useSession();
 
-  const user: User | null = session?.user
-    ? {
-        name: session.user.name ?? "",
-        email: session.user.email ?? "",
-        password: "",
-        role: session.user.role,
-      }
-    : null;
+  // 4. Extract user information from the session
+  let user: User | null = null;
 
+  if (session?.user) {
+    user = {
+      name: session.user.name ?? "",
+      email: session.user.email ?? "",
+      password: "",
+      role: session.user.role,
+    };
+  }
+
+  // Check whether the session is still loading
   const loading = status === "loading";
-//const status: "authenticated" | "loading" | "unauthenticated"
 
-
+  // 5. Registration function (not implemented yet)
   const register = (_userData: User) => {
-    // Registration remains outside of AuthContext for now.
-    void _userData; // mark parameter as used to satisfy linter
+    // Registration is handled separately for now.
   };
 
+  // 6. Login function
   const login = async (
     email: string,
     password: string
-  ) => {
+  ): Promise<boolean> => {
+
     const response = await signIn("credentials", {
       redirect: false,
       email,
       password,
     });
 
-    return !!(
-      response &&
-      "error" in response &&
-      response.error === undefined
-    );
+    // Return true if authentication succeeds
+    return response?.error === undefined &&
+      response !== undefined;
   };
 
-  const logout = async () => {
-    await signOut({ redirect: false });
+  // 7. Logout function
+  const logout = async (): Promise<void> => {
+    await signOut({
+      redirect: false,
+    });
   };
 
+  // 8. Make authentication data available to child components
   return (
     <AuthContext.Provider
       value={{
@@ -101,9 +94,9 @@ export function AuthProvider({
   );
 }
 
+// 9. Custom hook for accessing AuthContext
 export function useAuth() {
-  const context =
-    useContext(AuthContext);
+  const context = useContext(AuthContext);
 
   if (!context) {
     throw new Error(
@@ -113,4 +106,3 @@ export function useAuth() {
 
   return context;
 }
-

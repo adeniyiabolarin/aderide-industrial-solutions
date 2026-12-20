@@ -58,11 +58,6 @@ export default async function AdminOrdersPage({
                     },
                   },
 
-                  {
-                    paymentReference: {
-                      contains: search,
-                    },
-                  },
                 ],
               }
             : {},

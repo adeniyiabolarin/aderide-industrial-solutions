@@ -1,13 +1,13 @@
 export const SITE = {
-  name: "SofyCart",
-  tagline: "Your World of Smart Shopping",
+  name: "Aderide Industrial Solutions",
+  tagline: "Industrial Supplies & B2B Procurement Across Nigeria",
   description:
-    "SofyCart is a modern eCommerce platform for premium electronics, delivering a secure, reliable, and seamless shopping experience.",
-  company: "SofyCart",
-  email: "support@SofyCart.com",
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://sofycart.vercel.app").replace(/\/$/, ""),
-  whatsappSupportNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  copyright: `© ${new Date().getFullYear()} SofyCart. All rights reserved.`,
+    "Aderide Industrial Solutions supplies PPE, power tools, bearings, fasteners, and lubricants, supporting B2B procurement across Lagos and Nigeria.",
+  company: "Aderide Industrial Solutions",
+  email: "sales.aderidesupplies@gmail.com",
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://aderidesupplies.com").replace(/\/$/, ""),
+  whatsappSupportNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2347060592703",
+  copyright: `© ${new Date().getFullYear()} Aderide Industrial Solutions. All rights reserved.`,
 
   theme: {
     primary: "#2563eb",

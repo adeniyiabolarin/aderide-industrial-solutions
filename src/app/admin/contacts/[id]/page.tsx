@@ -103,14 +103,14 @@ export default async function AdminContactMessageDetailPage({ params }: Props) {
           <WhatsAppReplyForm
             contactId={message.id}
             recipientNumber={message.whatsapp}
-            defaultMessage={`Hello ${message.name}, thank you for contacting SofyCart.`}
+            defaultMessage={`Hello ${message.name}, thank you for contacting Aderide Industrial Solutions.`}
           />
         ) : null}
 
         {message.email ? (
           <EmailReplyForm
             recipientEmail={message.email}
-            defaultSubject={message.subject ? `Re: ${message.subject}` : "Re: Your SofyCart inquiry"}
+            defaultSubject={message.subject ? `Re: ${message.subject}` : "Re: Your Aderide Industrial Solutions inquiry"}
             endpoint="/api/admin/contacts/reply"
             payload={{ contactId: message.id }}
           />

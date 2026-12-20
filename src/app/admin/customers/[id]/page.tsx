@@ -37,7 +37,7 @@ export default async function AdminCustomerPage({
    * and the customer's communication history.
    *
    * A customer is represented by a USER in the current
-   * SofyCart authentication/data model.
+   * Aderide authentication/data model.
    */
   const customer = await prisma.user.findUnique({
     where: {

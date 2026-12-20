@@ -18,7 +18,6 @@ interface Order {
   customer: string;
   email: string;
   totalPrice: number;
-  paymentReference: string | null;
   status: string;
   createdAt: Date;
   orderitem: OrderItem[];
@@ -42,7 +41,6 @@ export default function OrdersTable({
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Email</th>
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Products</th>
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Total</th>
-              <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Payment Ref</th>
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Status</th>
               <th className="px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Date</th>
               <th className="px-5 py-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-slate-600">Action</th>
@@ -62,7 +60,6 @@ export default function OrdersTable({
                 <td className="px-5 py-4 text-slate-600">{order.email}</td>
                 <td className="px-5 py-4 text-slate-700">{order.orderitem.length}</td>
                 <td className="px-5 py-4 font-bold text-emerald-700">{formatCurrency(order.totalPrice)}</td>
-                <td className="max-w-[220px] truncate px-5 py-4 text-slate-600">{order.paymentReference ?? "---"}</td>
                 <td className="px-5 py-4"><OrderStatusBadge status={order.status} /></td>
                 <td className="px-5 py-4 text-slate-600">{formatDate(order.createdAt)}</td>
                 <td className="px-5 py-4 text-center"><OrderStatus id={order.id} currentStatus={order.status} /></td>

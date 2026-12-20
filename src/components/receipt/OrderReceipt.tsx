@@ -38,6 +38,8 @@ export default function OrderReceipt({
   orderDate,
   totalPrice,
 }: OrderReceiptProps) {
+  const isAwaitingQuote = orderStatus === "Awaiting Quote";
+
   return (
     <Card className="mx-auto max-w-5xl bg-white shadow-xl">
       {/* ========================= */}
@@ -50,12 +52,12 @@ export default function OrderReceipt({
         </h1>
 
         <p className="mt-2 text-gray-500">
-          Official Order Receipt
+          {isAwaitingQuote ? "Quote Request Summary" : "Official Order Receipt"}
         </p>
 
         <div className="mt-5">
-          <Badge variant="success">
-            PAYMENT SUCCESSFUL
+          <Badge variant={isAwaitingQuote ? "warning" : "success"}>
+            {orderStatus.toUpperCase()}
           </Badge>
         </div>
       </div>
@@ -93,10 +95,10 @@ export default function OrderReceipt({
 
             <div className="flex justify-between">
               <span className="text-gray-500">
-                Payment Status
+                {isAwaitingQuote ? "Order Status" : "Payment Status"}
               </span>
 
-              <Badge variant="success">
+              <Badge variant={isAwaitingQuote ? "warning" : "success"}>
                 {orderStatus}
               </Badge>
             </div>
@@ -153,12 +155,12 @@ export default function OrderReceipt({
       </div>
 
       {/* ========================= */}
-      {/* Purchased Items */}
+      {/* Items */}
       {/* ========================= */}
 
       <div className="mt-12">
         <h2 className="mb-6 border-b pb-3 text-2xl font-bold text-gray-800">
-          🛍 Purchased Items
+          🛍 {isAwaitingQuote ? "Requested Items" : "Purchased Items"}
         </h2>
 
         <div className="space-y-4">
@@ -201,7 +203,7 @@ export default function OrderReceipt({
       <div className="mt-10 rounded-xl bg-green-50 p-6">
         <div className="flex items-center justify-between">
           <span className="text-2xl font-bold text-gray-800">
-            Grand Total
+            {isAwaitingQuote ? "Estimated Total" : "Grand Total"}
           </span>
 
           <span className="text-4xl font-extrabold text-green-700">
@@ -220,8 +222,9 @@ export default function OrderReceipt({
         </p>
 
         <p className="mt-2 text-sm text-gray-500">
-          We appreciate your trust in us. This receipt serves as your
-          official proof of payment and order confirmation.
+          {isAwaitingQuote
+            ? "Our sales team will follow up using the contact details above."
+            : "We appreciate your trust in us. This receipt serves as your official proof of payment and order confirmation."}
         </p>
 
         <p className="mt-6 text-xs text-gray-800">

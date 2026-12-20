@@ -1,11 +1,7 @@
 "use client";
 
-import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
+import { createContext, ReactNode, useContext,
+  useEffect, useState,
 } from "react";
 
 import { useAuth } from "@/context/AuthContext";
@@ -21,6 +17,7 @@ interface WishlistContextType {
   removeFromWishlist: (
     id: number
   ) => void;
+
 
   clearWishlist: () => void;
 }

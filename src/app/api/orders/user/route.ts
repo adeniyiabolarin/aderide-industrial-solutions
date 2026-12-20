@@ -3,7 +3,8 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
-const RECEIPT_ORDER_STATUSES = [
+const VISIBLE_ORDER_STATUSES = [
+  "Awaiting Quote",
   "Paid",
   "Processing",
   "Shipped",
@@ -19,9 +20,9 @@ export async function GET(request: NextRequest) {
      */
     const session = await auth();
 
-    const email = session?.user?.email?.trim();
+    const ownerEmail = session?.user?.email?.trim().toLowerCase();
 
-    if (!email) {
+    if (!ownerEmail) {
       return NextResponse.json(
         {
           message: "Unauthorized.",
@@ -51,14 +52,9 @@ export async function GET(request: NextRequest) {
       const order = await prisma.order.findFirst({
         where: {
           id: orderId,
-          email,
+          ownerEmail,
           status: {
-            in: RECEIPT_ORDER_STATUSES,
-          },
-          paymentreceipt: {
-            is: {
-              status: "FINALIZED",
-            },
+            in: VISIBLE_ORDER_STATUSES,
           },
         },
         select: {
@@ -99,7 +95,7 @@ export async function GET(request: NextRequest) {
 
     const orders = await prisma.order.findMany({
       where: {
-        email,
+        ownerEmail,
       },
 
       orderBy: {

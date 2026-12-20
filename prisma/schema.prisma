@@ -3,19 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
-}
-
-enum PaymentReceiptStatus {
-  VERIFIED
-  FINALIZED
-  NEEDS_REVIEW
-}
-
-enum PaymentVerificationSource {
-  WEBHOOK
-  CALLBACK
 }
 
 model account {
@@ -42,6 +31,7 @@ model order {
   id               Int      @id @default(autoincrement())
   customer         String
   email            String
+  ownerEmail       String
   phone            String?
   deliveryAddress  String?  @db.Text
   city             String?
@@ -51,28 +41,9 @@ model order {
   status           String   @default("Pending")
   paymentReference String?  @unique(map: "Order_paymentReference_key")
 
-  orderitem      orderitem[]
-  paymentreceipt paymentreceipt?
-}
+  orderitem orderitem[]
 
-model paymentreceipt {
-  id                    Int                       @id @default(autoincrement())
-  orderId               Int                       @unique(map: "PaymentReceipt_orderId_key")
-  paymentReference      String                    @unique(map: "PaymentReceipt_paymentReference_key") @db.VarChar(191)
-  paystackTransactionId String                    @unique(map: "PaymentReceipt_paystackTransactionId_key") @db.VarChar(20)
-  amountKobo            BigInt                    @db.UnsignedBigInt
-  currency              String                    @db.Char(3)
-  status                PaymentReceiptStatus      @default(VERIFIED)
-  firstVerifiedVia      PaymentVerificationSource
-  providerPaidAt        DateTime?
-  verifiedAt            DateTime                  @default(now())
-  finalizedAt           DateTime?
-  createdAt             DateTime                  @default(now())
-  updatedAt             DateTime                  @updatedAt
-
-  order order @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-
-  @@index([status, verifiedAt], map: "PaymentReceipt_status_verifiedAt_idx")
+  @@index([ownerEmail])
 }
 
 model orderitem {
@@ -86,8 +57,8 @@ model orderitem {
 
   product product @relation(fields: [productId], references: [id], map: "OrderItem_productId_fkey")
 
-  @@index([orderId], map: "OrderItem_orderId_fkey")
-  @@index([productId], map: "OrderItem_productId_fkey")
+  @@index([orderId], map: "OrderItem_orderId_idx")
+  @@index([productId], map: "OrderItem_productId_idx")
 }
 
 model product {

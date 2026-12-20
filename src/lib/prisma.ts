@@ -6,7 +6,7 @@ const globalForPrisma = globalThis as {
 
 /*
 PrismaClient is the programming interface Prisma
-gives your SofyCart application to communicate with
+gives the application a way to communicate with
 your database.
 */
 

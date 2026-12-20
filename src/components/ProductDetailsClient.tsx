@@ -56,12 +56,12 @@ export default function ProductDetailsClient({ product }: ProductDetailsClientPr
     const supportNumber = (SITE.whatsappSupportNumber || "").replace(/\D/g, "");
 
     if (!supportNumber) {
-      setStatusMessage("WhatsApp support number is not configured. Please contact SofyCart another way.");
+      setStatusMessage(`WhatsApp support number is not configured. Please contact ${SITE.name} another way.`);
       return;
     }
 
     const message = [
-      "Hello SofyCart,",
+      `Hello ${SITE.name},`,
       "",
       "I'm interested in:",
       "",

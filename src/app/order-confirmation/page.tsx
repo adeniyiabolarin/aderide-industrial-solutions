@@ -12,6 +12,7 @@ import {
 
 import EmptyState from "@/components/ui/EmptyState";
 import Loading from "@/components/ui/Loading";
+import { buildEmailQuoteUrl, buildWhatsAppQuoteUrl } from "@/lib/orderMessage";
 import OrderReceipt from "@/components/receipt/OrderReceipt";
 import ReceiptActions from "@/components/receipt/ReceiptActions";
 
@@ -107,7 +108,7 @@ function OrderConfirmationContent() {
         <EmptyState
           icon="🛒"
           title="Order Not Found"
-          description="This paid order receipt is unavailable."
+          description="This order confirmation is unavailable."
         />
       </main>
     );
@@ -123,7 +124,7 @@ function OrderConfirmationContent() {
         <EmptyState
           icon="🛒"
           title="Order Not Found"
-          description="This paid order receipt is unavailable."
+          description="This order confirmation is unavailable."
         />
       </main>
     );
@@ -151,6 +152,26 @@ function OrderConfirmationContent() {
     })
   );
 
+  const quoteOrder = {
+    orderId: order.id,
+    customerName: order.customer,
+    quoteEmail: order.email,
+    phone: order.phone ?? "Not provided",
+    deliveryAddress: checkoutData.address,
+    items: orderItems.map(({ name, quantity, price }) => ({
+      name,
+      quantity,
+      price,
+    })),
+    totalPrice: order.totalPrice,
+  };
+
+  const whatsAppQuoteUrl = buildWhatsAppQuoteUrl(
+    quoteOrder,
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+  );
+  const emailQuoteUrl = buildEmailQuoteUrl(quoteOrder);
+
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <OrderReceipt
@@ -162,15 +183,34 @@ function OrderConfirmationContent() {
         totalPrice={order.totalPrice}
       />
 
-      <ReceiptActions
-        orderNumber={order.id}
-        customerName={checkoutData.name}
-        email={checkoutData.email}
-        phone={checkoutData.phone}
-        address={checkoutData.address}
-        items={orderItems}
-        onContinueShopping={() => router.push("/")}
-      />
+      {order.status === "Awaiting Quote" ? (
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <a
+            href={whatsAppQuoteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          >
+            Send Quote via WhatsApp
+          </a>
+          <a
+            href={emailQuoteUrl}
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          >
+            Email Sales Rep
+          </a>
+        </div>
+      ) : (
+        <ReceiptActions
+          orderNumber={order.id}
+          customerName={checkoutData.name}
+          email={checkoutData.email}
+          phone={checkoutData.phone}
+          address={checkoutData.address}
+          items={orderItems}
+          onContinueShopping={() => router.push("/")}
+        />
+      )}
     </main>
   );
 }

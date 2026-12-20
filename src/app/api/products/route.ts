@@ -6,6 +6,8 @@ import { NextResponse } from "next/server";
 // GET ALL PRODUCTS (PUBLIC)
 // ==============================
 
+
+
 export async function GET() {
   try {
     const products = await prisma.product.findMany({
@@ -15,6 +17,10 @@ export async function GET() {
     });
 
     return NextResponse.json(products);
+    //Role of NextResponse (NIYIs)
+    //Converts the products data into JSON format.
+    //Returns that JSON data as an HTTP response to the client.
+
   } catch (error) {
     console.error(error);
 
@@ -47,7 +53,7 @@ export async function POST(request: Request) {
       category,
       stock,
     } = body;
-
+    
     if (
       !name?.trim() ||
       !description?.trim() ||

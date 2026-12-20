@@ -77,10 +77,6 @@ export const { handlers, signIn, signOut, auth } =
       async jwt({ token, user }) {
         const authToken = token as AuthToken;
 
-        // NextAuth's default token type does not include
-        // the custom properties used by SofyCart,
-        // such as id and role.
-
         if (user) {
           // Preserve numeric IDs coming from Prisma.
           authToken.id =
@@ -119,3 +115,4 @@ export const { handlers, signIn, signOut, auth } =
       },
     },
   });
+

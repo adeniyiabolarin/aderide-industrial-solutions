@@ -75,7 +75,7 @@ export function CartProvider({
       user.email.trim().toLowerCase();
 
     const key =
-      `sofycart:cart:${normalizedEmail}`;
+      `aderide:cart:${normalizedEmail}`;
 
     setStorageKey(key);
 

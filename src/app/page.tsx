@@ -73,6 +73,12 @@ export default function Home() {
     case "highToLow":
       sortedProducts.sort((a, b) => b.price - a.price);
       break;
+    case "nameAToZ":
+    sortedProducts.sort((a,b) => a.name.localeCompare(b.name))
+    break;
+    case "nameZToA":
+    sortedProducts.sort((a,b) => b.name.localeCompare(a.name))
+    break;
     default:
       break;
   }
@@ -113,6 +119,8 @@ export default function Home() {
                   <option value="default">Featured</option>
                   <option value="lowToHigh">Price: Low to High</option>
                   <option value="highToLow">Price: High to Low</option>
+                  <option value="nameAToZ">Name: A to Z</option>
+                  <option value="nameZToA">Name: Z to A</option>
                 </select>
               </div>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { toast } from "sonner";
 
@@ -15,10 +16,13 @@ import Input from "@/components/ui/Input";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 import { formatCurrency } from "@/lib/formatCurrency";
-import { SITE } from "@/lib/site";
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 export default function CheckoutPage() {
-  const { cartItems } = useCart();
+  const router = useRouter();
+  const { cartItems, clearCart } = useCart();
 
   const {
     setCheckoutData,
@@ -88,71 +92,57 @@ export default function CheckoutPage() {
         JSON.stringify(cartItems)
       );
 
-      // =====================================
-      // STEP 1 - INITIALIZE PAYSTACK
-      // =====================================
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          customer,
+          email,
+          phone,
+          address,
+          city,
+          state,
+          items: cartItems.map((item) => ({
+            productId: item.id,
+            quantity: item.quantity,
+          })),
+        }),
+      });
 
-      const paymentResponse =
-        await fetch(
-          "/api/paystack/initialize",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-            body: JSON.stringify({
-              customer,
-              phone,
-              address,
-              city,
-              state,
-              items: cartItems.map(
-                (item) => ({
-                  id: item.id,
-                  quantity:
-                    item.quantity,
-                })
-              ),
-            }),
-          }
-        );
+      let responseData: unknown;
 
-      const paymentData =
-        await paymentResponse.json();
+      try {
+        responseData = await response.json();
+      } catch {
+        throw new Error("Unable to submit your quote request.");
+      }
 
-      if (
-        !paymentResponse.ok ||
-        !paymentData.success
-      ) {
-        throw new Error(
-          paymentData.message ??
-            "Unable to initialize payment."
-        );
+      if (!response.ok || response.status !== 201) {
+        const message =
+          isRecord(responseData) &&
+          typeof responseData.message === "string"
+            ? responseData.message
+            : "Unable to submit your quote request.";
+        throw new Error(message);
       }
 
       if (
-        typeof paymentData.orderId !==
-          "number" ||
-        !Number.isSafeInteger(
-          paymentData.orderId
-        ) ||
-        paymentData.orderId <= 0 ||
-        typeof paymentData.authorization_url !==
-          "string" ||
-        paymentData.authorization_url.length === 0
+        !isRecord(responseData) ||
+        typeof responseData.orderId !== "number" ||
+        !Number.isSafeInteger(responseData.orderId) ||
+        responseData.orderId <= 0
       ) {
-        throw new Error(
-          "Unable to confirm the payment order."
-        );
+        throw new Error("Unable to confirm your quote request.");
       }
 
-      // =====================================
-      // STEP 2 - GO TO PAYSTACK
-      // =====================================
-
-      window.location.href =
-        paymentData.authorization_url;
+      clearCart();
+      localStorage.removeItem("checkoutData");
+      localStorage.removeItem("orderItems");
+      router.push(
+        `/order-confirmation?orderId=${responseData.orderId}`
+      );
     } catch (error) {
       console.error(error);
 
@@ -171,8 +161,8 @@ export default function CheckoutPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <SectionTitle
-        title="Secure Checkout"
-        subtitle={`Complete your ${SITE.name} order with confidence.`}
+        title="Request a Quote"
+        subtitle="Review your items and share your delivery details."
         className="text-slate-900"
       />
 
@@ -268,8 +258,7 @@ export default function CheckoutPage() {
           </div>
 
           <p className="mt-6 text-sm text-gray-500">
-            🔒 Payments are securely processed through
-            Paystack using encrypted transactions.
+            Submit your request and our sales team will follow up with a quote.
           </p>
 
           <div className="mt-8">
@@ -281,8 +270,8 @@ export default function CheckoutPage() {
               disabled={loading}
             >
               {loading
-                ? "Redirecting to Paystack..."
-                : "Proceed to Secure Payment"}
+                ? "Submitting Quote Request..."
+                : "Submit Quote Request"}
             </Button>
           </div>
         </Card>

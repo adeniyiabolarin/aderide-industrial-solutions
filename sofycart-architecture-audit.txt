@@ -1,0 +1,1871 @@
+# SOFYCART READ-ONLY ARCHITECTURE AUDIT
+Generated: 2026-10-18 00:53:07
+Project root: C:\Users\DELL\Desktop\Next_JS Project\my-store_advance
+Scope: Static inspection only; no source, database or deployment changes.
+
+===== PACKAGE AND DEPENDENCIES =====
+Package name: my-store
+Scripts:
+
+
+dev            : node scripts/run-dev.mjs local
+dev:production : node scripts/run-dev.mjs production
+build          : next build
+start          : next start
+lint           : eslint
+postinstall    : prisma generate
+seed           : tsx prisma/seed.ts
+
+
+
+
+Dependencies:
+
+
+@auth/prisma-adapter : ^2.11.2
+@prisma/client       : ^6.19.3
+bcryptjs             : ^3.0.3
+cloudinary           : ^2.10.0
+formidable           : ^3.5.4
+jspdf                : ^4.2.1
+next                 : 16.2.9
+next-auth            : ^5.0.0-beta.31
+prisma               : ^6.19.3
+react                : 19.2.4
+react-dom            : 19.2.4
+sonner               : ^2.0.8
+
+
+
+
+Development dependencies:
+
+
+@tailwindcss/postcss : ^4
+@types/bcryptjs      : ^2.4.6
+@types/node          : ^20
+@types/react         : ^19
+@types/react-dom     : ^19
+eslint               : ^9
+eslint-config-next   : 16.2.9
+tailwindcss          : ^4
+tsx                  : ^4.22.4
+typescript           : ^5
+
+
+
+
+
+===== APPLICATION FILE INVENTORY =====
+.gitignore
+AGENTS.md
+CLAUDE.md
+eslint.config.mjs
+next.config.ts
+next-env.d.ts
+package.json
+package-lock.json
+postcss.config.mjs
+prisma.config.ts
+prisma\check-admin.sql
+prisma\migrations\20260628021144_init\migration.sql
+prisma\migrations\20260628125213_add_order_items\migration.sql
+prisma\migrations\20260628170111_add_order_status\migration.sql
+prisma\migrations\20260629113942_add_user_model\migration.sql
+prisma\migrations\20260706062241_add_stock\migration.sql
+prisma\migrations\20260709215722_add_auth_models\migration.sql
+prisma\migrations\20260817144105_add_contact_communication\migration.sql
+prisma\migrations\20260818000000_add_contact_message_replies\migration.sql
+prisma\migrations\20260819000000_add_whatsapp_recipient_number\migration.sql
+prisma\migrations\20260825000000_finalize_order_delivery_fields\migration.sql
+prisma\migrations\20260827070000_add_order_payment_reference_unique\migration.sql
+prisma\migrations\20260827080000_add_canonical_payment_receipt\migration.sql
+prisma\migrations\migration_lock.toml
+prisma\promote-admin.sql
+prisma\schema.prisma
+prisma\seed.ts
+product_backup.sql
+public\file.svg
+public\globe.svg
+public\next.svg
+public\uploads\1783358523123-sony-headphones.jpg
+public\vercel.svg
+public\window.svg
+README.md
+screenshots\admin-dashboard.png
+screenshots\cart.png
+screenshots\checkout.png
+screenshots\homepage.png
+screenshots\product-details.png
+screenshots\product-details2.png
+screenshots\products-management.png
+screenshots\receipt.png
+screenshots\Sofycart_ECommerce_Overview.PNG
+screenshots\user-profile.png
+screenshots\wishlist.png
+scripts\run-dev.mjs
+sofycart-architecture-audit.ps1
+src\app\about\page.tsx
+src\app\admin\add-product\page.tsx
+src\app\admin\contacts\[id]\page.tsx
+src\app\admin\contacts\page.tsx
+src\app\admin\CustomerAssignmentForm.tsx
+src\app\admin\customers\[id]\page.tsx
+src\app\admin\customers\assignment\route.ts
+src\app\admin\customers\page.tsx
+src\app\admin\layout.tsx
+src\app\admin\orders\[id]\page.tsx
+src\app\admin\orders\page.tsx
+src\app\admin\page.tsx
+src\app\admin\products\[id]\edit\page.tsx
+src\app\admin\products\page.tsx
+src\app\admin\users\page.tsx
+src\app\api\admin\contacts\reply\route.ts
+src\app\api\admin\contacts\whatsapp\confirm\route.ts
+src\app\api\admin\contacts\whatsapp\prepare\route.ts
+src\app\api\admin\customers\[id]\page.tsx
+src\app\api\admin\customers\admins\route.ts
+src\app\api\admin\customers\assign\route.ts
+src\app\api\admin\customers\assignment\route.ts
+src\app\api\admin\customers\communication\route.ts
+src\app\api\admin\customers\communications\route.ts
+src\app\api\admin\users\role\route.ts
+src\app\api\auth\[...nextauth]\route.ts
+src\app\api\contact\route.ts
+src\app\api\orders\[id]\route.ts
+src\app\api\orders\[id]\status\route.ts
+src\app\api\orders\route.ts
+src\app\api\orders\user\route.ts
+src\app\api\paystack\initialize\route.ts
+src\app\api\paystack\verify\route.ts
+src\app\api\paystack\webhook\route.ts
+src\app\api\products\[id]\route.ts
+src\app\api\products\route.ts
+src\app\api\register\route.ts
+src\app\api\upload\route.ts
+src\app\cart\page.tsx
+src\app\checkout\page.tsx
+src\app\contact\page.tsx
+src\app\error.tsx
+src\app\favicon.ico
+src\app\globals.css
+src\app\layout.tsx
+src\app\loading.tsx
+src\app\login\page.tsx
+src\app\not-found.tsx
+src\app\order-confirmation\page.tsx
+src\app\page.tsx
+src\app\payment-success\page.tsx
+src\app\payment-success\PaymentSuccessContex.tsx
+src\app\products\[id]\page.tsx
+src\app\profile\page.tsx
+src\app\register\page.tsx
+src\app\wishlist\page.tsx
+src\auth.ts
+src\components\admin\CustomerAssignment.tsx
+src\components\admin\CustomerAssignmentForm.tsx
+src\components\admin\CustomerCommunicationForm.tsx
+src\components\admin\CustomerCommunicationHistory.tsx
+src\components\admin\DashboardStatCard.tsx
+src\components\admin\EmailReplyForm.tsx
+src\components\admin\LowStockProducts.tsx
+src\components\admin\OrderCustomerInfo.tsx
+src\components\admin\OrderItems.tsx
+src\components\admin\OrdersFilter.tsx
+src\components\admin\OrdersTable.tsx
+src\components\admin\OrderStatusBadge.tsx
+src\components\admin\OrderStatusCard.tsx
+src\components\admin\QuickActions.tsx
+src\components\admin\RecentOrders.tsx
+src\components\admin\UserRoleButton.tsx
+src\components\admin\UserTable.tsx
+src\components\admin\WhatsAppReplyForm.tsx
+src\components\AdminSearchBar.tsx
+src\components\DeleteProductButton.tsx
+src\components\EditProductForm.tsx
+src\components\Footer.tsx
+src\components\HeroSection.tsx
+src\components\ImageResources.tsx
+src\components\Navbar.tsx
+src\components\OrderStatus.tsx
+src\components\Pagination.tsx
+src\components\ProductCard.tsx
+src\components\ProductDetailsClient.tsx
+src\components\profile\ProfileReceiptActions.tsx
+src\components\QuantitySelector.tsx
+src\components\receipt\OrderReceipt.tsx
+src\components\receipt\ReceiptActions.tsx
+src\components\SearchBar.tsx
+src\components\ui\Badge.tsx
+src\components\ui\Button.tsx
+src\components\ui\Card.tsx
+src\components\ui\EmptyState.tsx
+src\components\ui\FormField.tsx
+src\components\ui\index.ts
+src\components\ui\Input.tsx
+src\components\ui\Loading.tsx
+src\components\ui\Modal.tsx
+src\components\ui\SectionTitle.tsx
+src\components\ui\Table.tsx
+src\context\AuthContext.tsx
+src\context\CartContext.tsx
+src\context\checkoutContext.tsx
+src\context\WishlistContext.tsx
+src\data\products.ts
+src\generated\prisma\browser.ts
+src\generated\prisma\client.ts
+src\generated\prisma\commonInputTypes.ts
+src\generated\prisma\enums.ts
+src\generated\prisma\internal\class.ts
+src\generated\prisma\internal\prismaNamespace.ts
+src\generated\prisma\internal\prismaNamespaceBrowser.ts
+src\generated\prisma\models.ts
+src\generated\prisma\models\Product.ts
+src\lib\admin.ts
+src\lib\cloudinary.ts
+src\lib\email.ts
+src\lib\finalizePaystackPayment.ts
+src\lib\formatCurrency.ts
+src\lib\formatDate.ts
+src\lib\generateReceiptPDF.ts
+src\lib\prisma.ts
+src\lib\products.ts
+src\lib\receiptPdf.ts
+src\lib\requireAdmin.ts
+src\lib\site.ts
+src\lib\uploadToCloudinary.ts
+src\lib\utils.ts
+src\types\cart.ts
+src\types\checkout.ts
+src\types\next-auth.d.ts
+src\types\nodemailer.d.ts
+src\types\product.ts
+src\types\user.ts
+src\types\wishlist.ts
+tmp_nextauth_dts.txt
+tsconfig.json
+tsconfig.tsbuildinfo
+
+===== NEXT.JS PAGES AND LAYOUTS =====
+src\app\about\page.tsx
+src\app\admin\add-product\page.tsx
+src\app\admin\contacts\[id]\page.tsx
+src\app\admin\contacts\page.tsx
+src\app\admin\customers\[id]\page.tsx
+src\app\admin\customers\page.tsx
+src\app\admin\layout.tsx
+src\app\admin\orders\[id]\page.tsx
+src\app\admin\orders\page.tsx
+src\app\admin\page.tsx
+src\app\admin\products\[id]\edit\page.tsx
+src\app\admin\products\page.tsx
+src\app\admin\users\page.tsx
+src\app\api\admin\customers\[id]\page.tsx
+src\app\cart\page.tsx
+src\app\checkout\page.tsx
+src\app\contact\page.tsx
+src\app\error.tsx
+src\app\layout.tsx
+src\app\loading.tsx
+src\app\login\page.tsx
+src\app\not-found.tsx
+src\app\order-confirmation\page.tsx
+src\app\page.tsx
+src\app\payment-success\page.tsx
+src\app\products\[id]\page.tsx
+src\app\profile\page.tsx
+src\app\register\page.tsx
+src\app\wishlist\page.tsx
+src\components\ui\Loading.tsx
+
+===== API ROUTES AND EXPORTED HTTP METHODS =====
+src\app\api\admin\contacts\reply\route.ts | Methods: POST
+src\app\api\admin\contacts\whatsapp\confirm\route.ts | Methods: POST
+src\app\api\admin\contacts\whatsapp\prepare\route.ts | Methods: POST
+src\app\api\admin\customers\admins\route.ts | Methods: GET
+src\app\api\admin\customers\assign\route.ts | Methods: PATCH
+src\app\api\admin\customers\assignment\route.ts | Methods: PATCH
+src\app\api\admin\customers\communication\route.ts | Methods: POST
+src\app\api\admin\customers\communications\route.ts | Methods: POST
+src\app\api\admin\users\role\route.ts | Methods: PATCH
+src\app\api\auth\[...nextauth]\route.ts | Methods: 
+src\app\api\contact\route.ts | Methods: POST
+src\app\api\orders\route.ts | Methods: POST
+src\app\api\orders\user\route.ts | Methods: GET
+src\app\api\orders\[id]\route.ts | Methods: 
+src\app\api\orders\[id]\status\route.ts | Methods: 
+src\app\api\paystack\initialize\route.ts | Methods: POST
+src\app\api\paystack\verify\route.ts | Methods: GET
+src\app\api\paystack\webhook\route.ts | Methods: POST
+src\app\api\products\route.ts | Methods: GET, POST
+src\app\api\products\[id]\route.ts | Methods: 
+src\app\api\register\route.ts | Methods: POST
+src\app\api\upload\route.ts | Methods: POST
+
+===== PRISMA SCHEMA =====
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentReceiptStatus {
+  VERIFIED
+  FINALIZED
+  NEEDS_REVIEW
+}
+
+enum PaymentVerificationSource {
+  WEBHOOK
+  CALLBACK
+}
+
+model account {
+  id                Int     @id @default(autoincrement())
+  userId            Int
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade, map: "Account_userId_fkey")
+
+  @@unique([provider, providerAccountId], map: "Account_provider_providerAccountId_key")
+  @@index([userId], map: "Account_userId_idx")
+}
+
+model order {
+  id               Int      @id @default(autoincrement())
+  customer         String
+  email            String
+  phone            String?
+  deliveryAddress  String?  @db.Text
+  city             String?
+  state            String?
+  totalPrice       Int
+  createdAt        DateTime @default(now())
+  status           String   @default("Pending")
+  paymentReference String?  @unique(map: "Order_paymentReference_key")
+
+  orderitem      orderitem[]
+  paymentreceipt paymentreceipt?
+}
+
+model paymentreceipt {
+  id                    Int                       @id @default(autoincrement())
+  orderId               Int                       @unique(map: "PaymentReceipt_orderId_key")
+  paymentReference      String                    @unique(map: "PaymentReceipt_paymentReference_key") @db.VarChar(191)
+  paystackTransactionId String                    @unique(map: "PaymentReceipt_paystackTransactionId_key") @db.VarChar(20)
+  amountKobo            BigInt                    @db.UnsignedBigInt
+  currency              String                    @db.Char(3)
+  status                PaymentReceiptStatus      @default(VERIFIED)
+  firstVerifiedVia      PaymentVerificationSource
+  providerPaidAt        DateTime?
+  verifiedAt            DateTime                  @default(now())
+  finalizedAt           DateTime?
+  createdAt             DateTime                  @default(now())
+  updatedAt             DateTime                  @updatedAt
+
+  order order @relation(fields: [orderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([status, verifiedAt], map: "PaymentReceipt_status_verifiedAt_idx")
+}
+
+model orderitem {
+  id        Int @id @default(autoincrement())
+  quantity  Int
+  price     Int
+  orderId   Int
+  productId Int
+
+  order order @relation(fields: [orderId], references: [id], onDelete: Cascade, map: "OrderItem_orderId_fkey")
+
+  product product @relation(fields: [productId], references: [id], map: "OrderItem_productId_fkey")
+
+  @@index([orderId], map: "OrderItem_orderId_fkey")
+  @@index([productId], map: "OrderItem_productId_fkey")
+}
+
+model product {
+  id          Int    @id @default(autoincrement())
+  name        String
+  price       Int
+  image       String
+  description String @db.Text
+  category    String
+  stock       Int    @default(0)
+
+  orderitem orderitem[]
+}
+
+model session {
+  id           Int      @id @default(autoincrement())
+  sessionToken String   @unique(map: "Session_sessionToken_key")
+  userId       Int
+  expires      DateTime
+
+  user user @relation(fields: [userId], references: [id], onDelete: Cascade, map: "Session_userId_fkey")
+
+  @@index([userId], map: "Session_userId_idx")
+}
+
+model user {
+  id            Int       @id @default(autoincrement())
+  name          String
+  email         String    @unique(map: "User_email_key")
+  password      String
+  role          String    @default("USER")
+  createdAt     DateTime  @default(now())
+  emailVerified DateTime?
+  image         String?
+
+  account account[]
+  session session[]
+
+  /**
+   * Customer-management relationships.
+   * customerAssignments:
+   * Assignments where this user is the customer.
+   * adminAssignments:
+   * Assignments where this user is the responsible administrator.
+   * customerCommunications:
+   * Communication records belonging to this customer.
+   * adminCommunications:
+   * Communication records created by this administrator.
+   */
+
+  customerAssignments        CustomerAssignment[]    @relation("CustomerAssignments")
+  adminAssignments           CustomerAssignment[]    @relation("AdminAssignments")
+  customerCommunications     CustomerCommunication[] @relation("CustomerCommunications")
+  adminCommunications        CustomerCommunication[] @relation("AdminCommunications")
+  adminContactMessageReplies ContactMessageReply[]   @relation("AdminContactMessageReplies")
+}
+
+model verificationtoken {
+  identifier String
+  token      String   @unique(map: "VerificationToken_token_key")
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model contactmessage {
+  id        Int                   @id @default(autoincrement())
+  name      String
+  email     String
+  whatsapp  String?
+  subject   String
+  message   String                @db.Text
+  createdAt DateTime              @default(now())
+  replies   ContactMessageReply[] @relation("ContactMessageReplies")
+}
+
+model ContactMessageReply {
+  id               Int      @id @default(autoincrement())
+  contactMessageId Int
+  adminId          Int
+  channel          String   @default("EMAIL")
+  subject          String?
+  message          String   @db.Text
+  recipientNumber  String?
+  status           String   @default("PENDING")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  contactMessage contactmessage @relation("ContactMessageReplies", fields: [contactMessageId], references: [id], onDelete: Cascade)
+  admin          user           @relation("AdminContactMessageReplies", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([contactMessageId])
+  @@index([adminId])
+  @@index([status])
+}
+
+/**
+ * ============================================================
+ * CUSTOMER MANAGEMENT
+ * ============================================================
+ * These models are intentionally separate from the existing
+ * authentication and order models.
+ * This preserves the existing SofyCart order/authentication
+ * workflow while introducing customer-management functionality.
+ */
+
+/**
+ * CustomerAssignment
+ * Records which administrator is responsible for following up
+ * with a particular registered customer.
+ */
+model CustomerAssignment {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  adminId    Int
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  customer user @relation("CustomerAssignments", fields: [customerId], references: [id], onDelete: Cascade)
+
+  admin user @relation("AdminAssignments", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([customerId])
+  @@index([adminId])
+  @@index([customerId, active])
+  @@index([adminId, active])
+}
+
+/**
+ * CustomerCommunication
+ * Stores every communication initiated through the new
+ * customer-follow-up system.
+ * The record is created before external delivery is attempted.
+ * This allows Email and WhatsApp delivery to be implemented
+ * independently without coupling the database to a provider.
+ */
+model CustomerCommunication {
+  id         Int      @id @default(autoincrement())
+  customerId Int
+  adminId    Int?
+  channel    String
+  subject    String?
+  message    String   @db.Text
+  status     String   @default("PENDING")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  customer user @relation("CustomerCommunications", fields: [customerId], references: [id], onDelete: Cascade)
+
+  admin user? @relation("AdminCommunications", fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([adminId])
+  @@index([customerId, createdAt])
+  @@index([status])
+  @@index([channel])
+}
+
+===== PRISMA MIGRATIONS =====
+20260628021144_init
+20260628125213_add_order_items
+20260628170111_add_order_status
+20260629113942_add_user_model
+20260706062241_add_stock
+20260709215722_add_auth_models
+20260817144105_add_contact_communication
+20260818000000_add_contact_message_replies
+20260819000000_add_whatsapp_recipient_number
+20260825000000_finalize_order_delivery_fields
+20260827070000_add_order_payment_reference_unique
+20260827080000_add_canonical_payment_receipt
+
+===== AUTHENTICATION AND AUTHORIZATION REFERENCES =====
+README.md:5 | authentication/security reference
+README.md:118 | authentication/security reference
+README.md:126 | authentication/security reference
+README.md:165 | authentication/security reference
+README.md:866 | authentication/security reference
+README.md:925 | authentication/security reference
+README.md:969 | authentication/security reference
+README.md:970 | authentication/security reference
+README.md:1022 | authentication/security reference
+sofycart-architecture-audit.ps1:104 | authentication/security reference
+tmp_nextauth_dts.txt:4 | authentication/security reference
+tsconfig.tsbuildinfo:1 | authentication/security reference
+src\auth.ts:1 | authentication/security reference
+src\auth.ts:14 | authentication/security reference
+src\auth.ts:73 | authentication/security reference
+src\auth.ts:74 | authentication/security reference
+src\auth.ts:80 | authentication/security reference
+src\auth.ts:105 | authentication/security reference
+src\app\admin\layout.tsx:1 | authentication/security reference
+src\app\admin\layout.tsx:8 | authentication/security reference
+src\app\admin\page.tsx:2 | authentication/security reference
+src\app\admin\page.tsx:11 | authentication/security reference
+src\app\admin\contacts\page.tsx:4 | authentication/security reference
+src\app\admin\contacts\page.tsx:10 | authentication/security reference
+src\app\admin\customers\page.tsx:4 | authentication/security reference
+src\app\admin\customers\page.tsx:72 | authentication/security reference
+src\app\admin\customers\assignment\route.ts:4 | authentication/security reference
+src\app\admin\customers\assignment\route.ts:8 | authentication/security reference
+src\app\admin\orders\page.tsx:2 | authentication/security reference
+src\app\admin\orders\page.tsx:21 | authentication/security reference
+src\app\admin\products\page.tsx:4 | authentication/security reference
+src\app\admin\products\page.tsx:34 | authentication/security reference
+src\app\admin\users\page.tsx:2 | authentication/security reference
+src\app\admin\users\page.tsx:8 | authentication/security reference
+src\app\api\admin\contacts\reply\route.ts:4 | authentication/security reference
+src\app\api\admin\contacts\reply\route.ts:9 | authentication/security reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:4 | authentication/security reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:8 | authentication/security reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:4 | authentication/security reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:42 | authentication/security reference
+src\app\api\admin\customers\admins\route.ts:4 | authentication/security reference
+src\app\api\admin\customers\admins\route.ts:8 | authentication/security reference
+src\app\api\admin\customers\assign\route.ts:4 | authentication/security reference
+src\app\api\admin\customers\assign\route.ts:8 | authentication/security reference
+src\app\api\admin\customers\assignment\route.ts:4 | authentication/security reference
+src\app\api\admin\customers\assignment\route.ts:11 | authentication/security reference
+src\app\api\admin\customers\communication\route.ts:4 | authentication/security reference
+src\app\api\admin\customers\communication\route.ts:17 | authentication/security reference
+src\app\api\admin\customers\communications\route.ts:4 | authentication/security reference
+src\app\api\admin\customers\communications\route.ts:48 | authentication/security reference
+src\app\api\admin\users\role\route.ts:4 | authentication/security reference
+src\app\api\admin\users\role\route.ts:9 | authentication/security reference
+src\app\api\paystack\initialize\route.ts:375 | authentication/security reference
+src\app\api\paystack\initialize\route.ts:376 | authentication/security reference
+src\app\api\paystack\webhook\route.ts:13 | authentication/security reference
+src\app\api\products\route.ts:2 | authentication/security reference
+src\app\api\products\route.ts:40 | authentication/security reference
+src\app\api\upload\route.ts:2 | authentication/security reference
+src\app\api\upload\route.ts:7 | authentication/security reference
+src\context\AuthContext.tsx:65 | authentication/security reference
+src\lib\admin.ts:5 | authentication/security reference
+src\lib\requireAdmin.ts:5 | authentication/security reference
+
+===== EXTERNAL URL HOSTNAMES FOUND IN SOURCE =====
+http://localhost | README.md:1002
+http://www.w3.org | public\file.svg:1
+http://www.w3.org | public\globe.svg:1
+http://www.w3.org | public\next.svg:1
+http://www.w3.org | public\vercel.svg:1
+http://www.w3.org | public\window.svg:1
+https://api.brevo.com | src\lib\email.ts:22
+https://api.paystack.co | src\app\api\paystack\initialize\route.ts:476
+https://api.paystack.co | src\lib\finalizePaystackPayment.ts:105
+https://console.cloudinary.com | src\components\ImageResources.tsx:28
+https://dotenvx.com | package-lock.json:3827
+https://eslint.org | package-lock.json:4183
+https://eslint.org | package-lock.json:932
+https://feross.org | package-lock.json:6844
+https://feross.org | package-lock.json:7042
+https://github.com | package-lock.json:1008
+https://github.com | package-lock.json:1022
+https://github.com | package-lock.json:1601
+https://github.com | package-lock.json:1830
+https://github.com | package-lock.json:2539
+https://github.com | package-lock.json:3001
+https://github.com | package-lock.json:3017
+https://github.com | package-lock.json:3051
+https://github.com | package-lock.json:3074
+https://github.com | package-lock.json:3095
+https://github.com | package-lock.json:3117
+https://github.com | package-lock.json:3136
+https://github.com | package-lock.json:3155
+https://github.com | package-lock.json:3194
+https://github.com | package-lock.json:3233
+https://github.com | package-lock.json:3334
+https://github.com | package-lock.json:3396
+https://github.com | package-lock.json:3427
+https://github.com | package-lock.json:3455
+https://github.com | package-lock.json:3494
+https://github.com | package-lock.json:3654
+https://github.com | package-lock.json:3672
+https://github.com | package-lock.json:3690
+https://github.com | package-lock.json:3742
+https://github.com | package-lock.json:3760
+https://github.com | package-lock.json:3958
+https://github.com | package-lock.json:4066
+https://github.com | package-lock.json:4131
+https://github.com | package-lock.json:4231
+https://github.com | package-lock.json:4553
+https://github.com | package-lock.json:4686
+https://github.com | package-lock.json:47
+https://github.com | package-lock.json:4723
+https://github.com | package-lock.json:4765
+https://github.com | package-lock.json:4786
+https://github.com | package-lock.json:4796
+https://github.com | package-lock.json:4841
+https://github.com | package-lock.json:4873
+https://github.com | package-lock.json:4886
+https://github.com | package-lock.json:4929
+https://github.com | package-lock.json:4946
+https://github.com | package-lock.json:4959
+https://github.com | package-lock.json:4979
+https://github.com | package-lock.json:5002
+https://github.com | package-lock.json:5018
+https://github.com | package-lock.json:5031
+https://github.com | package-lock.json:5047
+https://github.com | package-lock.json:5118
+https://github.com | package-lock.json:5167
+https://github.com | package-lock.json:5187
+https://github.com | package-lock.json:5203
+https://github.com | package-lock.json:5220
+https://github.com | package-lock.json:5256
+https://github.com | package-lock.json:5272
+https://github.com | package-lock.json:5290
+https://github.com | package-lock.json:5307
+https://github.com | package-lock.json:5333
+https://github.com | package-lock.json:5353
+https://github.com | package-lock.json:5379
+https://github.com | package-lock.json:5392
+https://github.com | package-lock.json:5419
+https://github.com | package-lock.json:5438
+https://github.com | package-lock.json:5451
+https://github.com | package-lock.json:5467
+https://github.com | package-lock.json:5484
+https://github.com | package-lock.json:5502
+https://github.com | package-lock.json:5518
+https://github.com | package-lock.json:5531
+https://github.com | package-lock.json:5547
+https://github.com | package-lock.json:5564
+https://github.com | package-lock.json:5614
+https://github.com | package-lock.json:5632
+https://github.com | package-lock.json:5636
+https://github.com | package-lock.json:6057
+https://github.com | package-lock.json:6160
+https://github.com | package-lock.json:6177
+https://github.com | package-lock.json:6306
+https://github.com | package-lock.json:6335
+https://github.com | package-lock.json:6383
+https://github.com | package-lock.json:6406
+https://github.com | package-lock.json:6437
+https://github.com | package-lock.json:6472
+https://github.com | package-lock.json:6506
+https://github.com | package-lock.json:6557
+https://github.com | package-lock.json:6573
+https://github.com | package-lock.json:6589
+https://github.com | package-lock.json:6599
+https://github.com | package-lock.json:6603
+https://github.com | package-lock.json:6683
+https://github.com | package-lock.json:6723
+https://github.com | package-lock.json:6819
+https://github.com | package-lock.json:6836
+https://github.com | package-lock.json:6930
+https://github.com | package-lock.json:6958
+https://github.com | package-lock.json:6982
+https://github.com | package-lock.json:7002
+https://github.com | package-lock.json:7034
+https://github.com | package-lock.json:7067
+https://github.com | package-lock.json:7084
+https://github.com | package-lock.json:7102
+https://github.com | package-lock.json:7268
+https://github.com | package-lock.json:7285
+https://github.com | package-lock.json:7304
+https://github.com | package-lock.json:7324
+https://github.com | package-lock.json:7423
+https://github.com | package-lock.json:7457
+https://github.com | package-lock.json:7476
+https://github.com | package-lock.json:7494
+https://github.com | package-lock.json:7517
+https://github.com | package-lock.json:7566
+https://github.com | package-lock.json:7633
+https://github.com | package-lock.json:7664
+https://github.com | package-lock.json:7789
+https://github.com | package-lock.json:7811
+https://github.com | package-lock.json:7832
+https://github.com | package-lock.json:7889
+https://github.com | package-lock.json:7953
+https://github.com | package-lock.json:8021
+https://github.com | package-lock.json:8049
+https://github.com | package-lock.json:8068
+https://github.com | package-lock.json:8090
+https://github.com | package-lock.json:8126
+https://github.com | package-lock.json:8136
+https://github.com | README.md:1272
+https://github.com | README.md:941
+https://github.com | src\generated\prisma\internal\prismaNamespace.ts:354
+https://github.com | src\generated\prisma\models\Product.ts:766
+https://google.github.io | src\generated\prisma\internal\prismaNamespace.ts:647
+https://help.github.com | .gitignore:1
+https://images.google.com | src\components\ImageResources.tsx:8
+https://ko-fi.com | package-lock.json:4740
+https://linkedin.com | README.md:1275
+https://nextjs.org | next-env.d.ts:6
+https://opencollective.com | package-lock.json:1051
+https://opencollective.com | package-lock.json:1073
+https://opencollective.com | package-lock.json:1092
+https://opencollective.com | package-lock.json:1108
+https://opencollective.com | package-lock.json:1127
+https://opencollective.com | package-lock.json:1146
+https://opencollective.com | package-lock.json:1165
+https://opencollective.com | package-lock.json:1184
+https://opencollective.com | package-lock.json:1203
+https://opencollective.com | package-lock.json:1222
+https://opencollective.com | package-lock.json:1241
+https://opencollective.com | package-lock.json:1260
+https://opencollective.com | package-lock.json:1282
+https://opencollective.com | package-lock.json:1307
+https://opencollective.com | package-lock.json:1332
+https://opencollective.com | package-lock.json:1357
+https://opencollective.com | package-lock.json:1382
+https://opencollective.com | package-lock.json:1407
+https://opencollective.com | package-lock.json:1432
+https://opencollective.com | package-lock.json:144
+https://opencollective.com | package-lock.json:1457
+https://opencollective.com | package-lock.json:1479
+https://opencollective.com | package-lock.json:1498
+https://opencollective.com | package-lock.json:1517
+https://opencollective.com | package-lock.json:1536
+https://opencollective.com | package-lock.json:2336
+https://opencollective.com | package-lock.json:2372
+https://opencollective.com | package-lock.json:2395
+https://opencollective.com | package-lock.json:2416
+https://opencollective.com | package-lock.json:2430
+https://opencollective.com | package-lock.json:2454
+https://opencollective.com | package-lock.json:2472
+https://opencollective.com | package-lock.json:2497
+https://opencollective.com | package-lock.json:2572
+https://opencollective.com | package-lock.json:2594
+https://opencollective.com | package-lock.json:2607
+https://opencollective.com | package-lock.json:3326
+https://opencollective.com | package-lock.json:3447
+https://opencollective.com | package-lock.json:3597
+https://opencollective.com | package-lock.json:4275
+https://opencollective.com | package-lock.json:4460
+https://opencollective.com | package-lock.json:4473
+https://opencollective.com | package-lock.json:4491
+https://opencollective.com | package-lock.json:4557
+https://opencollective.com | package-lock.json:5785
+https://opencollective.com | package-lock.json:5819
+https://opencollective.com | package-lock.json:5840
+https://opencollective.com | package-lock.json:5861
+https://opencollective.com | package-lock.json:5882
+https://opencollective.com | package-lock.json:5903
+https://opencollective.com | package-lock.json:5927
+https://opencollective.com | package-lock.json:5951
+https://opencollective.com | package-lock.json:5975
+https://opencollective.com | package-lock.json:5999
+https://opencollective.com | package-lock.json:6020
+https://opencollective.com | package-lock.json:6041
+https://opencollective.com | package-lock.json:6201
+https://opencollective.com | package-lock.json:6298
+https://opencollective.com | package-lock.json:6715
+https://opencollective.com | package-lock.json:6743
+https://opencollective.com | package-lock.json:6823
+https://opencollective.com | package-lock.json:7186
+https://opencollective.com | package-lock.json:7597
+https://opencollective.com | package-lock.json:7866
+https://opencollective.com | package-lock.json:7910
+https://opencollective.com | package-lock.json:7945
+https://opencollective.com | package-lock.json:828
+https://opencollective.com | package-lock.json:844
+https://opencollective.com | package-lock.json:919
+https://paulmillr.com | package-lock.json:1773
+https://paulmillr.com | package-lock.json:3509
+https://paulmillr.com | package-lock.json:6907
+https://pixabay.com | src\components\ImageResources.tsx:23
+https://pris.ly | src\generated\prisma\client.ts:38
+https://pris.ly | src\generated\prisma\internal\class.ts:101
+https://pris.ly | src\generated\prisma\internal\class.ts:130
+https://pris.ly | src\generated\prisma\internal\class.ts:142
+https://pris.ly | src\generated\prisma\internal\class.ts:153
+https://pris.ly | src\generated\prisma\internal\class.ts:165
+https://pris.ly | src\generated\prisma\internal\class.ts:77
+https://pris.ly | src\generated\prisma\internal\prismaNamespace.ts:617
+https://pris.ly | src\generated\prisma\models\Product.ts:473
+https://pris.ly | src\generated\prisma\models\Product.ts:489
+https://pris.ly | src\generated\prisma\models\Product.ts:504
+https://pris.ly | src\generated\prisma\models\Product.ts:595
+https://pris.ly | src\generated\prisma\models\Product.ts:634
+https://pris.ly | src\generated\prisma\models\Product.ts:657
+https://pris.ly | src\generated\prisma\models\Product.ts:683
+https://registry.npmjs.org | package-lock.json:1013
+https://registry.npmjs.org | package-lock.json:1027
+https://registry.npmjs.org | package-lock.json:1037
+https://registry.npmjs.org | package-lock.json:1059
+https://registry.npmjs.org | package-lock.json:108
+https://registry.npmjs.org | package-lock.json:1081
+https://registry.npmjs.org | package-lock.json:1097
+https://registry.npmjs.org | package-lock.json:1113
+https://registry.npmjs.org | package-lock.json:1132
+https://registry.npmjs.org | package-lock.json:1151
+https://registry.npmjs.org | package-lock.json:1170
+https://registry.npmjs.org | package-lock.json:118
+https://registry.npmjs.org | package-lock.json:1189
+https://registry.npmjs.org | package-lock.json:1208
+https://registry.npmjs.org | package-lock.json:1227
+https://registry.npmjs.org | package-lock.json:1246
+https://registry.npmjs.org | package-lock.json:1265
+https://registry.npmjs.org | package-lock.json:1290
+https://registry.npmjs.org | package-lock.json:1315
+https://registry.npmjs.org | package-lock.json:1340
+https://registry.npmjs.org | package-lock.json:1365
+https://registry.npmjs.org | package-lock.json:1390
+https://registry.npmjs.org | package-lock.json:1415
+https://registry.npmjs.org | package-lock.json:1440
+https://registry.npmjs.org | package-lock.json:1465
+https://registry.npmjs.org | package-lock.json:1484
+https://registry.npmjs.org | package-lock.json:149
+https://registry.npmjs.org | package-lock.json:1503
+https://registry.npmjs.org | package-lock.json:1522
+https://registry.npmjs.org | package-lock.json:1541
+https://registry.npmjs.org | package-lock.json:1552
+https://registry.npmjs.org | package-lock.json:1563
+https://registry.npmjs.org | package-lock.json:1573
+https://registry.npmjs.org | package-lock.json:1580
+https://registry.npmjs.org | package-lock.json:1591
+https://registry.npmjs.org | package-lock.json:1610
+https://registry.npmjs.org | package-lock.json:1616
+https://registry.npmjs.org | package-lock.json:1626
+https://registry.npmjs.org | package-lock.json:1642
+https://registry.npmjs.org | package-lock.json:1658
+https://registry.npmjs.org | package-lock.json:166
+https://registry.npmjs.org | package-lock.json:1677
+https://registry.npmjs.org | package-lock.json:1696
+https://registry.npmjs.org | package-lock.json:1715
+https://registry.npmjs.org | package-lock.json:1734
+https://registry.npmjs.org | package-lock.json:1750
+https://registry.npmjs.org | package-lock.json:1766
+https://registry.npmjs.org | package-lock.json:1778
+https://registry.npmjs.org | package-lock.json:1792
+https://registry.npmjs.org | package-lock.json:1802
+https://registry.npmjs.org | package-lock.json:1816
+https://registry.npmjs.org | package-lock.json:1826
+https://registry.npmjs.org | package-lock.json:183
+https://registry.npmjs.org | package-lock.json:1835
+https://registry.npmjs.org | package-lock.json:1844
+https://registry.npmjs.org | package-lock.json:1866
+https://registry.npmjs.org | package-lock.json:1878
+https://registry.npmjs.org | package-lock.json:1884
+https://registry.npmjs.org | package-lock.json:1897
+https://registry.npmjs.org | package-lock.json:1903
+https://registry.npmjs.org | package-lock.json:1914
+https://registry.npmjs.org | package-lock.json:1923
+https://registry.npmjs.org | package-lock.json:193
+https://registry.npmjs.org | package-lock.json:1930
+https://registry.npmjs.org | package-lock.json:1936
+https://registry.npmjs.org | package-lock.json:1945
+https://registry.npmjs.org | package-lock.json:1961
+https://registry.npmjs.org | package-lock.json:1985
+https://registry.npmjs.org | package-lock.json:2002
+https://registry.npmjs.org | package-lock.json:2019
+https://registry.npmjs.org | package-lock.json:2036
+https://registry.npmjs.org | package-lock.json:2053
+https://registry.npmjs.org | package-lock.json:207
+https://registry.npmjs.org | package-lock.json:2070
+https://registry.npmjs.org | package-lock.json:2090
+https://registry.npmjs.org | package-lock.json:2110
+https://registry.npmjs.org | package-lock.json:2130
+https://registry.npmjs.org | package-lock.json:2150
+https://registry.npmjs.org | package-lock.json:2180
+https://registry.npmjs.org | package-lock.json:2197
+https://registry.npmjs.org | package-lock.json:2214
+https://registry.npmjs.org | package-lock.json:2228
+https://registry.npmjs.org | package-lock.json:2239
+https://registry.npmjs.org | package-lock.json:2246
+https://registry.npmjs.org | package-lock.json:225
+https://registry.npmjs.org | package-lock.json:2253
+https://registry.npmjs.org | package-lock.json:2260
+https://registry.npmjs.org | package-lock.json:2267
+https://registry.npmjs.org | package-lock.json:2277
+https://registry.npmjs.org | package-lock.json:2283
+https://registry.npmjs.org | package-lock.json:2290
+https://registry.npmjs.org | package-lock.json:2300
+https://registry.npmjs.org | package-lock.json:2310
+https://registry.npmjs.org | package-lock.json:2317
+https://registry.npmjs.org | package-lock.json:2346
+https://registry.npmjs.org | package-lock.json:235
+https://registry.npmjs.org | package-lock.json:2356
+https://registry.npmjs.org | package-lock.json:2381
+https://registry.npmjs.org | package-lock.json:2403
+https://registry.npmjs.org | package-lock.json:2421
+https://registry.npmjs.org | package-lock.json:2438
+https://registry.npmjs.org | package-lock.json:245
+https://registry.npmjs.org | package-lock.json:2463
+https://registry.npmjs.org | package-lock.json:2477
+https://registry.npmjs.org | package-lock.json:2505
+https://registry.npmjs.org | package-lock.json:2515
+https://registry.npmjs.org | package-lock.json:2528
+https://registry.npmjs.org | package-lock.json:2544
+https://registry.npmjs.org | package-lock.json:255
+https://registry.npmjs.org | package-lock.json:2557
+https://registry.npmjs.org | package-lock.json:2581
+https://registry.npmjs.org | package-lock.json:2599
+https://registry.npmjs.org | package-lock.json:2612
+https://registry.npmjs.org | package-lock.json:2626
+https://registry.npmjs.org | package-lock.json:2640
+https://registry.npmjs.org | package-lock.json:2654
+https://registry.npmjs.org | package-lock.json:2668
+https://registry.npmjs.org | package-lock.json:2682
+https://registry.npmjs.org | package-lock.json:269
+https://registry.npmjs.org | package-lock.json:2696
+https://registry.npmjs.org | package-lock.json:2710
+https://registry.npmjs.org | package-lock.json:2727
+https://registry.npmjs.org | package-lock.json:2744
+https://registry.npmjs.org | package-lock.json:2761
+https://registry.npmjs.org | package-lock.json:2778
+https://registry.npmjs.org | package-lock.json:2795
+https://registry.npmjs.org | package-lock.json:2812
+https://registry.npmjs.org | package-lock.json:2829
+https://registry.npmjs.org | package-lock.json:2846
+https://registry.npmjs.org | package-lock.json:285
+https://registry.npmjs.org | package-lock.json:2863
+https://registry.npmjs.org | package-lock.json:2880
+https://registry.npmjs.org | package-lock.json:2894
+https://registry.npmjs.org | package-lock.json:2913
+https://registry.npmjs.org | package-lock.json:2924
+https://registry.npmjs.org | package-lock.json:2938
+https://registry.npmjs.org | package-lock.json:294
+https://registry.npmjs.org | package-lock.json:2952
+https://registry.npmjs.org | package-lock.json:2966
+https://registry.npmjs.org | package-lock.json:2979
+https://registry.npmjs.org | package-lock.json:2989
+https://registry.npmjs.org | package-lock.json:3006
+https://registry.npmjs.org | package-lock.json:3022
+https://registry.npmjs.org | package-lock.json:3029
+https://registry.npmjs.org | package-lock.json:3039
+https://registry.npmjs.org | package-lock.json:3056
+https://registry.npmjs.org | package-lock.json:3079
+https://registry.npmjs.org | package-lock.json:309
+https://registry.npmjs.org | package-lock.json:3100
+https://registry.npmjs.org | package-lock.json:3122
+https://registry.npmjs.org | package-lock.json:3141
+https://registry.npmjs.org | package-lock.json:3160
+https://registry.npmjs.org | package-lock.json:3177
+https://registry.npmjs.org | package-lock.json:3199
+https://registry.npmjs.org | package-lock.json:3205
+https://registry.npmjs.org | package-lock.json:3212
+https://registry.npmjs.org | package-lock.json:3222
+https://registry.npmjs.org | package-lock.json:3238
+https://registry.npmjs.org | package-lock.json:3248
+https://registry.npmjs.org | package-lock.json:3258
+https://registry.npmjs.org | package-lock.json:3265
+https://registry.npmjs.org | package-lock.json:3275
+https://registry.npmjs.org | package-lock.json:328
+https://registry.npmjs.org | package-lock.json:3287
+https://registry.npmjs.org | package-lock.json:3296
+https://registry.npmjs.org | package-lock.json:3307
+https://registry.npmjs.org | package-lock.json:3320
+https://registry.npmjs.org | package-lock.json:3354
+https://registry.npmjs.org | package-lock.json:3382
+https://registry.npmjs.org | package-lock.json:3401
+https://registry.npmjs.org | package-lock.json:3415
+https://registry.npmjs.org | package-lock.json:342
+https://registry.npmjs.org | package-lock.json:3432
+https://registry.npmjs.org | package-lock.json:3442
+https://registry.npmjs.org | package-lock.json:3462
+https://registry.npmjs.org | package-lock.json:3482
+https://registry.npmjs.org | package-lock.json:3499
+https://registry.npmjs.org | package-lock.json:3514
+https://registry.npmjs.org | package-lock.json:3523
+https://registry.npmjs.org | package-lock.json:3529
+https://registry.npmjs.org | package-lock.json:354
+https://registry.npmjs.org | package-lock.json:3541
+https://registry.npmjs.org | package-lock.json:3554
+https://registry.npmjs.org | package-lock.json:3561
+https://registry.npmjs.org | package-lock.json:3568
+https://registry.npmjs.org | package-lock.json:3574
+https://registry.npmjs.org | package-lock.json:3583
+https://registry.npmjs.org | package-lock.json:3590
+https://registry.npmjs.org | package-lock.json:3602
+https://registry.npmjs.org | package-lock.json:3617
+https://registry.npmjs.org | package-lock.json:3627
+https://registry.npmjs.org | package-lock.json:3634
+https://registry.npmjs.org | package-lock.json:364
+https://registry.npmjs.org | package-lock.json:3641
+https://registry.npmjs.org | package-lock.json:3659
+https://registry.npmjs.org | package-lock.json:3677
+https://registry.npmjs.org | package-lock.json:3695
+https://registry.npmjs.org | package-lock.json:3713
+https://registry.npmjs.org | package-lock.json:3720
+https://registry.npmjs.org | package-lock.json:3729
+https://registry.npmjs.org | package-lock.json:3747
+https://registry.npmjs.org | package-lock.json:375
+https://registry.npmjs.org | package-lock.json:3765
+https://registry.npmjs.org | package-lock.json:3771
+https://registry.npmjs.org | package-lock.json:3777
+https://registry.npmjs.org | package-lock.json:3787
+https://registry.npmjs.org | package-lock.json:3797
+https://registry.npmjs.org | package-lock.json:3810
+https://registry.npmjs.org | package-lock.json:3820
+https://registry.npmjs.org | package-lock.json:3832
+https://registry.npmjs.org | package-lock.json:3847
+https://registry.npmjs.org | package-lock.json:3857
+https://registry.npmjs.org | package-lock.json:3864
+https://registry.npmjs.org | package-lock.json:3871
+https://registry.npmjs.org | package-lock.json:3880
+https://registry.npmjs.org | package-lock.json:3894
+https://registry.npmjs.org | package-lock.json:39
+https://registry.npmjs.org | package-lock.json:392
+https://registry.npmjs.org | package-lock.json:3963
+https://registry.npmjs.org | package-lock.json:3973
+https://registry.npmjs.org | package-lock.json:3983
+https://registry.npmjs.org | package-lock.json:4011
+https://registry.npmjs.org | package-lock.json:4024
+https://registry.npmjs.org | package-lock.json:4040
+https://registry.npmjs.org | package-lock.json:4053
+https://registry.npmjs.org | package-lock.json:4071
+https://registry.npmjs.org | package-lock.json:409
+https://registry.npmjs.org | package-lock.json:4113
+https://registry.npmjs.org | package-lock.json:4123
+https://registry.npmjs.org | package-lock.json:4136
+https://registry.npmjs.org | package-lock.json:4196
+https://registry.npmjs.org | package-lock.json:4223
+https://registry.npmjs.org | package-lock.json:4236
+https://registry.npmjs.org | package-lock.json:4248
+https://registry.npmjs.org | package-lock.json:4258
+https://registry.npmjs.org | package-lock.json:426
+https://registry.npmjs.org | package-lock.json:4293
+https://registry.npmjs.org | package-lock.json:4311
+https://registry.npmjs.org | package-lock.json:4321
+https://registry.npmjs.org | package-lock.json:4355
+https://registry.npmjs.org | package-lock.json:4365
+https://registry.npmjs.org | package-lock.json:4395
+https://registry.npmjs.org | package-lock.json:4428
+https://registry.npmjs.org | package-lock.json:443
+https://registry.npmjs.org | package-lock.json:4448
+https://registry.npmjs.org | package-lock.json:4465
+https://registry.npmjs.org | package-lock.json:4478
+https://registry.npmjs.org | package-lock.json:4496
+https://registry.npmjs.org | package-lock.json:4509
+https://registry.npmjs.org | package-lock.json:4522
+https://registry.npmjs.org | package-lock.json:4532
+https://registry.npmjs.org | package-lock.json:4542
+https://registry.npmjs.org | package-lock.json:4548
+https://registry.npmjs.org | package-lock.json:4570
+https://registry.npmjs.org | package-lock.json:4577
+https://registry.npmjs.org | package-lock.json:4594
+https://registry.npmjs.org | package-lock.json:460
+https://registry.npmjs.org | package-lock.json:4607
+https://registry.npmjs.org | package-lock.json:4614
+https://registry.npmjs.org | package-lock.json:4621
+https://registry.npmjs.org | package-lock.json:4632
+https://registry.npmjs.org | package-lock.json:4642
+https://registry.npmjs.org | package-lock.json:4648
+https://registry.npmjs.org | package-lock.json:4661
+https://registry.npmjs.org | package-lock.json:4674
+https://registry.npmjs.org | package-lock.json:4691
+https://registry.npmjs.org | package-lock.json:4705
+https://registry.npmjs.org | package-lock.json:4712
+https://registry.npmjs.org | package-lock.json:4728
+https://registry.npmjs.org | package-lock.json:4745
+https://registry.npmjs.org | package-lock.json:4760
+https://registry.npmjs.org | package-lock.json:477
+https://registry.npmjs.org | package-lock.json:4770
+https://registry.npmjs.org | package-lock.json:4791
+https://registry.npmjs.org | package-lock.json:4801
+https://registry.npmjs.org | package-lock.json:4811
+https://registry.npmjs.org | package-lock.json:4821
+https://registry.npmjs.org | package-lock.json:4846
+https://registry.npmjs.org | package-lock.json:4860
+https://registry.npmjs.org | package-lock.json:4878
+https://registry.npmjs.org | package-lock.json:4891
+https://registry.npmjs.org | package-lock.json:4908
+https://registry.npmjs.org | package-lock.json:4921
+https://registry.npmjs.org | package-lock.json:4934
+https://registry.npmjs.org | package-lock.json:494
+https://registry.npmjs.org | package-lock.json:4951
+https://registry.npmjs.org | package-lock.json:4964
+https://registry.npmjs.org | package-lock.json:4971
+https://registry.npmjs.org | package-lock.json:4984
+https://registry.npmjs.org | package-lock.json:4994
+https://registry.npmjs.org | package-lock.json:5007
+https://registry.npmjs.org | package-lock.json:5023
+https://registry.npmjs.org | package-lock.json:5036
+https://registry.npmjs.org | package-lock.json:5052
+https://registry.npmjs.org | package-lock.json:5065
+https://registry.npmjs.org | package-lock.json:5072
+https://registry.npmjs.org | package-lock.json:5082
+https://registry.npmjs.org | package-lock.json:5096
+https://registry.npmjs.org | package-lock.json:5106
+https://registry.npmjs.org | package-lock.json:511
+https://registry.npmjs.org | package-lock.json:5123
+https://registry.npmjs.org | package-lock.json:5133
+https://registry.npmjs.org | package-lock.json:5148
+https://registry.npmjs.org | package-lock.json:5154
+https://registry.npmjs.org | package-lock.json:5172
+https://registry.npmjs.org | package-lock.json:5192
+https://registry.npmjs.org | package-lock.json:52
+https://registry.npmjs.org | package-lock.json:5208
+https://registry.npmjs.org | package-lock.json:5225
+https://registry.npmjs.org | package-lock.json:5235
+https://registry.npmjs.org | package-lock.json:5248
+https://registry.npmjs.org | package-lock.json:5261
+https://registry.npmjs.org | package-lock.json:5277
+https://registry.npmjs.org | package-lock.json:528
+https://registry.npmjs.org | package-lock.json:5295
+https://registry.npmjs.org | package-lock.json:5312
+https://registry.npmjs.org | package-lock.json:5322
+https://registry.npmjs.org | package-lock.json:5338
+https://registry.npmjs.org | package-lock.json:5358
+https://registry.npmjs.org | package-lock.json:5371
+https://registry.npmjs.org | package-lock.json:5384
+https://registry.npmjs.org | package-lock.json:5397
+https://registry.npmjs.org | package-lock.json:5407
+https://registry.npmjs.org | package-lock.json:5424
+https://registry.npmjs.org | package-lock.json:5443
+https://registry.npmjs.org | package-lock.json:545
+https://registry.npmjs.org | package-lock.json:5456
+https://registry.npmjs.org | package-lock.json:5472
+https://registry.npmjs.org | package-lock.json:5489
+https://registry.npmjs.org | package-lock.json:5507
+https://registry.npmjs.org | package-lock.json:5523
+https://registry.npmjs.org | package-lock.json:5536
+https://registry.npmjs.org | package-lock.json:5552
+https://registry.npmjs.org | package-lock.json:5569
+https://registry.npmjs.org | package-lock.json:5576
+https://registry.npmjs.org | package-lock.json:5583
+https://registry.npmjs.org | package-lock.json:5601
+https://registry.npmjs.org | package-lock.json:5610
+https://registry.npmjs.org | package-lock.json:5619
+https://registry.npmjs.org | package-lock.json:562
+https://registry.npmjs.org | package-lock.json:5626
+https://registry.npmjs.org | package-lock.json:5649
+https://registry.npmjs.org | package-lock.json:5662
+https://registry.npmjs.org | package-lock.json:5669
+https://registry.npmjs.org | package-lock.json:5676
+https://registry.npmjs.org | package-lock.json:5683
+https://registry.npmjs.org | package-lock.json:5696
+https://registry.npmjs.org | package-lock.json:5713
+https://registry.npmjs.org | package-lock.json:5729
+https://registry.npmjs.org | package-lock.json:5739
+https://registry.npmjs.org | package-lock.json:5746
+https://registry.npmjs.org | package-lock.json:5759
+https://registry.npmjs.org | package-lock.json:5773
+https://registry.npmjs.org | package-lock.json:579
+https://registry.npmjs.org | package-lock.json:5803
+https://registry.npmjs.org | package-lock.json:5824
+https://registry.npmjs.org | package-lock.json:5845
+https://registry.npmjs.org | package-lock.json:5866
+https://registry.npmjs.org | package-lock.json:5887
+https://registry.npmjs.org | package-lock.json:5908
+https://registry.npmjs.org | package-lock.json:5932
+https://registry.npmjs.org | package-lock.json:5956
+https://registry.npmjs.org | package-lock.json:596
+https://registry.npmjs.org | package-lock.json:5980
+https://registry.npmjs.org | package-lock.json:6004
+https://registry.npmjs.org | package-lock.json:6025
+https://registry.npmjs.org | package-lock.json:6046
+https://registry.npmjs.org | package-lock.json:6062
+https://registry.npmjs.org | package-lock.json:6068
+https://registry.npmjs.org | package-lock.json:6075
+https://registry.npmjs.org | package-lock.json:6088
+https://registry.npmjs.org | package-lock.json:6098
+https://registry.npmjs.org | package-lock.json:6108
+https://registry.npmjs.org | package-lock.json:6118
+https://registry.npmjs.org | package-lock.json:6128
+https://registry.npmjs.org | package-lock.json:613
+https://registry.npmjs.org | package-lock.json:6142
+https://registry.npmjs.org | package-lock.json:6155
+https://registry.npmjs.org | package-lock.json:6165
+https://registry.npmjs.org | package-lock.json:6172
+https://registry.npmjs.org | package-lock.json:6190
+https://registry.npmjs.org | package-lock.json:6206
+https://registry.npmjs.org | package-lock.json:6213
+https://registry.npmjs.org | package-lock.json:6266
+https://registry.npmjs.org | package-lock.json:6293
+https://registry.npmjs.org | package-lock.json:630
+https://registry.npmjs.org | package-lock.json:6321
+https://registry.npmjs.org | package-lock.json:6340
+https://registry.npmjs.org | package-lock.json:6346
+https://registry.npmjs.org | package-lock.json:6356
+https://registry.npmjs.org | package-lock.json:6373
+https://registry.npmjs.org | package-lock.json:6379
+https://registry.npmjs.org | package-lock.json:6388
+https://registry.npmjs.org | package-lock.json:6398
+https://registry.npmjs.org | package-lock.json:6411
+https://registry.npmjs.org | package-lock.json:6421
+https://registry.npmjs.org | package-lock.json:6442
+https://registry.npmjs.org | package-lock.json:6458
+https://registry.npmjs.org | package-lock.json:647
+https://registry.npmjs.org | package-lock.json:6477
+https://registry.npmjs.org | package-lock.json:6492
+https://registry.npmjs.org | package-lock.json:6511
+https://registry.npmjs.org | package-lock.json:6517
+https://registry.npmjs.org | package-lock.json:6526
+https://registry.npmjs.org | package-lock.json:6544
+https://registry.npmjs.org | package-lock.json:6562
+https://registry.npmjs.org | package-lock.json:6578
+https://registry.npmjs.org | package-lock.json:6594
+https://registry.npmjs.org | package-lock.json:6610
+https://registry.npmjs.org | package-lock.json:6623
+https://registry.npmjs.org | package-lock.json:6633
+https://registry.npmjs.org | package-lock.json:664
+https://registry.npmjs.org | package-lock.json:6643
+https://registry.npmjs.org | package-lock.json:6650
+https://registry.npmjs.org | package-lock.json:6656
+https://registry.npmjs.org | package-lock.json:6662
+https://registry.npmjs.org | package-lock.json:6669
+https://registry.npmjs.org | package-lock.json:6675
+https://registry.npmjs.org | package-lock.json:6688
+https://registry.npmjs.org | package-lock.json:6699
+https://registry.npmjs.org | package-lock.json:6709
+https://registry.npmjs.org | package-lock.json:6738
+https://registry.npmjs.org | package-lock.json:6748
+https://registry.npmjs.org | package-lock.json:6757
+https://registry.npmjs.org | package-lock.json:6767
+https://registry.npmjs.org | package-lock.json:6792
+https://registry.npmjs.org | package-lock.json:6804
+https://registry.npmjs.org | package-lock.json:681
+https://registry.npmjs.org | package-lock.json:6814
+https://registry.npmjs.org | package-lock.json:6830
+https://registry.npmjs.org | package-lock.json:6851
+https://registry.npmjs.org | package-lock.json:6861
+https://registry.npmjs.org | package-lock.json:6871
+https://registry.npmjs.org | package-lock.json:6880
+https://registry.npmjs.org | package-lock.json:6892
+https://registry.npmjs.org | package-lock.json:6899
+https://registry.npmjs.org | package-lock.json:6912
+https://registry.npmjs.org | package-lock.json:6935
+https://registry.npmjs.org | package-lock.json:6942
+https://registry.npmjs.org | package-lock.json:6963
+https://registry.npmjs.org | package-lock.json:698
+https://registry.npmjs.org | package-lock.json:6987
+https://registry.npmjs.org | package-lock.json:6997
+https://registry.npmjs.org | package-lock.json:7007
+https://registry.npmjs.org | package-lock.json:7018
+https://registry.npmjs.org | package-lock.json:7028
+https://registry.npmjs.org | package-lock.json:7052
+https://registry.npmjs.org | package-lock.json:7072
+https://registry.npmjs.org | package-lock.json:7089
+https://registry.npmjs.org | package-lock.json:7107
+https://registry.npmjs.org | package-lock.json:7113
+https://registry.npmjs.org | package-lock.json:7123
+https://registry.npmjs.org | package-lock.json:7141
+https://registry.npmjs.org | package-lock.json:715
+https://registry.npmjs.org | package-lock.json:7157
+https://registry.npmjs.org | package-lock.json:7172
+https://registry.npmjs.org | package-lock.json:7217
+https://registry.npmjs.org | package-lock.json:7230
+https://registry.npmjs.org | package-lock.json:7243
+https://registry.npmjs.org | package-lock.json:7253
+https://registry.npmjs.org | package-lock.json:7273
+https://registry.npmjs.org | package-lock.json:7290
+https://registry.npmjs.org | package-lock.json:7309
+https://registry.npmjs.org | package-lock.json:732
+https://registry.npmjs.org | package-lock.json:7329
+https://registry.npmjs.org | package-lock.json:7345
+https://registry.npmjs.org | package-lock.json:7354
+https://registry.npmjs.org | package-lock.json:7361
+https://registry.npmjs.org | package-lock.json:7371
+https://registry.npmjs.org | package-lock.json:7385
+https://registry.npmjs.org | package-lock.json:7400
+https://registry.npmjs.org | package-lock.json:7428
+https://registry.npmjs.org | package-lock.json:7439
+https://registry.npmjs.org | package-lock.json:7462
+https://registry.npmjs.org | package-lock.json:7481
+https://registry.npmjs.org | package-lock.json:749
+https://registry.npmjs.org | package-lock.json:7499
+https://registry.npmjs.org | package-lock.json:7509
+https://registry.npmjs.org | package-lock.json:7522
+https://registry.npmjs.org | package-lock.json:7545
+https://registry.npmjs.org | package-lock.json:7558
+https://registry.npmjs.org | package-lock.json:7571
+https://registry.npmjs.org | package-lock.json:7581
+https://registry.npmjs.org | package-lock.json:7588
+https://registry.npmjs.org | package-lock.json:7602
+https://registry.npmjs.org | package-lock.json:7612
+https://registry.npmjs.org | package-lock.json:7621
+https://registry.npmjs.org | package-lock.json:7638
+https://registry.npmjs.org | package-lock.json:7656
+https://registry.npmjs.org | package-lock.json:766
+https://registry.npmjs.org | package-lock.json:7669
+https://registry.npmjs.org | package-lock.json:7682
+https://registry.npmjs.org | package-lock.json:7695
+https://registry.npmjs.org | package-lock.json:7708
+https://registry.npmjs.org | package-lock.json:7721
+https://registry.npmjs.org | package-lock.json:7727
+https://registry.npmjs.org | package-lock.json:7746
+https://registry.npmjs.org | package-lock.json:7759
+https://registry.npmjs.org | package-lock.json:7774
+https://registry.npmjs.org | package-lock.json:7794
+https://registry.npmjs.org | package-lock.json:7816
+https://registry.npmjs.org | package-lock.json:783
+https://registry.npmjs.org | package-lock.json:7837
+https://registry.npmjs.org | package-lock.json:7851
+https://registry.npmjs.org | package-lock.json:7875
+https://registry.npmjs.org | package-lock.json:7894
+https://registry.npmjs.org | package-lock.json:7901
+https://registry.npmjs.org | package-lock.json:7939
+https://registry.npmjs.org | package-lock.json:7970
+https://registry.npmjs.org | package-lock.json:7980
+https://registry.npmjs.org | package-lock.json:7990
+https://registry.npmjs.org | package-lock.json:800
+https://registry.npmjs.org | package-lock.json:8006
+https://registry.npmjs.org | package-lock.json:8026
+https://registry.npmjs.org | package-lock.json:8054
+https://registry.npmjs.org | package-lock.json:8073
+https://registry.npmjs.org | package-lock.json:8095
+https://registry.npmjs.org | package-lock.json:81
+https://registry.npmjs.org | package-lock.json:8105
+https://registry.npmjs.org | package-lock.json:8111
+https://registry.npmjs.org | package-lock.json:8118
+https://registry.npmjs.org | package-lock.json:8131
+https://registry.npmjs.org | package-lock.json:8141
+https://registry.npmjs.org | package-lock.json:817
+https://registry.npmjs.org | package-lock.json:836
+https://registry.npmjs.org | package-lock.json:849
+https://registry.npmjs.org | package-lock.json:859
+https://registry.npmjs.org | package-lock.json:874
+https://registry.npmjs.org | package-lock.json:887
+https://registry.npmjs.org | package-lock.json:900
+https://registry.npmjs.org | package-lock.json:924
+https://registry.npmjs.org | package-lock.json:93
+https://registry.npmjs.org | package-lock.json:937
+https://registry.npmjs.org | package-lock.json:947
+https://registry.npmjs.org | package-lock.json:961
+https://registry.npmjs.org | package-lock.json:974
+https://registry.npmjs.org | package-lock.json:989
+https://registry.npmjs.org | package-lock.json:999
+https://res.cloudinary.com | product_backup.sql:43
+https://sofycart.vercel.app | README.md:1278
+https://sofycart.vercel.app | README.md:9
+https://sofycart.vercel.app | src\lib\site.ts:8
+https://stackoverflow.com | src\generated\prisma\internal\prismaNamespace.ts:185
+https://tidelift.com | package-lock.json:3330
+https://tidelift.com | package-lock.json:3451
+https://tidelift.com | package-lock.json:6302
+https://tidelift.com | package-lock.json:6719
+https://tidelift.com | package-lock.json:7949
+https://unsplash.com | src\components\ImageResources.tsx:13
+https://wa.me | src\components\admin\WhatsAppReplyForm.tsx:116
+https://wa.me | src\components\ProductDetailsClient.tsx:80
+https://www.patreon.com | package-lock.json:6840
+https://www.patreon.com | package-lock.json:7038
+https://www.pexels.com | src\components\ImageResources.tsx:18
+https://www.prisma.io | src\generated\prisma\internal\class.ts:181
+https://www.prisma.io | src\generated\prisma\internal\prismaNamespace.ts:112
+https://www.prisma.io | src\generated\prisma\internal\prismaNamespace.ts:119
+https://www.prisma.io | src\generated\prisma\internal\prismaNamespace.ts:126
+https://www.prisma.io | src\generated\prisma\internal\prismaNamespaceBrowser.ts:34
+https://www.prisma.io | src\generated\prisma\internal\prismaNamespaceBrowser.ts:41
+https://www.prisma.io | src\generated\prisma\internal\prismaNamespaceBrowser.ts:48
+https://www.prisma.io | src\generated\prisma\models\Product.ts:112
+https://www.prisma.io | src\generated\prisma\models\Product.ts:118
+https://www.prisma.io | src\generated\prisma\models\Product.ts:124
+https://www.prisma.io | src\generated\prisma\models\Product.ts:130
+https://www.prisma.io | src\generated\prisma\models\Product.ts:136
+https://www.prisma.io | src\generated\prisma\models\Product.ts:142
+https://www.prisma.io | src\generated\prisma\models\Product.ts:148
+https://www.prisma.io | src\generated\prisma\models\Product.ts:154
+https://www.prisma.io | src\generated\prisma\models\Product.ts:160
+https://www.prisma.io | src\generated\prisma\models\Product.ts:862
+https://www.prisma.io | src\generated\prisma\models\Product.ts:868
+https://www.prisma.io | src\generated\prisma\models\Product.ts:874
+https://www.prisma.io | src\generated\prisma\models\Product.ts:880
+https://www.prisma.io | src\generated\prisma\models\Product.ts:886
+https://www.prisma.io | src\generated\prisma\models\Product.ts:910
+https://www.prisma.io | src\generated\prisma\models\Product.ts:916
+https://www.prisma.io | src\generated\prisma\models\Product.ts:922
+https://www.prisma.io | src\generated\prisma\models\Product.ts:928
+https://www.prisma.io | src\generated\prisma\models\Product.ts:934
+https://www.prisma.io | src\generated\prisma\models\Product.ts:958
+https://www.prisma.io | src\generated\prisma\models\Product.ts:964
+https://www.prisma.io | src\generated\prisma\models\Product.ts:970
+https://www.prisma.io | src\generated\prisma\models\Product.ts:976
+https://www.prisma.io | src\generated\prisma\models\Product.ts:982
+
+===== EXTERNAL INTEGRATION REFERENCES =====
+next.config.ts:8 | integration/configuration reference
+package-lock.json:14 | integration/configuration reference
+package-lock.json:65 | integration/configuration reference
+package-lock.json:74 | integration/configuration reference
+package-lock.json:3527 | integration/configuration reference
+package-lock.json:3529 | integration/configuration reference
+package-lock.json:6276 | integration/configuration reference
+package-lock.json:6286 | integration/configuration reference
+package.json:18 | integration/configuration reference
+prisma.config.ts:4 | integration/configuration reference
+prisma.config.ts:16 | integration/configuration reference
+product_backup.sql:43 | integration/configuration reference
+README.md:5 | integration/configuration reference
+README.md:10 | integration/configuration reference
+README.md:19 | integration/configuration reference
+README.md:23 | integration/configuration reference
+README.md:24 | integration/configuration reference
+README.md:51 | integration/configuration reference
+README.md:53 | integration/configuration reference
+README.md:66 | integration/configuration reference
+README.md:67 | integration/configuration reference
+README.md:68 | integration/configuration reference
+README.md:170 | integration/configuration reference
+README.md:172 | integration/configuration reference
+README.md:205 | integration/configuration reference
+README.md:208 | integration/configuration reference
+README.md:216 | integration/configuration reference
+README.md:224 | integration/configuration reference
+README.md:275 | integration/configuration reference
+README.md:290 | integration/configuration reference
+README.md:299 | integration/configuration reference
+README.md:310 | integration/configuration reference
+README.md:313 | integration/configuration reference
+README.md:331 | integration/configuration reference
+README.md:336 | integration/configuration reference
+README.md:342 | integration/configuration reference
+README.md:351 | integration/configuration reference
+README.md:380 | integration/configuration reference
+README.md:385 | integration/configuration reference
+README.md:586 | integration/configuration reference
+README.md:593 | integration/configuration reference
+README.md:600 | integration/configuration reference
+README.md:602 | integration/configuration reference
+README.md:617 | integration/configuration reference
+README.md:623 | integration/configuration reference
+README.md:626 | integration/configuration reference
+README.md:633 | integration/configuration reference
+README.md:635 | integration/configuration reference
+README.md:639 | integration/configuration reference
+README.md:641 | integration/configuration reference
+README.md:653 | integration/configuration reference
+README.md:662 | integration/configuration reference
+README.md:820 | integration/configuration reference
+README.md:821 | integration/configuration reference
+README.md:822 | integration/configuration reference
+README.md:845 | integration/configuration reference
+README.md:846 | integration/configuration reference
+README.md:847 | integration/configuration reference
+README.md:852 | integration/configuration reference
+README.md:853 | integration/configuration reference
+README.md:927 | integration/configuration reference
+README.md:928 | integration/configuration reference
+README.md:929 | integration/configuration reference
+README.md:967 | integration/configuration reference
+README.md:972 | integration/configuration reference
+README.md:973 | integration/configuration reference
+README.md:974 | integration/configuration reference
+README.md:976 | integration/configuration reference
+README.md:977 | integration/configuration reference
+README.md:978 | integration/configuration reference
+README.md:980 | integration/configuration reference
+README.md:1021 | integration/configuration reference
+README.md:1023 | integration/configuration reference
+README.md:1024 | integration/configuration reference
+README.md:1025 | integration/configuration reference
+README.md:1091 | integration/configuration reference
+README.md:1092 | integration/configuration reference
+README.md:1093 | integration/configuration reference
+README.md:1126 | integration/configuration reference
+README.md:1135 | integration/configuration reference
+README.md:1146 | integration/configuration reference
+README.md:1205 | integration/configuration reference
+sofycart-architecture-audit.ps1:130 | integration/configuration reference
+tmp_nextauth_dts.txt:76 | integration/configuration reference
+tmp_nextauth_dts.txt:92 | integration/configuration reference
+tsconfig.tsbuildinfo:1 | integration/configuration reference
+prisma\schema.prisma:7 | integration/configuration reference
+prisma\schema.prisma:62 | integration/configuration reference
+prisma\schema.prisma:160 | integration/configuration reference
+prisma\schema.prisma:225 | integration/configuration reference
+prisma\seed.ts:1 | integration/configuration reference
+prisma\seed.ts:4 | integration/configuration reference
+prisma\seed.ts:6 | integration/configuration reference
+prisma\seed.ts:18 | integration/configuration reference
+prisma\seed.ts:163 | integration/configuration reference
+prisma\migrations\20260817144105_add_contact_communication\migration.sql:6 | integration/configuration reference
+prisma\migrations\20260827080000_add_canonical_payment_receipt\migration.sql:6 | integration/configuration reference
+prisma\migrations\20260827080000_add_canonical_payment_receipt\migration.sql:19 | integration/configuration reference
+scripts\run-dev.mjs:102 | integration/configuration reference
+scripts\run-dev.mjs:117 | integration/configuration reference
+scripts\run-dev.mjs:177 | integration/configuration reference
+scripts\run-dev.mjs:215 | integration/configuration reference
+scripts\run-dev.mjs:217 | integration/configuration reference
+scripts\run-dev.mjs:219 | integration/configuration reference
+src\auth.ts:73 | integration/configuration reference
+src\auth.ts:74 | integration/configuration reference
+src\app\page.tsx:29 | integration/configuration reference
+src\app\about\page.tsx:48 | integration/configuration reference
+src\app\admin\CustomerAssignmentForm.tsx:57 | integration/configuration reference
+src\app\admin\add-product\page.tsx:47 | integration/configuration reference
+src\app\admin\add-product\page.tsx:60 | integration/configuration reference
+src\app\admin\add-product\page.tsx:91 | integration/configuration reference
+src\app\admin\contacts\page.tsx:38 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:16 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:36 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:46 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:52 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:56 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:66 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:77 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:97 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:103 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\confirm\route.ts:108 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:6 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:10 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:63 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:73 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:89 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:94 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:121 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:148 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:169 | integration/configuration reference
+src\app\api\admin\contacts\whatsapp\prepare\route.ts:174 | integration/configuration reference
+src\app\api\admin\customers\communication\route.ts:9 | integration/configuration reference
+src\app\api\admin\customers\communication\route.ts:68 | integration/configuration reference
+src\app\api\admin\customers\communications\route.ts:8 | integration/configuration reference
+src\app\api\admin\customers\communications\route.ts:84 | integration/configuration reference
+src\app\api\admin\customers\communications\route.ts:182 | integration/configuration reference
+src\app\api\contact\route.ts:23 | integration/configuration reference
+src\app\api\contact\route.ts:24 | integration/configuration reference
+src\app\api\contact\route.ts:25 | integration/configuration reference
+src\app\api\contact\route.ts:67 | integration/configuration reference
+src\app\api\contact\route.ts:68 | integration/configuration reference
+src\app\api\contact\route.ts:70 | integration/configuration reference
+src\app\api\contact\route.ts:90 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:13 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:32 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:36 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:374 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:375 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:376 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:460 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:463 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:471 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:472 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:475 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:476 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:480 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:498 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:499 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:502 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:503 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:505 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:506 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:531 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:532 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:533 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:535 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:554 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:556 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:564 | integration/configuration reference
+src\app\api\paystack\initialize\route.ts:566 | integration/configuration reference
+src\app\api\paystack\verify\route.ts:5 | integration/configuration reference
+src\app\api\paystack\verify\route.ts:12 | integration/configuration reference
+src\app\api\paystack\verify\route.ts:13 | integration/configuration reference
+src\app\api\paystack\verify\route.ts:23 | integration/configuration reference
+src\app\api\paystack\verify\route.ts:72 | integration/configuration reference
+src\app\api\paystack\verify\route.ts:76 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:6 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:9 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:11 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:17 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:21 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:34 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:42 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:66 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:199 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:209 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:213 | integration/configuration reference
+src\app\api\paystack\webhook\route.ts:257 | integration/configuration reference
+src\app\api\upload\route.ts:3 | integration/configuration reference
+src\app\api\upload\route.ts:27 | integration/configuration reference
+src\app\checkout\page.tsx:92 | integration/configuration reference
+src\app\checkout\page.tsx:96 | integration/configuration reference
+src\app\checkout\page.tsx:97 | integration/configuration reference
+src\app\checkout\page.tsx:151 | integration/configuration reference
+src\app\checkout\page.tsx:272 | integration/configuration reference
+src\app\checkout\page.tsx:284 | integration/configuration reference
+src\app\contact\page.tsx:18 | integration/configuration reference
+src\app\contact\page.tsx:26 | integration/configuration reference
+src\app\contact\page.tsx:61 | integration/configuration reference
+src\app\contact\page.tsx:62 | integration/configuration reference
+src\app\contact\page.tsx:77 | integration/configuration reference
+src\app\contact\page.tsx:85 | integration/configuration reference
+src\app\contact\page.tsx:104 | integration/configuration reference
+src\app\contact\page.tsx:128 | integration/configuration reference
+src\app\contact\page.tsx:168 | integration/configuration reference
+src\app\contact\page.tsx:170 | integration/configuration reference
+src\app\contact\page.tsx:171 | integration/configuration reference
+src\app\order-confirmation\page.tsx:61 | integration/configuration reference
+src\app\payment-success\PaymentSuccessContex.tsx:48 | integration/configuration reference
+src\app\payment-success\PaymentSuccessContex.tsx:49 | integration/configuration reference
+src\app\profile\page.tsx:56 | integration/configuration reference
+src\app\register\page.tsx:38 | integration/configuration reference
+src\components\DeleteProductButton.tsx:25 | integration/configuration reference
+src\components\EditProductForm.tsx:54 | integration/configuration reference
+src\components\EditProductForm.tsx:78 | integration/configuration reference
+src\components\EditProductForm.tsx:114 | integration/configuration reference
+src\components\ImageResources.tsx:27 | integration/configuration reference
+src\components\ImageResources.tsx:28 | integration/configuration reference
+src\components\ImageResources.tsx:48 | integration/configuration reference
+src\components\OrderStatus.tsx:41 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:44 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:48 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:54 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:56 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:59 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:74 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:75 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:76 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:81 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:82 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:146 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:148 | integration/configuration reference
+src\components\ProductDetailsClient.tsx:157 | integration/configuration reference
+src\components\admin\CustomerAssignment.tsx:43 | integration/configuration reference
+src\components\admin\CustomerAssignment.tsx:104 | integration/configuration reference
+src\components\admin\CustomerAssignmentForm.tsx:77 | integration/configuration reference
+src\components\admin\CustomerCommunicationForm.tsx:8 | integration/configuration reference
+src\components\admin\CustomerCommunicationForm.tsx:75 | integration/configuration reference
+src\components\admin\CustomerCommunicationForm.tsx:152 | integration/configuration reference
+src\components\admin\CustomerCommunicationForm.tsx:153 | integration/configuration reference
+src\components\admin\CustomerCommunicationForm.tsx:245 | integration/configuration reference
+src\components\admin\CustomerCommunicationForm.tsx:251 | integration/configuration reference
+src\components\admin\CustomerCommunicationHistory.tsx:39 | integration/configuration reference
+src\components\admin\CustomerCommunicationHistory.tsx:40 | integration/configuration reference
+src\components\admin\EmailReplyForm.tsx:61 | integration/configuration reference
+src\components\admin\OrderStatusCard.tsx:44 | integration/configuration reference
+src\components\admin\UserRoleButton.tsx:39 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:10 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:16 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:20 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:70 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:85 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:86 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:87 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:94 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:109 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:110 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:114 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:117 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:122 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:131 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:139 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:150 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:159 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:168 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:171 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:180 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:198 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:217 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:218 | integration/configuration reference
+src\components\admin\WhatsAppReplyForm.tsx:230 | integration/configuration reference
+src\generated\prisma\browser.ts:10 | integration/configuration reference
+src\generated\prisma\client.ts:31 | integration/configuration reference
+src\generated\prisma\client.ts:32 | integration/configuration reference
+src\generated\prisma\client.ts:40 | integration/configuration reference
+src\generated\prisma\client.ts:41 | integration/configuration reference
+src\generated\prisma\internal\class.ts:11 | integration/configuration reference
+src\generated\prisma\internal\class.ts:18 | integration/configuration reference
+src\generated\prisma\internal\class.ts:60 | integration/configuration reference
+src\generated\prisma\internal\class.ts:63 | integration/configuration reference
+src\generated\prisma\internal\class.ts:70 | integration/configuration reference
+src\generated\prisma\internal\class.ts:71 | integration/configuration reference
+src\generated\prisma\internal\class.ts:81 | integration/configuration reference
+src\generated\prisma\internal\class.ts:83 | integration/configuration reference
+src\generated\prisma\internal\class.ts:85 | integration/configuration reference
+src\generated\prisma\internal\class.ts:94 | integration/configuration reference
+src\generated\prisma\internal\class.ts:95 | integration/configuration reference
+src\generated\prisma\internal\class.ts:104 | integration/configuration reference
+src\generated\prisma\internal\class.ts:106 | integration/configuration reference
+src\generated\prisma\internal\class.ts:111 | integration/configuration reference
+src\generated\prisma\internal\class.ts:185 | integration/configuration reference
+src\generated\prisma\internal\class.ts:202 | integration/configuration reference
+src\generated\prisma\internal\class.ts:203 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:20 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:32 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:33 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:35 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:36 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:38 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:39 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:41 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:42 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:44 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:45 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:576 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:578 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:635 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:651 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:669 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:738 | integration/configuration reference
+src\generated\prisma\internal\prismaNamespace.ts:740 | integration/configuration reference
+src\lib\cloudinary.ts:1 | integration/configuration reference
+src\lib\cloudinary.ts:3 | integration/configuration reference
+src\lib\cloudinary.ts:4 | integration/configuration reference
+src\lib\cloudinary.ts:5 | integration/configuration reference
+src\lib\cloudinary.ts:6 | integration/configuration reference
+src\lib\cloudinary.ts:9 | integration/configuration reference
+src\lib\email.ts:12 | integration/configuration reference
+src\lib\email.ts:13 | integration/configuration reference
+src\lib\email.ts:14 | integration/configuration reference
+src\lib\email.ts:18 | integration/configuration reference
+src\lib\email.ts:22 | integration/configuration reference
+src\lib\email.ts:45 | integration/configuration reference
+src\lib\email.ts:55 | integration/configuration reference
+src\lib\email.ts:71 | integration/configuration reference
+src\lib\email.ts:79 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:68 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:77 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:83 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:100 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:104 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:105 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:106 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:108 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:110 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:131 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:133 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:134 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:139 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:140 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:145 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:163 | integration/configuration reference
+src\lib\finalizePaystackPayment.ts:172 | integration/configuration reference
+src\lib\prisma.ts:1 | integration/configuration reference
+src\lib\prisma.ts:4 | integration/configuration reference
+src\lib\prisma.ts:8 | integration/configuration reference
+src\lib\prisma.ts:20 | integration/configuration reference
+src\lib\prisma.ts:26 | integration/configuration reference
+src\lib\prisma.ts:31 | integration/configuration reference
+src\lib\site.ts:8 | integration/configuration reference
+src\lib\site.ts:9 | integration/configuration reference
+src\lib\uploadToCloudinary.ts:1 | integration/configuration reference
+src\lib\uploadToCloudinary.ts:3 | integration/configuration reference
+src\lib\uploadToCloudinary.ts:11 | integration/configuration reference
+src\types\nodemailer.d.ts:1 | integration/configuration reference
+src\types\nodemailer.d.ts:2 | integration/configuration reference
+src\types\nodemailer.d.ts:11 | integration/configuration reference
+src\types\nodemailer.d.ts:24 | integration/configuration reference
+src\types\nodemailer.d.ts:25 | integration/configuration reference
+src\types\nodemailer.d.ts:28 | integration/configuration reference
+
+===== ENVIRONMENT VARIABLE NAMES ONLY =====
+File: .env
+  DATABASE_URL
+  CLOUDINARY_CLOUD_NAME
+  CLOUDINARY_API_KEY
+  CLOUDINARY_API_SECRET
+File: .env.aiven
+  DATABASE_URL
+File: .env.local
+  DATABASE_URL
+  PAYSTACK_PUBLIC_KEY
+  PAYSTACK_SECRET_KEY
+  CLOUDINARY_CLOUD_NAME
+  CLOUDINARY_API_KEY
+  CLOUDINARY_API_SECRET
+  NEXTAUTH_SECRET
+  NEXTAUTH_URL
+  BREVO_API_KEY
+  EMAIL_FROM
+  EMAIL_FROM_NAME
+File: .env.sofycart-production.local
+  DATABASE_URL
+Environment values intentionally excluded.
+
+===== PROJECT CONFIGURATION FILES =====
+.gitignore
+eslint.config.mjs
+next.config.ts
+package-lock.json
+postcss.config.mjs
+tsconfig.json
+tsconfig.tsbuildinfo
+
+===== GIT STATUS (READ-ONLY) =====
+## main...origin/main
+ M src/app/api/products/route.ts
+ M src/components/HeroSection.tsx
+ M src/components/ui/Button.tsx
+ M src/context/AuthContext.tsx
+?? prisma/check-admin.sql
+?? prisma/promote-admin.sql
+?? screenshots/
+?? sofycart-architecture-audit.ps1
+?? sofycart-architecture-audit.txt
+origin	https://github.com/adeniyiabolarin/my-store-advance.git (fetch)
+origin	https://github.com/adeniyiabolarin/my-store-advance.git (push)
+
+===== AUDIT LIMITATIONS =====
+This is static evidence, not proof that every integration is active in production.
+No environment variable values were written to this report.
+No database connection, migration, deployment or application write operation was performed.
+Cloud provider dashboards and production runtime behavior were not inspected.
